@@ -242,9 +242,7 @@ class _BottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final selected = AppSection.bottomBar.contains(current)
-        ? current
-        : AppSection.more;
+    final selected = current.inBottomBar;
     return Material(
       color: c.surface,
       shape: Border(top: BorderSide(color: c.line)),

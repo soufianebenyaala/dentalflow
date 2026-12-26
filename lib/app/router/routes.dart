@@ -56,6 +56,12 @@ abstract final class Routes {
       uri.path.startsWith('$_consultations/') &&
       (!uri.path.endsWith('/new') || uri.hasQuery);
   static const odontogram = '/odontogram';
+
+  /// [from] is the page to go back to, when it is not the choice of a patient.
+  static String odontogramOf(String patientId, {String? from}) => Uri(
+    path: '/odontogram/$patientId',
+    queryParameters: from == null ? null : {'from': from},
+  ).toString();
   static const treatments = '/treatments';
   static const prescriptions = '/prescriptions';
   static const documents = '/documents';

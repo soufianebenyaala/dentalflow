@@ -15,6 +15,7 @@ Versions checked on pub.dev on 2026-12-26 with Flutter 3.50.4.
 | `path_provider`, `path` | Location of the local database |
 | `flutter_svg` | The logo and icons of the design are vectors |
 | `http` | Recognizes network errors of the Supabase client. Already one of its dependencies |
+| `path_parsing` | Reads the tooth drawings of the canvas. Already used by `flutter_svg`, which cannot recolor the parts of a tooth |
 | `timezone` | Appointments follow the clock of the practice, not of the device, with the summer time rules of each zone |
 | `url_launcher` | Calls a patient from their record. Already a dependency of `supabase_flutter` |
 | `cryptography` | Slow hash of the local code |

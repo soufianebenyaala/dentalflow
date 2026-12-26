@@ -591,5 +591,96 @@
   },
   "changeOther": "Autres informations modifiées",
   "choosePatientTitle": "Choisir un patient",
-  "toAttach": "À joindre"
+  "toAttach": "À joindre",
+  "permanentTeeth": "Permanentes",
+  "primaryTeeth": "Temporaires",
+  "upperJaw": "Mâchoire supérieure",
+  "lowerJaw": "Mâchoire inférieure",
+  "rightSide": "Côté droit",
+  "leftSide": "Côté gauche",
+  "touchToothHint": "Touchez une dent pour voir ses constats et en ajouter.",
+  "chartLegend": "Légende",
+  "caries": "Carie",
+  "filling": "Obturation",
+  "crown": "Couronne",
+  "rootCanal": "Traitement de canal",
+  "toExtract": "À extraire",
+  "missingTooth": "Absente",
+  "implant": "Implant",
+  "sealant": "Scellement",
+  "surfaceVestibular": "Vestibulaire",
+  "surfaceOcclusal": "Occlusale",
+  "surfaceIncisal": "Incisale",
+  "surfaceLingual": "Linguale",
+  "surfacePalatal": "Palatine",
+  "surfaceMesial": "Mésiale",
+  "surfaceDistal": "Distale",
+  "centralIncisor": "Incisive centrale",
+  "lateralIncisor": "Incisive latérale",
+  "canine": "Canine",
+  "firstPremolar": "Première prémolaire",
+  "secondPremolar": "Deuxième prémolaire",
+  "firstMolar": "Première molaire",
+  "secondMolar": "Deuxième molaire",
+  "thirdMolar": "Troisième molaire",
+  "jawUpper": "supérieure",
+  "jawLower": "inférieure",
+  "sideRight": "droite",
+  "sideLeft": "gauche",
+  "toothName": "{kind} {jaw} {side}",
+  "@toothName": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "jaw": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "toothNumber": "Dent {number}",
+  "@toothNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "selectedTooth": "Dent sélectionnée",
+  "findings": "Constats",
+  "finding": "Constat",
+  "noFinding": "Aucun constat. Dent saine.",
+  "surfacesConcerned": "Faces concernées",
+  "chooseSurface": "Choisissez au moins une face.",
+  "addFinding": "Ajouter le constat",
+  "findingAdded": "Constat ajouté à la dent {number}",
+  "@findingAdded": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "endFinding": "Retirer ce constat",
+  "endFindingBody": "S’il a été soigné, il reste dans l’historique.",
+  "findingTreated": "Soigné",
+  "findingMistake": "Erreur de saisie",
+  "findingRemoved": "Constat retiré",
+  "toothNoteHint": "Ce qu’il faut savoir sur cette dent",
+  "careHistory": "Historique des soins",
+  "careHistoryEmpty": "Les constats apparaîtront ici avec leur date.",
+  "treatedCondition": "{condition}, soigné",
+  "@treatedCondition": {
+    "placeholders": {
+      "condition": {
+        "type": "String"
+      }
+    }
+  },
+  "odontogramLoadFailed": "L’odontogramme n’a pas pu être lu",
+  "lastVisits": "Dernières visites",
+  "fullFile": "Fiche complète"
 }
