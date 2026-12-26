@@ -2,6 +2,7 @@ import 'package:dentalflow/app/localization/l10n.dart';
 import 'package:dentalflow/app/router/routes.dart';
 import 'package:dentalflow/app/theme/tokens.dart';
 import 'package:dentalflow/core/widgets/df_icon.dart';
+import 'package:dentalflow/core/widgets/df_list.dart';
 import 'package:dentalflow/features/authentication/presentation/cubit/session_cubit.dart';
 import 'package:dentalflow/features/practice/domain/practice.dart';
 import 'package:dentalflow/features/practice/presentation/practice_labels.dart';
@@ -87,17 +88,6 @@ class SidebarPerson extends StatelessWidget {
 
   final bool folded;
 
-  static String initials(String name) {
-    final words = name
-        .split(RegExp(r'\s+'))
-        .where((word) => word.isNotEmpty && word.toLowerCase() != 'dr')
-        .toList();
-    return [
-      if (words.isNotEmpty) words.first.characters.first,
-      if (words.length > 1) words.last.characters.first,
-    ].join().toUpperCase();
-  }
-
   @override
   Widget build(BuildContext context) {
     final member = _ready(context)?.current;
@@ -116,7 +106,7 @@ class SidebarPerson extends StatelessWidget {
               radius: 17,
               backgroundColor: context.colors.quiet,
               child: Text(
-                initials(member.displayName),
+                DfInitials.of(member.displayName),
                 textScaler: TextScaler.noScaling,
                 style: context.type.labelSmall!.copyWith(
                   fontSize: 12,

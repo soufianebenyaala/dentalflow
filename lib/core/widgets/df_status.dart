@@ -1,5 +1,6 @@
 import 'package:dentalflow/app/theme/tokens.dart';
 import 'package:dentalflow/core/widgets/df_icon.dart';
+import 'package:dentalflow/core/widgets/df_logo.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Meaning of a status. Each always comes with an icon and a label, never with
@@ -22,8 +23,11 @@ class DfBadge extends StatelessWidget {
     required this.label,
     required this.icon,
     this.tone = DfTone.neutral,
+    this.struck = false,
   });
 
+  /// Cancelled things are struck through.
+  final bool struck;
   final String label;
   final DfIcons icon;
   final DfTone tone;
@@ -46,7 +50,10 @@ class DfBadge extends StatelessWidget {
             child: Text(
               label,
               overflow: TextOverflow.ellipsis,
-              style: context.type.labelSmall!.copyWith(color: foreground),
+              style: context.type.labelSmall!.copyWith(
+                color: foreground,
+                decoration: struck ? TextDecoration.lineThrough : null,
+              ),
             ),
           ),
         ],
@@ -138,7 +145,17 @@ class DfMessageState extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          DfIcon(icon, size: 40, color: context.colors.heading),
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              DfIcon(icon, size: 44, color: context.colors.heading),
+              PositionedDirectional(
+                top: -7,
+                end: -9,
+                child: NowMarker(size: 16, color: context.colors.accent),
+              ),
+            ],
+          ),
           const SizedBox(height: Space.lg),
           Text(
             title,

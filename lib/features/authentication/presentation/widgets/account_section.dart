@@ -3,6 +3,7 @@ import 'package:dentalflow/app/theme/tokens.dart';
 import 'package:dentalflow/core/widgets/df_button.dart';
 import 'package:dentalflow/core/widgets/df_icon.dart';
 import 'package:dentalflow/core/widgets/df_page.dart';
+import 'package:dentalflow/core/widgets/df_panel.dart';
 import 'package:dentalflow/core/widgets/df_status.dart';
 import 'package:dentalflow/features/authentication/domain/local_code.dart';
 import 'package:dentalflow/features/authentication/presentation/cubit/local_code_cubit.dart';
@@ -108,47 +109,38 @@ Future<void> showSignOutDialog(BuildContext context) async {
   final session = context.read<SessionCubit>();
   final waiting = await session.waitingChanges();
   if (!context.mounted) return;
-  final erase = await showDialog<bool>(
-    context: context,
+  final erase = await showDfPanel<bool>(
+    context,
+    title: context.l10n.signOutTitle,
     builder: (context) {
       final l10n = context.l10n;
-      return Dialog(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 440),
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(Space.xxl),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: Space.md,
-              children: [
-                Text(l10n.signOutTitle, style: context.type.titleLarge),
-                if (waiting > 0)
-                  DfAlert(
-                    icon: DfIcons.warning,
-                    tone: DfTone.attention,
-                    title: l10n.signOutWaiting(waiting),
-                    body: l10n.signOutWaitingBody,
-                  ),
-                Text(l10n.signOutBody, style: context.type.bodyMedium),
-                DfButton(
-                  label: l10n.signOut,
-                  onPressed: () => Navigator.pop(context, false),
-                ),
-                DfButton(
-                  label: l10n.signOutErase,
-                  kind: DfButtonKind.destructive,
-                  onPressed: () => Navigator.pop(context, true),
-                ),
-                DfButton(
-                  label: l10n.cancel,
-                  kind: DfButtonKind.secondary,
-                  onPressed: () => Navigator.pop(context),
-                ),
-              ],
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Space.md,
+        children: [
+          if (waiting > 0)
+            DfAlert(
+              icon: DfIcons.warning,
+              tone: DfTone.attention,
+              title: l10n.signOutWaiting(waiting),
+              body: l10n.signOutWaitingBody,
             ),
+          Text(l10n.signOutBody, style: context.type.bodyMedium),
+          DfButton(
+            label: l10n.signOut,
+            onPressed: () => Navigator.pop(context, false),
           ),
-        ),
+          DfButton(
+            label: l10n.signOutErase,
+            kind: DfButtonKind.destructive,
+            onPressed: () => Navigator.pop(context, true),
+          ),
+          DfButton(
+            label: l10n.cancel,
+            kind: DfButtonKind.secondary,
+            onPressed: () => Navigator.pop(context),
+          ),
+        ],
       );
     },
   );
