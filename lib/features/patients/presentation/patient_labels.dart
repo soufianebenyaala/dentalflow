@@ -47,4 +47,8 @@ extension PatientLabels on AppLocalizations {
 }
 
 /// Keeps a number left to right inside Arabic text.
+/// Keeps the inner order of a text of either direction inside a sentence of
+/// the other one. The printed documents read these marks too.
+String isolate(String text) => '\u2068$text\u2069';
+
 String isolateLtr(String text) => '\u2066$text\u2069';

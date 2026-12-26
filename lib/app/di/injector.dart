@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dentalflow/app/config/app_config.dart';
 import 'package:dentalflow/core/database/database_opener.dart';
+import 'package:dentalflow/core/documents/document_output.dart';
 import 'package:dentalflow/core/session/account_workspace.dart';
 import 'package:dentalflow/core/session/workspace.dart';
 import 'package:dentalflow/core/sync/supabase_sync_remote.dart';
@@ -25,6 +26,8 @@ import 'package:dentalflow/features/patients/data/local_patient_repository.dart'
 import 'package:dentalflow/features/patients/domain/patient_repository.dart';
 import 'package:dentalflow/features/practice/data/supabase_practice_repository.dart';
 import 'package:dentalflow/features/practice/domain/practice.dart';
+import 'package:dentalflow/features/prescriptions/data/local_prescription_repository.dart';
+import 'package:dentalflow/features/prescriptions/domain/prescription_repository.dart';
 import 'package:dentalflow/features/settings/data/shared_preferences_settings_repository.dart';
 import 'package:dentalflow/features/settings/domain/device_settings.dart';
 import 'package:dentalflow/features/settings/presentation/cubit/settings_cubit.dart';
@@ -133,6 +136,16 @@ void _registerRepositories() => getIt
   )
   ..registerLazySingleton<TreatmentPlanRepository>(
     getIt.call<LocalTreatmentRepository>,
+  )
+  ..registerSingleton<DocumentOutput>(const SystemDocumentOutput())
+  ..registerLazySingleton(
+    () => LocalPrescriptionRepository(getIt(), now: getIt<Now>()),
+  )
+  ..registerLazySingleton<PrescriptionRepository>(
+    getIt.call<LocalPrescriptionRepository>,
+  )
+  ..registerLazySingleton<MedicationRepository>(
+    getIt.call<LocalPrescriptionRepository>,
   )
   ..registerLazySingleton<PatientRepository>(
     () => LocalPatientRepository(

@@ -16,6 +16,7 @@ import 'fake_appointments.dart';
 import 'fake_consultations.dart';
 import 'fake_odontogram.dart';
 import 'fake_patients.dart';
+import 'fake_prescriptions.dart';
 import 'fake_treatments.dart';
 import 'fakes.dart';
 
@@ -62,10 +63,12 @@ class TestApp {
     FakeConsultations? consultations,
     FakeOdontogram? odontogram,
     FakeTreatments? treatments,
+    FakePrescriptions? prescriptions,
     this.settings = const DeviceSettings(language: AppLanguage.french),
   }) : patients = patients ?? FakePatients(),
        appointments = appointments ?? FakeAppointments(),
        consultations = consultations ?? FakeConsultations(),
+       prescriptions = prescriptions ?? FakePrescriptions(),
        treatments = treatments ?? FakeTreatments(),
        odontogram = odontogram ?? FakeOdontogram(),
        auth = auth ?? FakeAuth(remembered: doctor),
@@ -79,6 +82,8 @@ class TestApp {
   final FakeConsultations consultations;
   final FakeOdontogram odontogram;
   final FakeTreatments treatments;
+  final FakePrescriptions prescriptions;
+  final output = FakeOutput();
   final codes = FakeCodes();
   final workspace = FakeWorkspace();
   final statuses = StreamController<SyncStatus>.broadcast();
@@ -115,6 +120,9 @@ class TestApp {
         odontogram: odontogram,
         services: treatments,
         plans: treatments,
+        prescriptions: prescriptions,
+        medications: prescriptions,
+        output: output,
         now: () => now,
         newId: () => 'new-${ids++}',
       ),

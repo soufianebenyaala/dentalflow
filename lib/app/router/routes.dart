@@ -53,7 +53,8 @@ abstract final class Routes {
   /// Pages with their own actions at the bottom: the bar of mobile leaves them
   /// the place.
   static bool hidesBar(Uri uri) =>
-      uri.path.startsWith('$_consultations/') &&
+      (uri.path.startsWith('$_consultations/') ||
+          uri.path.startsWith('$prescriptions/')) &&
       (!uri.path.endsWith('/new') || uri.hasQuery);
   static const odontogram = '/odontogram';
 
@@ -72,6 +73,26 @@ abstract final class Routes {
   static String planItem(String planId, String itemId) =>
       '$plans/$planId/$itemId';
   static const prescriptions = '/prescriptions';
+  static const _newPrescription = '/prescriptions/new';
+
+  /// Without a patient or a copy, the page asks for the patient first.
+  static String newPrescription({
+    String? patientId,
+    String? consultationId,
+    String? copyOf,
+  }) {
+    final query = {
+      'patient': ?patientId,
+      'consultation': ?consultationId,
+      'copy': ?copyOf,
+    };
+    return Uri(
+      path: _newPrescription,
+      queryParameters: query.isEmpty ? null : query,
+    ).toString();
+  }
+
+  static String prescription(String id) => '/prescriptions/$id';
   static const documents = '/documents';
   static const invoices = '/invoices';
   static const payments = '/payments';

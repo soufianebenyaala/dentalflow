@@ -7,6 +7,7 @@ import 'package:dentalflow/app/shell/app_shell.dart';
 import 'package:dentalflow/app/shell/section.dart';
 import 'package:dentalflow/app/shell/section_pages.dart';
 import 'package:dentalflow/app/theme/tokens.dart';
+import 'package:dentalflow/core/documents/document_output.dart';
 import 'package:dentalflow/core/widgets/df_button.dart';
 import 'package:dentalflow/core/widgets/df_icon.dart';
 import 'package:dentalflow/core/widgets/df_status.dart';
@@ -29,6 +30,8 @@ import 'package:dentalflow/features/patients/presentation/patient_routes.dart';
 import 'package:dentalflow/features/practice/domain/practice.dart';
 import 'package:dentalflow/features/practice/presentation/cubit/setup_cubit.dart';
 import 'package:dentalflow/features/practice/presentation/pages/setup_page.dart';
+import 'package:dentalflow/features/prescriptions/domain/prescription_repository.dart';
+import 'package:dentalflow/features/prescriptions/presentation/prescription_routes.dart';
 import 'package:dentalflow/features/settings/presentation/settings_page.dart';
 import 'package:dentalflow/features/treatments/domain/treatment_repository.dart';
 import 'package:dentalflow/features/treatments/presentation/treatment_routes.dart';
@@ -48,6 +51,9 @@ class RouterDependencies {
     required this.odontogram,
     required this.services,
     required this.plans,
+    required this.prescriptions,
+    required this.medications,
+    required this.output,
     required this.newId,
     required this.now,
   });
@@ -61,6 +67,9 @@ class RouterDependencies {
   final OdontogramRepository odontogram;
   final ServiceRepository services;
   final TreatmentPlanRepository plans;
+  final PrescriptionRepository prescriptions;
+  final MedicationRepository medications;
+  final DocumentOutput output;
   final String Function() newId;
   final DateTime Function() now;
 }
@@ -178,6 +187,7 @@ GoRouter createRouter(
                       ),
                       odontogramTab(odontogram, toothCare(treatments)),
                       treatmentsTab(treatments),
+                      prescriptionsTab(dependencies.prescriptions),
                     ],
                   )
                 else if (section == AppSection.agenda)
@@ -203,6 +213,16 @@ GoRouter createRouter(
                     create: treatments,
                     patients: dependencies.patients,
                     practices: dependencies.practices,
+                    now: dependencies.now,
+                  )
+                else if (section == AppSection.prescriptions)
+                  prescriptionRoutes(
+                    prescriptions: dependencies.prescriptions,
+                    medications: dependencies.medications,
+                    patients: dependencies.patients,
+                    practices: dependencies.practices,
+                    output: dependencies.output,
+                    newId: dependencies.newId,
                     now: dependencies.now,
                   )
                 else if (section == AppSection.clinical)

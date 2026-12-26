@@ -209,6 +209,9 @@ class ConsultationEditorCubit extends Cubit<ConsultationEditorState> {
     );
   }
 
+  /// It is on the device, so other records can refer to it.
+  bool get isStored => _stored != null;
+
   /// The last day a consultation can have.
   DateTime get today {
     final now = _now();

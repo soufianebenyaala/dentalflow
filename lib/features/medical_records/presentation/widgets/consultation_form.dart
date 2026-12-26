@@ -24,6 +24,37 @@ typedef CareToDoOf = Widget Function(
   ValueChanged<String> onDone,
 );
 
+/// Writes the prescription of a consultation, or opens the one already begun.
+class PrescribeButton extends StatelessWidget {
+  const PrescribeButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    if (!context.watch<AccessCubit>().can(Permission.prescriptions)) {
+      return const SizedBox.shrink();
+    }
+    return DfButton(
+      label: context.l10n.prescription,
+      icon: DfIcons.prescription,
+      kind: DfButtonKind.secondary,
+      size: DfButtonSize.narrow,
+      onPressed: () async {
+        final cubit = context.read<ConsultationEditorCubit>();
+        await cubit.save();
+        if (!context.mounted) return;
+        final consultation = cubit.state.consultation!;
+        context.go(
+          Routes.newPrescription(
+            patientId: consultation.patientId,
+            // One that was never saved cannot be referred to.
+            consultationId: cubit.isStored ? consultation.id : null,
+          ),
+        );
+      },
+    );
+  }
+}
+
 /// The fields of a draft. [wide] adds the date and the dentist.
 class ConsultationForm extends StatelessWidget {
   const ConsultationForm({
@@ -146,6 +177,7 @@ class ConsultationForm extends StatelessWidget {
             size: DfButtonSize.narrow,
             onPressed: () => _chooseCare(context),
           ),
+        const PrescribeButton(),
         field(ConsultationField.notes, hint: l10n.writeFreely),
         DfChips<NextVisit?>(
           label: l10n.nextCheck,

@@ -16,6 +16,8 @@ Versions checked on pub.dev on 2026-12-26 with Flutter 3.50.4.
 | `flutter_svg` | The logo and icons of the design are vectors |
 | `http` | Recognizes network errors of the Supabase client. Already one of its dependencies |
 | `path_parsing` | Reads the tooth drawings of the canvas. Already used by `flutter_svg`, which cannot recolor the parts of a tooth |
+| `pdf` | Makes prescriptions, invoices and receipts on the device, without a network. Joins Arabic letters |
+| `printing` | Print dialog and sharing of each system |
 | `timezone` | Appointments follow the clock of the practice, not of the device, with the summer time rules of each zone |
 | `url_launcher` | Calls a patient from their record. Already a dependency of `supabase_flutter` |
 | `cryptography` | Slow hash of the local code |
@@ -24,4 +26,4 @@ Tests: `bloc_test`, `mocktail`.
 
 Not used: `dartz` or `fpdart` (Dart's sealed classes cover the need), `injectable` (a generator for a few lines), `riverpod`, `provider` and others (excluded by the project).
 
-Later, with their task: `local_auth` (T0019), `workmanager` (T0023), `pdf` and `printing` (T0014), an error reporting service (T0024).
+Later, with their task: `local_auth` (T0019), `workmanager` (T0023), an error reporting service (T0024).
