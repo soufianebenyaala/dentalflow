@@ -20,7 +20,7 @@ A task file is written when the task is close. Later tasks are only listed here.
 | [T0012](T0012.md) | Medical records | T0011 | HIGH | REVIEW | 95 % | `lib/features/medical_records` |
 | [T0013](T0013.md) | Odontogram | T0010 | HIGH | REVIEW | 95 % | `lib/features/odontogram` |
 | [T0017](T0017.md) | Treatments | T0013 | HIGH | REVIEW | 95 % | `lib/features/treatments` |
-| T0014 | Prescriptions | T0012 | MEDIUM | NOT_STARTED | 0 % | [feature](../features/prescriptions.md) |
+| [T0014](T0014.md) | Prescriptions | T0012 | MEDIUM | REVIEW | 95 % | `lib/features/prescriptions` |
 | T0015 | Documents and file transfer | T0010 | MEDIUM | NOT_STARTED | 0 % | |
 | T0016 | Billing and payments | T0017 | HIGH | NOT_STARTED | 0 % | [feature](../features/billing.md) |
 | T0018 | Inventory | T0009 | MEDIUM | NOT_STARTED | 0 % | [feature](../features/inventory.md) |

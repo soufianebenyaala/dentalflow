@@ -395,6 +395,7 @@ class _Reading extends StatelessWidget {
           style: context.type.bodySmall,
         ),
         ConsultationText(consultation),
+        const PrescribeButton(),
         DfAlert(
           title: l10n.finalized,
           body: l10n.consultationLocked,

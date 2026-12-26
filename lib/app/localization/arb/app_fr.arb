@@ -802,5 +802,157 @@
   "fromPlanBody": "Le soin choisi est marqué comme terminé et ajouté au texte.",
   "nothingToDo": "Aucun soin à faire dans les plans de ce patient.",
   "treatmentsLoadFailed": "Les soins n’ont pas pu être lus",
-  "dateLabel": "Date"
+  "dateLabel": "Date",
+  "prescription": "Ordonnance",
+  "newPrescription": "Nouvelle ordonnance",
+  "prescriptionsHint": "Écrire, imprimer, retrouver",
+  "noPrescription": "Aucune ordonnance",
+  "noPrescriptionBody": "Écrivez la première depuis ce bouton ou depuis une consultation.",
+  "prescriptionsLoadFailed": "Les ordonnances n’ont pas pu être lues",
+  "prescriptionMissing": "Ordonnance introuvable",
+  "prescriptionMissingBody": "Elle a peut-être été supprimée, ou aucun dentiste n’est enregistré dans ce cabinet.",
+  "medicationNumber": "Médicament {number}",
+  "@medicationNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "medicationName": "Nom",
+  "medicationNameHint": "Ex. Paracétamol 1 g",
+  "chooseMedication": "Choisir un médicament",
+  "addMedication": "Ajouter un médicament",
+  "removeMedication": "Retirer ce médicament",
+  "dose": "Dose",
+  "doseHint": "1 comprimé",
+  "frequency": "Fréquence",
+  "timesPerDay": "{count, plural, other{{count} fois par jour}}",
+  "@timesPerDay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "forDays": "{count, plural, =1{pendant 1 jour} other{pendant {count} jours}}",
+  "@forDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysCount": "{count, plural, =1{1 jour} other{{count} jours}}",
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "asInstructed": "Selon instructions",
+  "instructions": "Instructions",
+  "instructionsHint": "Après le repas, si douleur…",
+  "generalInstructions": "Instructions générales",
+  "documentLanguage": "Langue du document",
+  "preview": "Aperçu",
+  "print": "Imprimer",
+  "pdf": "PDF",
+  "paperSize": "Format",
+  "readyToPrint": "Prêt à imprimer.",
+  "printFailed": "L’impression n’a pas pu commencer",
+  "dentalSurgeon": "Chirurgien-dentiste",
+  "licenseShort": "Ordre n° {number}",
+  "@licenseShort": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "placeAndDay": "{place}, le {day}",
+  "@placeAndDay": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "patientFemale": "Patiente : {name}",
+  "@patientFemale": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "patientMale": "Patient : {name}",
+  "@patientMale": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stampAndSignature": "Cachet et signature",
+  "finalizePrescriptionTitle": "Finaliser l’ordonnance ?",
+  "finalizePrescriptionBody": "Elle sera verrouillée. Pour la changer ensuite, il faudra la dupliquer.",
+  "prescriptionFinalized": "Ordonnance finalisée",
+  "prescriptionLocked": "Cette ordonnance est verrouillée. Dupliquez-la pour en préparer une nouvelle.",
+  "duplicate": "Dupliquer",
+  "contraindicated": "Contre-indiqué : {allergy}",
+  "@contraindicated": {
+    "placeholders": {
+      "allergy": {
+        "type": "String"
+      }
+    }
+  },
+  "contraindicatedTitle": "{name} : contre-indiqué",
+  "@contraindicatedTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contraindicatedBody": "Une allergie enregistrée correspond à ce médicament : {allergy}.",
+  "@contraindicatedBody": {
+    "placeholders": {
+      "allergy": {
+        "type": "String"
+      }
+    }
+  },
+  "prescribeAnyway": "Prescrire quand même",
+  "chooseAnother": "Choisir un autre",
+  "allergyCheckNote": "La vérification dépend des allergies et des médicaments enregistrés. Elle ne remplace pas votre contrôle.",
+  "searchMedication": "Rechercher un médicament",
+  "addToMyList": "Ajouter « {name} » à ma liste",
+  "@addToMyList": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyMedications": "Votre liste de médicaments est vide",
+  "useCommonMedications": "Ajouter les médicaments courants",
+  "writeOneMedication": "Écrivez au moins un médicament.",
+  "medParacetamol": "Paracétamol 1 g",
+  "medIbuprofen": "Ibuprofène 400 mg",
+  "medAmoxicillin": "Amoxicilline 1 g",
+  "medAzithromycin": "Azithromycine 500 mg",
+  "medMetronidazole": "Métronidazole 500 mg",
+  "medChlorhexidine": "Chlorhexidine 0,12 %",
+  "classPainkiller": "Antalgique",
+  "classAntiInflammatory": "Anti-inflammatoire",
+  "classPenicillin": "Antibiotique, pénicilline",
+  "classMacrolide": "Antibiotique, macrolide",
+  "classAntibiotic": "Antibiotique",
+  "classAntiseptic": "Antiseptique"
 }

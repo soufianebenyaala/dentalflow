@@ -17,7 +17,7 @@ Write a safe, readable prescription in French or Arabic.
 ## Domain
 
 - **Entities:** `Prescription`, `PrescriptionItem`, `Medication`
-- **Use cases:** `CheckContraindications`, `FinalizePrescription`, `RenderPrescription`
+- **Rules:** `AllergyCheck`
 - **Repository contract:** `PrescriptionRepository`, `MedicationRepository`
 
 ## Data
@@ -25,10 +25,19 @@ Write a safe, readable prescription in French or Arabic.
 - **Sources:** Drift tables and the sync queue. No direct network call. PDF made on the device
 - **Tables:** `medications`, `prescriptions`, `prescription_items`, `patient_alerts`
 
+## Choices
+
+- The screen and the PDF read the same text (`PrescriptionText`), so they cannot differ.
+- In Arabic, each part of a sentence keeps its own order and a comma separates the dose from the frequency. Without this, "1 comprimé" followed by "3 مرات" could be read as 31.
+- `AllergyCheck` uses the codes of the list, the beginnings of penicillin names and the words of the recorded allergy. It warns when a medication is chosen, while a name is typed and again before finalizing. It never blocks the dentist.
+- An empty list offers common medications without doses.
+- A finalized prescription is duplicated, never changed. Its PDF is made again from the locked data, so no copy is stored.
+- What is typed by the dentist is not translated.
+
 ## Presentation
 
 - **State:** `PrescriptionEditorCubit`, `PrescriptionListCubit`
-- **Navigation:** `/prescriptions`, `/prescriptions/:id/preview`
+- **Navigation:** `/prescriptions`, `/prescriptions/new`, `/prescriptions/:id`, and a tab of the patient record
 
 ## Tests
 

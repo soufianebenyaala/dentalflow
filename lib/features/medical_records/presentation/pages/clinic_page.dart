@@ -155,6 +155,13 @@ class _Actions extends StatelessWidget {
           l10n.treatmentPlansHint,
           Routes.plans,
         ),
+      if (access.can(Permission.prescriptions))
+        (
+          DfIcons.prescription,
+          l10n.navPrescriptions,
+          l10n.prescriptionsHint,
+          Routes.prescriptions,
+        ),
       (
         DfIcons.stethoscope,
         l10n.newConsultation,
