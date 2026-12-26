@@ -27,9 +27,14 @@ sequenceDiagram
 | `patch` | Only the fields that changed |
 | `base` | The values those fields had before the change |
 | `status` | `pending`, `conflict`, `rejected` |
-| `attempts`, `next_attempt_at`, `last_error` | Retry and failure tracking |
+| `conflict_fields` | The fields to choose, for a conflict |
+| `error_code`, `error_message`, `attempts` | Failure tracking |
 
 Editing the same record again before it is sent adds an entry whose base is the previous local value. Entries are not merged, because the first may already be on its way.
+
+**Shadow.** While a record has waiting entries, its last server version is kept in `sync_shadows`. The visible record is that version with the waiting changes on top. The shadow is what a conflict is compared with, and what comes back when a refused change is given up.
+
+**Batches.** Up to 50 entries leave in order. A batch stops before the second change of the same record, since that change and those after it may depend on the first answer.
 
 ## Push
 
@@ -50,15 +55,15 @@ Answers: `applied`, `conflict` (with fields), `rejected` (with a code).
 | `DF002` | The record is locked | Shown, suggests a correction record |
 | `DF004`, `DF005` | Billing rule, overpayment | Shown in the invoice |
 
-While an entry of a record is in conflict or refused, later entries of that record wait. Records that depend on it may be refused in turn and are retried once it is solved.
+While an entry of a record is in conflict or refused, later entries of that record wait. Records that depend on it may be refused in turn. Once the first problem is solved, the entries refused after it are sent again by themselves.
 
 ## Pull
 
 `sync_pull(practice, table, cursor)` returns rows ordered by `(sync_xid, id)`. `sync_xid` is the transaction that last wrote the row. Rows from transactions newer than the oldest one still open are held back until the next call. A clock or a sequence could skip a row written by a slow transaction; this cannot. `supabase/tests/run_local.sh` proves it with two connections.
 
-A pulled row never replaces a local record that has waiting changes. It is kept as the new server version, and the waiting entry is settled by the next push.
+A pulled row never replaces a waiting change. It becomes the new shadow, its other fields appear at once, and the waiting entry is settled by the next push. A row with a lower version than the local one is ignored.
 
-**Epoch.** Every answer carries an identifier of the database history. After restoring a backup, run `update private.sync_epoch set epoch = gen_random_uuid()`. Devices then forget their cursors and download everything again.
+**Epoch.** Every answer carries an identifier of the database history. After restoring a backup, run `update private.sync_epoch set epoch = gen_random_uuid()`. Devices then forget their cursors and download everything again. Records created after the backup remain on the devices that had them, but the server does not know them any more: they are kept rather than deleted.
 
 **Access changes.** When the role or permissions of the member change, the device clears the tables it may no longer read and downloads the ones it gained.
 

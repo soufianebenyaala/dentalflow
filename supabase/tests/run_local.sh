@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Applies every migration to an empty throwaway PostgreSQL and runs the pgTAP suite.
+# With --with-app, also runs the application's synchronization engine against it.
 # Needs PostgreSQL 16+ and the pgtap extension. With Docker, prefer: supabase test db
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -35,4 +36,9 @@ sleep 0.7; run -Atc "$login $(row fast)" >/dev/null
 during="$(pull)"; wait; after="$(pull)"
 if [ "$during" = rows=0 ] && [ "$after" = rows=2 ]; then echo "ok - no row is skipped ($during, then $after)"
 else echo "not ok - $during, then $after"; status=1; fi
+if [ "${1:-}" = --with-app ]; then
+  echo "# application"
+  chmod 755 "$dir"
+  (cd "$here/../.." && DENTALFLOW_TEST_PG="$dir" flutter test test/contract) || status=1
+fi
 exit $status
