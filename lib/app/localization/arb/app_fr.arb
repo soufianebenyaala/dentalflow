@@ -54,5 +54,187 @@
   "configMissingBody": "Lancez l’application avec --dart-define-from-file=config/dev.json. Voir docs/supabase_setup.md.",
   "close": "Fermer",
   "cancel": "Annuler",
-  "required": "obligatoire"
+  "required": "obligatoire",
+  "openingData": "Ouverture de vos données locales…",
+  "welcomeTitle": "Votre cabinet, d’un geste à l’autre",
+  "welcomeBody": "Patients, agenda, odontogramme et factures, même sans connexion.",
+  "createPractice": "Créer mon cabinet",
+  "haveAccount": "J’ai déjà un compte",
+  "noAccount": "Pas encore de compte ?",
+  "brandPromise": "Tout votre cabinet, même sans connexion",
+  "loginTitle": "Bon retour",
+  "loginBody": "Connectez-vous pour retrouver votre cabinet.",
+  "email": "E-mail professionnel",
+  "emailHint": "nom@cabinet.tn",
+  "emailInvalid": "Saisissez un e-mail valide",
+  "password": "Mot de passe",
+  "passwordHint": "Votre mot de passe",
+  "passwordMissing": "Saisissez votre mot de passe",
+  "passwordRule": "8 caractères minimum",
+  "forgotPassword": "Mot de passe oublié ?",
+  "signIn": "Se connecter",
+  "offlineHelpTitle": "Sans réseau ?",
+  "offlineHelpBody": "Les appareils déjà connectés s’ouvrent sans réseau.",
+  "registerTitle": "Créer votre compte",
+  "registerBody": "Vous configurerez votre cabinet juste après.",
+  "fullName": "Nom et prénom",
+  "phone": "Téléphone",
+  "fieldRequired": "Ce champ est obligatoire",
+  "register": "Créer mon compte",
+  "confirmEmailTitle": "Confirmez votre e-mail",
+  "confirmEmailBody": "Nous avons envoyé un lien à {email}. Ouvrez-le, puis connectez-vous.",
+  "@confirmEmailBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "forgotTitle": "Mot de passe oublié",
+  "forgotBody": "Nous vous envoyons un lien pour en choisir un nouveau.",
+  "sendLink": "Envoyer le lien",
+  "linkSentTitle": "Lien envoyé",
+  "linkSentBody": "Si un compte existe pour {email}, un message vient de partir. Ouvrez le lien sur cet appareil.",
+  "@linkSentBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "backToLogin": "Revenir à la connexion",
+  "back": "Retour",
+  "resetTitle": "Nouveau mot de passe",
+  "resetBody": "Choisissez un mot de passe que vous n’utilisez nulle part ailleurs.",
+  "confirmPassword": "Confirmer le mot de passe",
+  "passwordsDiffer": "Les deux mots de passe sont différents",
+  "saveAndSignIn": "Enregistrer et se connecter",
+  "errorNetwork": "Le serveur ne répond pas. Vérifiez votre connexion, puis réessayez.",
+  "errorCredentials": "E-mail ou mot de passe incorrect.",
+  "errorEmailNotConfirmed": "Confirmez d’abord votre e-mail avec le lien reçu.",
+  "errorEmailUsed": "Un compte existe déjà avec cet e-mail.",
+  "errorWeakPassword": "Choisissez un mot de passe plus long ou différent du précédent.",
+  "errorTooMany": "Trop d’essais. Patientez quelques minutes.",
+  "errorSession": "Votre session a expiré. Reconnectez-vous.",
+  "errorPermission": "Vous n’avez pas accès à cette action.",
+  "errorInvalid": "Le serveur a refusé ces informations. Vérifiez-les.",
+  "errorStorage": "Les données locales n’ont pas pu être enregistrées.",
+  "errorUnexpected": "Une erreur inattendue s’est produite. Réessayez.",
+  "retry": "Réessayer",
+  "unavailableTitle": "Votre cabinet n’a pas pu être chargé",
+  "signOut": "Se déconnecter",
+  "signOutTitle": "Se déconnecter ?",
+  "signOutBody": "Vos données restent chiffrées sur cet appareil et reviendront à votre prochaine connexion.",
+  "signOutWaiting": "{count, plural, one{{count} modification n’est pas encore envoyée.} other{{count} modifications ne sont pas encore envoyées.}}",
+  "@signOutWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "signOutWaitingBody": "Elles partiront après votre prochaine connexion. Si vous effacez cet appareil, elles seront perdues.",
+  "signOutErase": "Se déconnecter et effacer cet appareil",
+  "unlockTitle": "Saisissez votre code",
+  "unlockBody": "Le code local de {name} sur cet appareil.",
+  "@unlockBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "localCode": "Code local",
+  "unlock": "Ouvrir",
+  "usePassword": "Utiliser mon mot de passe",
+  "codeWrong": "{count, plural, one{Code incorrect. Il reste {count} essai.} other{Code incorrect. Il reste {count} essais.}}",
+  "@codeWrong": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "codeDelayed": "Trop d’essais. Réessayez à {time}.",
+  "@codeDelayed": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "codeRevoked": "Le code a été supprimé après trop d’essais. Utilisez votre mot de passe.",
+  "codeHelp": "6 chiffres pour ouvrir DentalFlow sur cet appareil, même sans réseau.",
+  "codeRule": "6 chiffres, sans suite ni répétition simple",
+  "codeActive": "Le code est actif sur cet appareil.",
+  "save": "Enregistrer",
+  "remove": "Supprimer",
+  "security": "Sécurité",
+  "account": "Compte",
+  "stepOf": "Étape {step} sur {total}",
+  "@stepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "setupPracticeTitle": "Créez votre cabinet",
+  "setupPracticeBody": "C’est l’espace que votre équipe partagera.",
+  "practiceName": "Nom du cabinet",
+  "practiceType": "Type d’exercice",
+  "typeIndividual": "Cabinet individuel",
+  "typeGroup": "Cabinet de groupe",
+  "typeClinic": "Clinique dentaire",
+  "region": "Gouvernorat",
+  "setupDentistTitle": "Votre profil de dentiste",
+  "setupDentistBody": "Ces informations figurent sur vos ordonnances.",
+  "displayName": "Nom affiché",
+  "licenseNumber": "Numéro d’inscription à l’Ordre",
+  "specialty": "Spécialité",
+  "specialtyGeneral": "Omnipratique",
+  "specialtyOrthodontics": "Orthodontie",
+  "specialtyPeriodontics": "Parodontologie",
+  "specialtyPediatric": "Pédodontie",
+  "setupInfoTitle": "Informations du cabinet",
+  "setupInfoBody": "Elles apparaissent sur vos factures et rendez-vous.",
+  "address": "Adresse",
+  "practicePhone": "Téléphone du cabinet",
+  "taxId": "Matricule fiscal",
+  "taxIdHint": "Facultatif pour commencer",
+  "usualHours": "Horaires habituels",
+  "mondayToFriday": "Lundi à vendredi",
+  "saturday": "Samedi",
+  "sunday": "Dimanche",
+  "closed": "Fermé",
+  "continueLabel": "Continuer",
+  "setupInviteTitle": "Invitez votre équipe",
+  "setupInviteBody": "Chacun ne voit que ce dont il a besoin.",
+  "colleagueEmail": "E-mail du collaborateur",
+  "role": "Rôle",
+  "roleSecretary": "Secrétaire",
+  "roleAssistant": "Assistant",
+  "roleDentist": "Dentiste",
+  "roleSecretaryHelp": "Agenda, patients, factures. Pas de saisie clinique.",
+  "roleAssistantHelp": "Agenda, patients, stock.",
+  "roleDentistHelp": "Accès clinique complet.",
+  "invite": "Inviter",
+  "inviteReady": "Invitation prête",
+  "inviteHelp": "Aucun e-mail ne part pour l’instant. Demandez à la personne de créer un compte avec cette adresse : l’invitation l’attendra.",
+  "later": "Plus tard",
+  "setupDoneTitle": "Votre cabinet est prêt",
+  "setupDoneBody": "Tout est enregistré sur cet appareil et dans votre espace.",
+  "openDashboard": "Ouvrir le tableau de bord",
+  "invitedTitle": "Vous êtes invité",
+  "invitedBody": "Rejoignez l’équipe, ou créez votre propre cabinet.",
+  "join": "Rejoindre",
+  "switchPractice": "Changer de cabinet",
+  "sessionExpiredTitle": "Reconnectez-vous",
+  "sessionExpiredBody": "Votre travail continue sur cet appareil. Reconnectez-vous pour l’envoyer.",
+  "syncNow": "Synchroniser maintenant",
+  "syncNever": "À synchroniser",
+  "errorKeyStore": "Le trousseau de cet appareil ne répond pas. Déverrouillez-le, puis réessayez."
 }

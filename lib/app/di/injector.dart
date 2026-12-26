@@ -1,20 +1,104 @@
+import 'dart:io';
+
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dentalflow/app/config/app_config.dart';
+import 'package:dentalflow/core/database/database_opener.dart';
+import 'package:dentalflow/core/session/account_workspace.dart';
+import 'package:dentalflow/core/session/workspace.dart';
+import 'package:dentalflow/core/sync/supabase_sync_remote.dart';
+import 'package:dentalflow/core/sync/sync_cubit.dart';
+import 'package:dentalflow/core/sync/sync_remote.dart';
+import 'package:dentalflow/features/authentication/data/secure_local_code_repository.dart';
+import 'package:dentalflow/features/authentication/data/secure_session_storage.dart';
+import 'package:dentalflow/features/authentication/data/supabase_auth_repository.dart';
+import 'package:dentalflow/features/authentication/domain/auth_repository.dart';
+import 'package:dentalflow/features/authentication/domain/local_code.dart';
+import 'package:dentalflow/features/authentication/presentation/cubit/session_cubit.dart';
+import 'package:dentalflow/features/practice/data/supabase_practice_repository.dart';
+import 'package:dentalflow/features/practice/domain/practice.dart';
 import 'package:dentalflow/features/settings/data/shared_preferences_settings_repository.dart';
 import 'package:dentalflow/features/settings/domain/device_settings.dart';
 import 'package:dentalflow/features/settings/presentation/cubit/settings_cubit.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:uuid/uuid.dart';
 
-/// Used only inside `lib/app`. Everything else receives its dependencies
-/// through constructors.
+/// Used only inside `lib/app` and `main`. Everything else receives its
+/// dependencies through constructors.
 final GetIt getIt = GetIt.instance;
 
+typedef NewId = String Function();
+typedef Now = DateTime Function();
+
 Future<void> configureDependencies(AppConfig config) async {
-  getIt.registerSingleton<AppConfig>(config);
-  await _registerSettings();
+  await _registerCore(config);
+  await _registerWorkspace();
+  _registerRepositories();
+  await _registerCubits();
 }
 
-Future<void> _registerSettings() async {
+Future<void> _registerCore(AppConfig config) async {
+  const storage = FlutterSecureStorage();
+  final supabase = await Supabase.initialize(
+    url: config.supabaseUrl,
+    publishableKey: config.supabasePublishableKey,
+    authOptions: const FlutterAuthClientOptions(
+      localStorage: SecureSessionStorage(storage),
+      pkceAsyncStorage: SecurePkceStorage(storage),
+    ),
+  );
+  getIt
+    ..registerSingleton<AppConfig>(config)
+    ..registerSingleton<FlutterSecureStorage>(storage)
+    ..registerSingleton<SupabaseClient>(supabase.client)
+    ..registerSingleton<NewId>(const Uuid().v4)
+    ..registerSingleton<Now>(DateTime.now);
+}
+
+Future<void> _registerWorkspace() async {
+  final support = await getApplicationSupportDirectory();
+  getIt
+    ..registerSingleton<SyncRemote>(SupabaseSyncRemote(getIt()))
+    ..registerSingleton(
+      AccountWorkspace(
+        opener: DatabaseOpener(
+          directory: Directory(p.join(support.path, 'databases')),
+          keys: SecureDatabaseKeyStore(getIt()),
+          now: getIt<Now>(),
+        ),
+        remote: getIt(),
+        connectivity: _connectivity,
+        newId: getIt<NewId>(),
+        now: getIt<Now>(),
+      ),
+    )
+    ..registerSingleton<Workspace>(getIt<AccountWorkspace>());
+}
+
+Stream<bool> _connectivity() => Connectivity().onConnectivityChanged.map(
+  (results) => results.any((result) => result != ConnectivityResult.none),
+);
+
+void _registerRepositories() => getIt
+  ..registerLazySingleton<AuthRepository>(
+    () => SupabaseAuthRepository(
+      getIt<SupabaseClient>().auth,
+      getIt(),
+      redirectUrl: AppConfig.authRedirectUrl,
+    ),
+  )
+  ..registerLazySingleton<LocalCodeRepository>(
+    () => SecureLocalCodeRepository(getIt(), now: getIt<Now>()),
+  )
+  ..registerLazySingleton<PracticeRepository>(
+    () => SupabasePracticeRepository(getIt(), getIt()),
+  );
+
+Future<void> _registerCubits() async {
   final preferences = await SharedPreferencesWithCache.create(
     cacheOptions: const SharedPreferencesWithCacheOptions(
       allowList: SharedPreferencesSettingsRepository.keys,
@@ -24,5 +108,20 @@ Future<void> _registerSettings() async {
     ..registerSingleton<DeviceSettingsRepository>(
       SharedPreferencesSettingsRepository(preferences),
     )
-    ..registerSingleton(SettingsCubit(getIt()));
+    ..registerSingleton(SettingsCubit(getIt()))
+    ..registerSingleton(
+      SyncCubit(
+        getIt<AccountWorkspace>().syncStatuses,
+        getIt<Workspace>().synchronize,
+      ),
+    )
+    ..registerSingleton(
+      SessionCubit(
+        auth: getIt(),
+        workspace: getIt(),
+        practices: getIt(),
+        codes: getIt(),
+        now: getIt<Now>(),
+      ),
+    );
 }

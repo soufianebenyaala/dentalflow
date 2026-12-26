@@ -16,10 +16,9 @@ void main() {
   late StreamController<bool> network;
   late SyncCoordinator coordinator;
 
-  setUp(() async {
-    server = FakeServer();
+  setUp(() {
+    server = FakeServer()..addMember(practiceId);
     device = Device(server);
-    await device.join();
     network = StreamController<bool>.broadcast();
     coordinator = SyncCoordinator(
       engine: device.engine,

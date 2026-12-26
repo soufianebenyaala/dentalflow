@@ -1,9 +1,12 @@
 import 'package:dentalflow/app/localization/l10n.dart';
 import 'package:dentalflow/app/shell/section.dart';
+import 'package:dentalflow/app/shell/sidebar_identity.dart';
+import 'package:dentalflow/app/shell/sync_badge.dart';
 import 'package:dentalflow/app/theme/tokens.dart';
 import 'package:dentalflow/core/widgets/df_button.dart';
 import 'package:dentalflow/core/widgets/df_icon.dart';
 import 'package:dentalflow/core/widgets/df_logo.dart';
+import 'package:dentalflow/core/widgets/df_page_accessory.dart';
 import 'package:dentalflow/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -27,7 +30,10 @@ class AppShell extends StatelessWidget {
     final current = AppSection.values[shell.currentIndex];
     if (!Breakpoint.isDesktop(context)) {
       return Scaffold(
-        body: SafeArea(bottom: false, child: shell),
+        body: SafeArea(
+          bottom: false,
+          child: PageAccessory(accessory: const SyncBadge(), child: shell),
+        ),
         bottomNavigationBar: _BottomBar(current: current, onOpen: _open),
       );
     }
@@ -92,6 +98,10 @@ class _Sidebar extends StatelessWidget {
                   : const DfLogo(width: 146, onNavy: true),
             ),
             const SizedBox(height: 14),
+            if (!folded) ...[
+              const PracticeSwitcher(),
+              const SizedBox(height: 14),
+            ],
             // On a low window the list scrolls and the last sections stay
             // reachable at its end.
             Expanded(
@@ -119,6 +129,8 @@ class _Sidebar extends StatelessWidget {
                 ),
               ),
             ),
+            const SizedBox(height: 14),
+            SidebarPerson(folded: folded),
           ],
         ),
       ),
@@ -189,7 +201,7 @@ class _SidebarItem extends StatelessWidget {
   }
 }
 
-/// Search, synchronization, notifications and creation join this bar with the
+/// Search, notifications and creation join this bar with the
 /// features they open.
 class _TopBar extends StatelessWidget {
   const _TopBar();
@@ -212,6 +224,7 @@ class _TopBar extends StatelessWidget {
             onPressed: context.read<SettingsCubit>().toggleSidebar,
           ),
         const Spacer(),
+        const SyncBadge(),
       ],
     ),
   );

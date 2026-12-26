@@ -4,9 +4,19 @@ import 'package:equatable/equatable.dart';
 /// The two server functions, as the engine sees them. Methods throw
 /// [SyncException] when the whole call fails.
 abstract interface class SyncRemote {
+  /// The practices of the signed-in person, with their own member records.
+  Future<RemoteMemberships> memberships();
+
   Future<PushAnswer> push(List<SyncOperation> operations);
 
   Future<PullPage> pull(String practiceId, String table, PullCursor after);
+}
+
+class RemoteMemberships {
+  const RemoteMemberships({required this.members, required this.practices});
+
+  final List<ServerRow> members;
+  final List<ServerRow> practices;
 }
 
 class SyncOperation extends Equatable {

@@ -63,3 +63,9 @@ File names match the versions recorded by the project, so `db push` sees nothing
 ## Storage
 
 One private bucket, `patient-documents`: 50 MB per file, JPEG, PNG, PDF and DICOM. Path `<practice>/<patient>/<document>`. The document record must reach the server before its file.
+
+## E-mail links in the application
+
+`tn.dentalflow.app://auth-callback` is declared in `android/app/src/main/AndroidManifest.xml` and in the `Info.plist` of iOS and macOS. Changing the application id means changing it there, in `AppConfig.authRedirectUrl` and in the dashboard.
+
+macOS also needs a signing team, because the key store uses a keychain access group. Linux builds need `libsecret-1-dev`.

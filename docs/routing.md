@@ -10,9 +10,13 @@ One `redirect` function reads `SessionCubit` and the router refreshes when it ch
 | --- | --- | --- |
 | Starting | `/splash` | `/splash` |
 | Signed out | `/welcome`, `/login`, `/register`, `/forgot-password` | `/welcome` on mobile, `/login` on desktop |
+| Password recovery link opened | `/reset-password` | `/reset-password` |
+| Practices could not be read the first time | `/splash`, with a retry | `/splash` |
 | Signed in, no practice | `/setup` | `/setup` |
 | Locked | `/unlock` | `/unlock` |
-| Ready | The application | `/home` when coming from the pages above |
+| Ready | The application, `/setup` to finish inviting, `/renew-session` | `/home` when coming from the pages above |
+
+Pages change with `go`, never `push`: a pushed page stays on top when the session changes, so it would stay visible over the lock. A test refuses `context.push`. Details of a record are nested routes, which keep the back button.
 
 The requested location is kept in `from`, so a link opens after sign-in or unlock.
 
@@ -29,4 +33,4 @@ Each section declares the permission it needs. Without it, the section stays in 
 
 `/home`, `/patients`, `/patients/:patientId`, `/agenda`, `/clinical`, `/odontogram`, `/treatments`, `/prescriptions`, `/documents`, `/invoices`, `/payments`, `/inventory`, `/reports`, `/staff`, `/subscription`, `/settings`, `/sync`, `/more`.
 
-Deep links use the same paths. The password recovery link opens `/reset-password`; its scheme is set in [supabase_setup.md](supabase_setup.md).
+E-mail links use `tn.dentalflow.app://auth-callback`. The Supabase package receives them, not the router, and the session then leads to the right page. Setup is in [supabase_setup.md](supabase_setup.md).

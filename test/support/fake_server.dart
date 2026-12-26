@@ -35,6 +35,42 @@ class FakeServer implements SyncRemote {
     };
   }
 
+  /// Whose memberships are asked for.
+  String user = 'a0000000-0000-0000-0000-000000000001';
+
+  void addMember(
+    String practice, {
+    String role = 'dentist',
+    bool isOwner = true,
+  }) {
+    write('practices', {'id': practice, 'name': 'Cabinet El Menzah'});
+    write('practice_members', {
+      'id': 'm-$user-$practice',
+      'practice_id': practice,
+      'user_id': user,
+      'role': role,
+      'is_owner': isOwner,
+      'status': 'active',
+      'display_name': 'Dr Mansouri',
+    });
+  }
+
+  @override
+  Future<RemoteMemberships> memberships() async {
+    if (failure case final problem?) throw SyncException(problem);
+    final members = table('practice_members').values
+        .where((m) => m['user_id'] == user)
+        .toList();
+    final ids = {for (final member in members) member['practice_id']};
+    return RemoteMemberships(
+      members: members,
+      practices: [
+        for (final practice in table('practices').values)
+          if (ids.contains(practice['id'])) practice,
+      ],
+    );
+  }
+
   @override
   Future<PushAnswer> push(List<SyncOperation> operations) async {
     await beforePush?.call();

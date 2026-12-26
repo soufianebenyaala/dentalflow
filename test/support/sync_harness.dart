@@ -30,19 +30,6 @@ class Device {
   late final LocalAccess access;
   late final SyncEngine engine;
 
-  Future<void> join({String role = 'dentist', bool isOwner = true}) => db
-      .into(db.practiceMembers)
-      .insertOnConflictUpdate(
-        PracticeMembersCompanion.insert(
-          id: 'm-$userId',
-          practiceId: practiceId,
-          userId: access.userId,
-          role: role,
-          isOwner: Value(isOwner),
-          displayName: 'Dr Test',
-        ),
-      );
-
   Future<String> addPatient(String name, {String? phone}) async {
     final id = const Uuid().v4();
     await store.insert(

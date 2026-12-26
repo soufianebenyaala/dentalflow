@@ -70,12 +70,17 @@ class SyncEngine {
   /// Completes when both directions are done. Throws [SyncException] when the
   /// cycle was interrupted; what was received until then is kept.
   Future<void> run() async {
+    await refreshMemberships();
     await _push();
     for (final practiceId in await _access.practices()) {
       await _pull(practiceId);
     }
     await _store.markSuccess();
   }
+
+  /// Learns which practices the person joined or left.
+  Future<void> refreshMemberships() async =>
+      _store.applyMemberships(_access.userId, await _remote.memberships());
 
   Future<void> _push() async {
     while (true) {

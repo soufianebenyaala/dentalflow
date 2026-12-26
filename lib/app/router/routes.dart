@@ -1,5 +1,17 @@
 /// Every path of the application. Widgets navigate with these constants.
 abstract final class Routes {
+  static const splash = '/splash';
+  static const welcome = '/welcome';
+  static const login = '/login';
+  static const register = '/register';
+  static const forgotPassword = '/forgot-password';
+  static const resetPassword = '/reset-password';
+  static const unlock = '/unlock';
+  static const setup = '/setup';
+
+  /// Signing in again without leaving the work, when the session expired.
+  static const renewSession = '/renew-session';
+
   static const home = '/home';
   static const patients = '/patients';
   static const agenda = '/agenda';
