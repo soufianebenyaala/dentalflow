@@ -6,7 +6,7 @@ Nothing is deployed. This is the plan for phase 9 (T0024).
 | --- | --- | --- |
 | Configuration | `config/dev.json` | `config/prod.json`, from the secrets of the build service |
 | Application id | `tn.dentalflow.app` | same |
-| Data | Invented | Real, after [ADR-0004](decisions/0004-supabase-hosting.md) is settled |
+| Data | Invented | Real, on a Tunisian host, once the conditions of [ADR-0004](decisions/0004-supabase-hosting.md) are met |
 
 The identifier `tn.dentalflow.app` is provisional. It cannot change after the first store release: confirm it, with the ownership of the matching domain, before T0024.
 

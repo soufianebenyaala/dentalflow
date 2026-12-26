@@ -2,7 +2,7 @@
 
 This document describes measures. It does not claim conformity with any law.
 
-## Health data hosting: open point
+## Health data hosting
 
 Public guides of the Tunisian data protection authority say that processing health data needs a declaration and prior authorization, and that hosting outside Tunisia is not allowed. Supabase cloud has no region there. Until the owner has confirmed the rule and chosen a host:
 
@@ -10,7 +10,7 @@ Public guides of the Tunisian data protection authority say that processing heal
 - no practice is invited to use it;
 - nothing in the code depends on the hosted service: the same migrations run on a self-hosted Supabase.
 
-Details and options: [ADR-0004](decisions/0004-supabase-hosting.md).
+Decided on 2026-12-26: a host in Tunisia, with Supabase run by us. The host and the legal confirmation are still to come: [ADR-0004](decisions/0004-supabase-hosting.md).
 
 ## Access
 

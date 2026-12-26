@@ -1,6 +1,6 @@
 # 0004: Where health data is hosted
 
-**State: open. The owner decides, with legal advice.**
+**State: decided on 2026-12-26 by the owner: option A.** Supabase, run by us, with a host in Tunisia. The legal points below are still to be confirmed.
 
 **Context.** The project requires Supabase. Its cloud has no region in Tunisia. Two public guides linked to the Tunisian authority (INPDP) say:
 
@@ -17,6 +17,13 @@ These are secondary sources, read on 2026-12-26 through an automatic summary. Th
 | B. Supabase cloud in Europe, with an authorization | Nothing to operate | May be refused, and takes an unknown time |
 | C. Local only at first, no cloud | No transfer | No sharing between devices, a lost device is lost data |
 
-**Recommendation.** Develop on the hosted project with invented data, ask the question now, and plan for A.
+**Consequences.**
 
-**Until then.** No real patient data on the hosted project.
+- `dentalflow-dev` stays for development, with invented data only.
+- The application and the migrations use only what a self-hosted Supabase offers: PostgreSQL, Auth, Storage and the REST interface.
+- We operate the server: updates, encrypted backups tested by restoring them, monitoring and e-mail sending. T0024 covers it.
+
+**Before the first real patient.**
+
+- Choose the host and check its accreditation. The owner signs and pays.
+- Confirm with the INPDP or a lawyer the declaration, the authorization, and whether backups must stay in Tunisia.
