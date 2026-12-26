@@ -115,6 +115,39 @@ void main() {
     expect((await read()).single.place, FilePlace.device);
   });
 
+  test('the files of the expected patients come by themselves', () async {
+    await add('d');
+    await synchronize();
+    await forgetFile('d');
+    Future<FilePlace> afterKeeping() async {
+      await account.workspace.services.files.keepExpected();
+      return (await read()).single.place;
+    }
+
+    Future<void> expectPatient(String id, Duration when, String status) =>
+        account.workspace.services.store.insert(
+          account.db.appointments,
+          AppointmentsCompanion.insert(
+            id: id,
+            practiceId: practiceId,
+            patientId: 'p1',
+            dentistId: offlineDentist,
+            startsAt: DateTime.now().add(when),
+            durationMinutes: 30,
+            status: Value(status),
+          ),
+        );
+    await expectPatient('later', const Duration(days: 4), 'planned');
+    await expectPatient('cancelled', const Duration(hours: 2), 'cancelled');
+    expect(await afterKeeping(), FilePlace.online);
+
+    await expectPatient('soon', const Duration(hours: 2), 'planned');
+    account.files.failure = const SyncException(SyncProblem.unreachable);
+    expect(await afterKeeping(), FilePlace.online);
+    account.files.failure = null;
+    expect(await afterKeeping(), FilePlace.device);
+  });
+
   test('a damaged file is refused', () async {
     await add('d');
     await synchronize();

@@ -6,6 +6,7 @@ import 'package:dentalflow/core/widgets/df_icon.dart';
 import 'package:dentalflow/core/widgets/df_list.dart';
 import 'package:dentalflow/core/widgets/df_panel.dart';
 import 'package:dentalflow/core/widgets/df_status.dart';
+import 'package:dentalflow/core/widgets/df_switch.dart';
 import 'package:dentalflow/features/documents/presentation/document_labels.dart';
 import 'package:dentalflow/features/settings/domain/device_settings.dart';
 import 'package:dentalflow/features/settings/presentation/cubit/settings_cubit.dart';
@@ -121,6 +122,12 @@ class StorageSection extends StatelessWidget {
                 ),
               ),
           ],
+        ),
+        DfSwitch(
+          label: l10n.keepFiles,
+          help: l10n.keepFilesHelp,
+          value: context.select((SettingsCubit c) => c.state.keepsFiles),
+          onChanged: context.read<SettingsCubit>().setKeepsFiles,
         ),
         Text(
           storage.free == 0

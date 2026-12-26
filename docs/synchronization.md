@@ -85,7 +85,7 @@ The person chooses between "Cet appareil" and the other version. Keeping their o
 
 ## When it runs
 
-At launch, after each save (short delay), when connectivity returns, every few minutes while open, on "Synchroniser maintenant", and in the background where the system allows it. iOS decides alone when background work runs, and desktop systems run it only while the application is open.
+At launch, after each save (short delay), when connectivity returns, every few minutes while open, and on "Synchroniser maintenant". Not in the background yet (T0027): iOS decides alone when such work runs, and desktop systems run it only while the application is open. Nothing is lost meanwhile, as the queue is on the device.
 
 **A network is not a success.** Connectivity only triggers an attempt. The status says "À jour" only after a push that left nothing waiting and a pull that completed.
 

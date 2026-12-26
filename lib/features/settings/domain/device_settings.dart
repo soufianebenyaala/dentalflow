@@ -20,6 +20,7 @@ class DeviceSettings extends Equatable {
     this.theme = AppThemeChoice.system,
     this.sidebarFolded = false,
     this.lockMinutes = 5,
+    this.keepsFiles = true,
   });
 
   /// Null follows the language of the device, or French.
@@ -30,20 +31,31 @@ class DeviceSettings extends Equatable {
   /// Minutes away from the application before the local code is asked again.
   final int lockMinutes;
 
+  /// Whether the documents of the patients of the day are kept here.
+  final bool keepsFiles;
+
   DeviceSettings copyWith({
     AppLanguage? language,
     AppThemeChoice? theme,
     bool? sidebarFolded,
     int? lockMinutes,
+    bool? keepsFiles,
   }) => DeviceSettings(
     language: language ?? this.language,
     theme: theme ?? this.theme,
     sidebarFolded: sidebarFolded ?? this.sidebarFolded,
     lockMinutes: lockMinutes ?? this.lockMinutes,
+    keepsFiles: keepsFiles ?? this.keepsFiles,
   );
 
   @override
-  List<Object?> get props => [language, theme, sidebarFolded, lockMinutes];
+  List<Object?> get props => [
+    language,
+    theme,
+    sidebarFolded,
+    lockMinutes,
+    keepsFiles,
+  ];
 }
 
 abstract interface class DeviceSettingsRepository {

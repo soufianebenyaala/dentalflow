@@ -29,6 +29,9 @@ class FileTransfer {
   final FileRemote _remote;
   final DateTime Function() _now;
 
+  /// Files that the server could not give: not asked again until a restart.
+  final _missing = <String>{};
+
   static String pathOf(DocumentRow row) =>
       '${row.practiceId}/${row.patientId}/${row.id}';
 
@@ -96,6 +99,45 @@ class FileTransfer {
           ),
         );
     return bytes;
+  }
+
+  /// Brings the latest documents of the patients expected about now, so that
+  /// they open without a network. A few at a time: the next synchronization
+  /// brings the others. Never fails, as nothing depends on it.
+  Future<void> keepExpected({int perPatient = 10, int atOnce = 10}) async {
+    final now = _now();
+    final rows = await _db
+        .customSelect(
+          'SELECT id FROM (SELECT d.id AS id, row_number() OVER '
+          '(PARTITION BY d.patient_id ORDER BY d.created_at DESC) AS rank '
+          'FROM documents d WHERE d.deleted_at IS NULL '
+          'AND d.uploaded_at IS NOT NULL AND d.patient_id IN '
+          '(SELECT a.patient_id FROM appointments a WHERE a.deleted_at IS NULL '
+          "AND a.status <> 'cancelled' AND a.starts_at BETWEEN ? AND ?)) "
+          'WHERE rank <= ? '
+          'AND id NOT IN (SELECT document_id FROM document_files)',
+          variables: [
+            // Today and tomorrow, whatever the hour.
+            Variable(
+              now.subtract(const Duration(hours: 12)).microsecondsSinceEpoch,
+            ),
+            Variable(now.add(const Duration(hours: 36)).microsecondsSinceEpoch),
+            Variable(perPatient),
+          ],
+        )
+        .get();
+    final wanted = rows
+        .map((row) => row.read<String>('id'))
+        .where((id) => !_missing.contains(id))
+        .take(atOnce);
+    for (final id in wanted) {
+      try {
+        await open(id);
+      } on SyncException catch (error) {
+        if (error.problem != SyncProblem.unexpected) return;
+        _missing.add(id);
+      }
+    }
   }
 
   Future<int> countWaiting() =>

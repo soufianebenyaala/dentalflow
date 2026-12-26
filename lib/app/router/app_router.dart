@@ -48,6 +48,8 @@ import 'package:dentalflow/features/settings/domain/practice_settings.dart';
 import 'package:dentalflow/features/settings/presentation/settings_routes.dart';
 import 'package:dentalflow/features/staff/domain/staff_repository.dart';
 import 'package:dentalflow/features/staff/presentation/staff_route.dart';
+import 'package:dentalflow/features/synchronization/domain/sync_overview.dart';
+import 'package:dentalflow/features/synchronization/presentation/sync_routes.dart';
 import 'package:dentalflow/features/treatments/domain/treatment_repository.dart';
 import 'package:dentalflow/features/treatments/presentation/treatment_routes.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -74,6 +76,7 @@ class RouterDependencies {
     required this.staff,
     required this.settings,
     required this.storage,
+    required this.syncOverview,
     required this.fileSource,
     required this.medications,
     required this.output,
@@ -98,6 +101,7 @@ class RouterDependencies {
   final StaffRepository staff;
   final PracticeSettingsRepository settings;
   final LocalStorageRepository storage;
+  final SyncOverviewRepository syncOverview;
   final FileSource fileSource;
   final MedicationRepository medications;
   final DocumentOutput output;
@@ -336,15 +340,20 @@ GoRouter createRouter(
                     output: dependencies.output,
                     now: dependencies.now,
                   )
-                else if (section == AppSection.settings)
+                else if (section == AppSection.settings) ...[
+                  // Before the sections, whose path would match too.
+                  syncRoute(
+                    overview: dependencies.syncOverview,
+                    now: dependencies.now,
+                  ),
                   ...settingsRoutes(
                     session: session,
                     auth: dependencies.auth,
                     practices: dependencies.practices,
                     settings: dependencies.settings,
                     storage: dependencies.storage,
-                  )
-                else if (section == AppSection.staff)
+                  ),
+                ] else if (section == AppSection.staff)
                   staffRoute(
                     staff: dependencies.staff,
                     practices: dependencies.practices,
