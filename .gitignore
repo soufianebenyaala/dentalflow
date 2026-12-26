@@ -1,0 +1,30 @@
+# Flutter and Dart
+.dart_tool/
+.flutter-plugins-dependencies
+.packages
+build/
+coverage/
+*.log
+
+# Configuration with project values
+config/*.json
+!config/example.json
+.env*
+
+# Signing
+*.jks
+*.keystore
+key.properties
+*.p12
+*.mobileprovision
+
+# Supabase
+supabase/.branches/
+supabase/.temp/
+
+# IDE and system
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
