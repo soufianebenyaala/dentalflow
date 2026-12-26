@@ -5,6 +5,8 @@ Versions checked on pub.dev on 2026-12-26 with Flutter 3.50.4.
 | Package | Reason |
 | --- | --- |
 | `flutter_bloc`, `go_router`, `freezed`, `json_serializable`, `get_it`, `drift`, `supabase_flutter`, `equatable` | Required by the project |
+| `material_ui` | Since Flutter 3.47, Material lives in this official package and `package:flutter/material.dart` is deprecated |
+| `shared_preferences` | Language, theme and sidebar of the device, needed before sign-in. Nothing sensitive |
 | `sqlite3` | Drift's engine. Its build option `sqlite3mc` gives the encryption. `sqlcipher_flutter_libs` is discontinued |
 | `flutter_secure_storage` | Database key and session in the system key store |
 | `connectivity_plus` | A hint to try synchronizing. Never proof of success |

@@ -6,6 +6,12 @@ build/
 coverage/
 *.log
 
+# Generated code, see docs/coding_standards.md
+*.g.dart
+*.freezed.dart
+*.drift.dart
+lib/app/localization/generated/
+
 # Configuration with project values
 config/*.json
 !config/example.json

@@ -11,7 +11,7 @@ A task file is written when the task is close. Later tasks are only listed here.
 | [T0003](T0003.md) | Documentation structure | T0001 | HIGH | COMPLETED | 100 % | `docs/` |
 | [T0004](T0004.md) | Supabase project | T0002 | HIGH | REVIEW | 80 % | `docs/supabase_setup.md` |
 | [T0005](T0005.md) | Database schema and access rules | T0004 | HIGH | REVIEW | 95 % | `supabase/` |
-| [T0007](T0007.md) | Flutter foundation | T0002 | HIGH | NOT_STARTED | 0 % | `lib/app`, `lib/core` |
+| [T0007](T0007.md) | Flutter foundation | T0002 | HIGH | REVIEW | 95 % | `lib/app`, `lib/core` |
 | [T0008](T0008.md) | Local database and synchronization | T0005, T0007 | HIGH | NOT_STARTED | 0 % | `lib/core/{database,sync}` |
 | [T0006](T0006.md) | Authentication and practice setup | T0005, T0007, T0008 | HIGH | NOT_STARTED | 0 % | `lib/features/authentication` |
 | [T0009](T0009.md) | Design system components | T0007 | HIGH | NOT_STARTED | 0 % | `lib/core/widgets` |
