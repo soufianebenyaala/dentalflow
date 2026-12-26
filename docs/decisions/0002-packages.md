@@ -31,4 +31,4 @@ Tests: `bloc_test`, `mocktail`.
 
 Not used: `dartz` or `fpdart` (Dart's sealed classes cover the need), `injectable` (a generator for a few lines), `riverpod`, `provider` and others (excluded by the project).
 
-Later, with their task: `workmanager` (T0023), an error reporting service (T0024).
+Later, with their task: `workmanager` (T0027), an error reporting service (T0024).

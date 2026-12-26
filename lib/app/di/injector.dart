@@ -49,6 +49,8 @@ import 'package:dentalflow/features/settings/presentation/cubit/settings_cubit.d
 import 'package:dentalflow/features/staff/data/staff_remote.dart';
 import 'package:dentalflow/features/staff/data/synced_staff_repository.dart';
 import 'package:dentalflow/features/staff/domain/staff_repository.dart';
+import 'package:dentalflow/features/synchronization/data/local_sync_overview_repository.dart';
+import 'package:dentalflow/features/synchronization/domain/sync_overview.dart';
 import 'package:dentalflow/features/treatments/data/local_treatment_repository.dart';
 import 'package:dentalflow/features/treatments/domain/treatment_repository.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -105,6 +107,7 @@ Future<void> _registerWorkspace() async {
         remote: getIt(),
         files: SupabaseFileRemote(getIt()),
         connectivity: _connectivity,
+        keepsFiles: () => getIt<SettingsCubit>().state.keepsFiles,
         newId: getIt<NewId>(),
         now: getIt<Now>(),
       ),
@@ -173,6 +176,9 @@ void _registerRepositories() => getIt
   )
   ..registerLazySingleton<LocalStorageRepository>(
     () => DatabaseStorageRepository(getIt()),
+  )
+  ..registerLazySingleton<SyncOverviewRepository>(
+    () => LocalSyncOverviewRepository(getIt()),
   )
   ..registerLazySingleton<StaffRepository>(
     () => SyncedStaffRepository(

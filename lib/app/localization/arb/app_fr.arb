@@ -1808,5 +1808,219 @@
         "type": "String"
       }
     }
-  }
+  },
+  "syncTitle": "Synchronisation",
+  "syncDoneTitle": "Tout est enregistré et synchronisé.",
+  "syncLastAt": "Dernière synchronisation {when}",
+  "@syncLastAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "syncToday": "aujourd’hui à {time}",
+  "@syncToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncOnDay": "le {day} à {time}",
+  "@syncOnDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncWaitingBody": "Rien à faire de votre côté.",
+  "syncNeverTitle": "Première synchronisation à faire",
+  "syncNeverBody": "Elle commence dès que le réseau est là.",
+  "syncRunningTitle": "Envoi et réception des modifications…",
+  "syncOfflineTitle": "Vous pouvez continuer à travailler.",
+  "syncOfflineBody": "Tout est enregistré sur cet appareil et partira au retour du réseau.",
+  "syncRetryBody": "Elles restent enregistrées sur cet appareil.",
+  "syncFailingTitle": "Le serveur ne répond pas correctement.",
+  "syncFailingBody": "Nouvel essai automatique. Vos modifications restent sur cet appareil.",
+  "syncSessionBody": "Reconnectez-vous pour envoyer vos modifications. Elles restent sur cet appareil.",
+  "syncSignIn": "Se reconnecter",
+  "syncChooseBody": "Choisissez la version à garder.",
+  "syncReview": "Examiner le conflit",
+  "syncNothing": "Rien en attente",
+  "syncNothingBody": "Vos modifications sont toutes sur le serveur.",
+  "syncOperations": "Opérations en attente",
+  "syncOperation": "Opération",
+  "syncWhen": "Date",
+  "syncStateWaiting": "En attente",
+  "syncStateConflict": "Conflit",
+  "syncStateRefused": "Refusée",
+  "syncCreatedAt": "Ajout, {when}",
+  "@syncCreatedAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "syncChangedAt": "Modification, {when}",
+  "@syncChangedAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "syncRemovedAt": "Suppression, {when}",
+  "@syncRemovedAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "syncConflict": "Conflit",
+  "syncConflictTitle": "Conflit à résoudre : {name}",
+  "@syncConflictTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "syncConflictBody": "Ces informations ont été modifiées à deux endroits. Quelle version garder ?",
+  "syncMine": "Cet appareil",
+  "syncMineAt": "Vous, {when}",
+  "@syncMineAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "syncTheirs": "L’autre version",
+  "syncTheirsAt": "{name}, {when}",
+  "@syncTheirsAt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "syncSomeone": "Un autre appareil",
+  "syncKeep": "Garder cette version",
+  "syncKept": "Version gardée",
+  "syncNothingLost": "L’autre version reste conservée 30 jours sur le serveur.",
+  "syncConflictGone": "Ce conflit est déjà résolu",
+  "syncConflictGoneBody": "Il n’y a plus rien à choisir.",
+  "syncRefused": "Modifications refusées",
+  "syncRefusedPermission": "Votre rôle ne permet pas cette modification.",
+  "syncRefusedLocked": "Cette fiche est finalisée et ne peut plus changer.",
+  "syncRefusedBilling": "La facture ou son solde ne le permet pas.",
+  "syncRefusedInvalid": "Le serveur a refusé ces informations.",
+  "syncRetry": "Réessayer",
+  "syncDiscard": "Abandonner",
+  "syncDiscardTitle": "Abandonner cette modification ?",
+  "syncDiscardBody": "La fiche reviendra à la version du serveur. Cette modification sera perdue.",
+  "syncDiscardNew": "Cet ajout n’existe que sur cet appareil. Il sera supprimé.",
+  "syncDiscarded": "Modification abandonnée",
+  "syncEmptyValue": "Vide",
+  "syncYes": "Oui",
+  "syncNo": "Non",
+  "syncOfPatient": "Fiche",
+  "syncOfAppointment": "Rendez-vous",
+  "syncOfConsultation": "Consultation",
+  "syncOfTooth": "Odontogramme",
+  "syncOfPlan": "Plan de traitement",
+  "syncOfPrescription": "Ordonnance",
+  "syncOfDocument": "Document",
+  "syncOfInvoice": "Facture",
+  "syncOfPayment": "Paiement",
+  "syncOfService": "Soin",
+  "syncOfMedication": "Médicament",
+  "syncOfProduct": "Produit",
+  "syncOfSupplier": "Fournisseur",
+  "syncOfStock": "Mouvement de stock",
+  "syncOfPractice": "Cabinet",
+  "syncOfMember": "Membre",
+  "syncOfPermission": "Permission",
+  "fieldDeleted": "Supprimé",
+  "fieldFullName": "Nom",
+  "fieldBirthDate": "Date de naissance",
+  "fieldSex": "Sexe",
+  "fieldPhone": "Téléphone",
+  "fieldEmail": "E-mail",
+  "fieldAddress": "Adresse",
+  "fieldCoverage": "Couverture",
+  "fieldCoverageNumber": "Numéro d’assuré",
+  "fieldNotes": "Notes",
+  "fieldNoAllergies": "Aucune allergie connue",
+  "fieldStatus": "Statut",
+  "fieldStart": "Début",
+  "fieldDuration": "Durée",
+  "fieldReason": "Motif",
+  "fieldDentist": "Dentiste",
+  "fieldService": "Soin",
+  "fieldTooth": "Dent",
+  "fieldRoom": "Salle",
+  "fieldCategory": "Catégorie",
+  "fieldPrice": "Prix",
+  "fieldLabel": "Libellé",
+  "fieldDate": "Date",
+  "fieldSymptoms": "Symptômes",
+  "fieldExamination": "Examen",
+  "fieldDiagnosis": "Diagnostic",
+  "fieldProcedures": "Actes",
+  "fieldNextVisit": "Prochaine visite",
+  "fieldInstructions": "Consignes",
+  "fieldDose": "Dose",
+  "fieldFrequency": "Fréquence",
+  "fieldQuantity": "Quantité",
+  "fieldThreshold": "Seuil d’alerte",
+  "fieldSupplier": "Fournisseur",
+  "fieldActive": "Actif",
+  "fieldAllowed": "Autorisé",
+  "fieldOrder": "Ordre d’affichage",
+  "fieldOther": "Autre information",
+  "syncWaitingTitle": "{count, plural, one{{count} modification partira automatiquement.} other{{count} modifications partiront automatiquement.}}",
+  "@syncWaitingTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncRetryTitle": "{count, plural, one{{count} modification n’a pas pu partir.} other{{count} modifications n’ont pas pu partir.}}",
+  "@syncRetryTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncConflictsTitle": "{count, plural, one{Une fiche a été modifiée à deux endroits.} other{{count} fiches ont été modifiées à deux endroits.}}",
+  "@syncConflictsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncMore": "{count, plural, one{et {count} autre} other{et {count} autres}}",
+  "@syncMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "keepFiles": "Garder les documents des patients du jour",
+  "keepFilesHelp": "Les derniers documents, radiographies comprises, restent lisibles sans réseau."
 }

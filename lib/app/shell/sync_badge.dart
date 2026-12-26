@@ -9,8 +9,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Synchronization state, always visible. Pressing it synchronizes, or asks to
-/// sign in when the session expired. The panel of the design comes with T0023.
+/// Synchronization state, always visible. Pressing it opens the details, or
+/// asks to sign in when the session expired.
 class SyncBadge extends StatelessWidget {
   const SyncBadge({super.key});
 
@@ -52,22 +52,17 @@ class SyncBadge extends StatelessWidget {
     final desktop = Breakpoint.isDesktop(context);
     final radius = BorderRadius.circular(desktop ? 9 : 22);
     return Tooltip(
-      message: l10n.syncNow,
+      message: l10n.syncTitle,
       child: Material(
         color: background,
         borderRadius: radius,
         child: InkWell(
           borderRadius: radius,
-          onTap: status.sessionExpired
-              ? () => context.go(
-                  Uri(
-                    path: Routes.renewSession,
-                    queryParameters: {
-                      'from': '${GoRouterState.of(context).uri}',
-                    },
-                  ).toString(),
-                )
-              : context.read<SyncCubit>().syncNow,
+          onTap: () => context.go(
+            status.sessionExpired
+                ? Routes.renewSessionFrom('${GoRouterState.of(context).uri}')
+                : Routes.sync,
+          ),
           child: Container(
             constraints: BoxConstraints(minHeight: desktop ? 38 : 44),
             padding: const EdgeInsets.symmetric(horizontal: 13),

@@ -23,6 +23,7 @@ import 'fake_patients.dart';
 import 'fake_prescriptions.dart';
 import 'fake_settings.dart';
 import 'fake_staff.dart';
+import 'fake_sync.dart';
 import 'fake_treatments.dart';
 import 'fakes.dart';
 
@@ -110,6 +111,7 @@ class TestApp {
   final biometrics = FakeBiometrics();
   final practiceSettings = FakePracticeSettings();
   final storage = FakeStorage();
+  final syncOverview = FakeSyncOverview();
   final workspace = FakeWorkspace();
   final statuses = StreamController<SyncStatus>.broadcast();
   DateTime now = DateTime(2026, 12, 26, 9);
@@ -156,6 +158,7 @@ class TestApp {
         staff: staff,
         settings: practiceSettings,
         storage: storage,
+        syncOverview: syncOverview,
         fileSource: fileSource,
         output: output,
         now: () => now,

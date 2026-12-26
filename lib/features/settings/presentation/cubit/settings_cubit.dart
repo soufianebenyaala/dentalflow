@@ -19,6 +19,9 @@ class SettingsCubit extends Cubit<DeviceSettings> {
   Future<void> setLockMinutes(int minutes) =>
       _apply(state.copyWith(lockMinutes: minutes));
 
+  Future<void> setKeepsFiles(bool keeps) =>
+      _apply(state.copyWith(keepsFiles: keeps));
+
   Future<void> _apply(DeviceSettings next) {
     emit(next);
     return _repository.save(next);

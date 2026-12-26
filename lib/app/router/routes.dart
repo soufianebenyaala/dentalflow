@@ -60,6 +60,7 @@ abstract final class Routes {
               uri.path.startsWith('$payments/') ||
               uri.path.startsWith('$inventory/') ||
               uri.path == permissions ||
+              uri.path.startsWith('$sync/') ||
               uri.path.startsWith('$documents/') &&
                   uri.pathSegments.length > 2) &&
           (!uri.path.endsWith('/new') || uri.hasQuery);
@@ -129,6 +130,12 @@ abstract final class Routes {
   static const permissions = '/staff/permissions';
   static const subscription = '/subscription';
   static const settings = '/settings';
+  static const sync = '/settings/sync';
+  static String syncConflict(int seq) => '$sync/conflict/$seq';
+
+  /// Signs in again, then comes back to [from].
+  static String renewSessionFrom(String from) =>
+      Uri(path: renewSession, queryParameters: {'from': from}).toString();
   static String settingsOf(String section) => '$settings/$section';
   static const more = '/more';
 }

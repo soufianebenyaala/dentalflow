@@ -79,7 +79,7 @@ void main() {
     await app.pump(tester, location: Routes.patients);
     app.statuses.add(const SyncStatus(sessionExpired: true));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Synchroniser maintenant'));
+    await tester.tap(find.byTooltip('Synchronisation'));
     await tester.pumpAndSettle();
     await tester.enterText(field(1), 'secret-123');
     await press(tester, 'Se connecter');

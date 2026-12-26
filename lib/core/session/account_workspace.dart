@@ -39,6 +39,7 @@ class AccountWorkspace implements Workspace {
     required this._connectivity,
     required this._newId,
     required this._now,
+    this._keepsFiles,
   });
 
   final DatabaseOpener _opener;
@@ -47,6 +48,9 @@ class AccountWorkspace implements Workspace {
   final Stream<bool> Function() _connectivity;
   final String Function() _newId;
   final DateTime Function() _now;
+
+  /// Whether the files of the expected patients are kept on this device.
+  final bool Function()? _keepsFiles;
 
   final _statuses = StreamController<SyncStatus>.broadcast();
   StreamSubscription<SyncStatus>? _subscription;
@@ -80,7 +84,10 @@ class AccountWorkspace implements Workspace {
       engine: engine,
       store: store,
       connectivity: _connectivity(),
-      sendFiles: files.run,
+      sendFiles: () async {
+        await files.run();
+        if (_keepsFiles?.call() ?? false) await files.keepExpected();
+      },
     );
     _subscription = coordinator.statuses.listen(_statuses.add);
     _services = AccountServices(

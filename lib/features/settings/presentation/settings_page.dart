@@ -132,7 +132,10 @@ class SettingsPage extends StatelessWidget {
               for (final (icon, label, route) in _links(l10n))
                 (icon, label, route),
             ]),
-          group(l10n.settingsGroupDevice, rowsOf(ofPractice: false)),
+          group(l10n.settingsGroupDevice, [
+            ...rowsOf(ofPractice: false),
+            (DfIcons.sync, l10n.syncTitle, Routes.sync),
+          ]),
           const AccountCard(),
         ],
       ),
@@ -223,6 +226,7 @@ class _SideList extends StatelessWidget {
         if (manages)
           for (final (icon, label, route) in _links(l10n))
             item(icon, label, _desktopRoute(route)),
+        item(DfIcons.sync, l10n.syncTitle, Routes.sync),
         const SizedBox(height: Space.lg),
         DfButton(
           label: l10n.signOut,
