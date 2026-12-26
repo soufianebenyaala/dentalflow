@@ -19,6 +19,8 @@ import 'package:dentalflow/features/authentication/data/supabase_auth_repository
 import 'package:dentalflow/features/authentication/domain/auth_repository.dart';
 import 'package:dentalflow/features/authentication/domain/local_code.dart';
 import 'package:dentalflow/features/authentication/presentation/cubit/session_cubit.dart';
+import 'package:dentalflow/features/billing/data/local_invoice_repository.dart';
+import 'package:dentalflow/features/billing/domain/invoice_repository.dart';
 import 'package:dentalflow/features/documents/data/local_document_repository.dart';
 import 'package:dentalflow/features/documents/domain/document_repository.dart';
 import 'package:dentalflow/features/medical_records/data/audit_source.dart';
@@ -144,6 +146,9 @@ void _registerRepositories() => getIt
   )
   ..registerSingleton<DocumentOutput>(const SystemDocumentOutput())
   ..registerSingleton<FileSource>(const SystemFileSource())
+  ..registerLazySingleton<InvoiceRepository>(
+    () => LocalInvoiceRepository(getIt(), now: getIt<Now>()),
+  )
   ..registerLazySingleton<DocumentRepository>(
     () => LocalDocumentRepository(getIt(), now: getIt<Now>()),
   )

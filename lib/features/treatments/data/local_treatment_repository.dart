@@ -1,4 +1,5 @@
 import 'package:dentalflow/core/database/app_database.dart';
+import 'package:dentalflow/core/database/invoice_ledger.dart';
 import 'package:dentalflow/core/error/failure.dart';
 import 'package:dentalflow/core/error/result.dart';
 import 'package:dentalflow/core/session/account_workspace.dart';
@@ -96,6 +97,7 @@ class LocalTreatmentRepository
             db.patients,
             db.services,
             db.practiceMembers,
+            ...InvoiceLedger.tables(db),
           },
         )
         .watch()
@@ -150,6 +152,7 @@ class LocalTreatmentRepository
                 OrderingTerm.asc(items.createdAt),
               ]))
             .get();
+    final paid = await InvoiceLedger(_db).paidByPlan(practiceId);
     final byPlan = <String, List<TreatmentItem>>{};
     for (final result in itemRows) {
       final row = result.readTable(items);
@@ -181,6 +184,7 @@ class LocalTreatmentRepository
             title: row.title,
             acceptedAt: row.acceptedAt,
             items: byPlan[row.id] ?? const [],
+            paid: paid[row.id] ?? Money.zero,
             createdAt: row.createdAt,
           ),
     ];

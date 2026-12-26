@@ -1,4 +1,5 @@
 import 'package:dentalflow/core/database/app_database.dart';
+import 'package:dentalflow/core/database/invoice_ledger.dart';
 import 'package:dentalflow/core/error/failure.dart';
 import 'package:dentalflow/core/error/result.dart';
 import 'package:dentalflow/core/session/account_workspace.dart';
@@ -54,7 +55,7 @@ class LocalPatientRepository implements PatientRepository {
           readsFrom: {
             db.patients,
             db.patientAlerts,
-            db.invoices,
+            ...InvoiceLedger.tables(db),
             db.appointments,
             if (withConsultations) db.consultations,
           },
@@ -101,21 +102,8 @@ class LocalPatientRepository implements PatientRepository {
       );
     }
 
-    final due =
-        db.invoices.totalMillimes.sum() - db.invoices.paidMillimes.sum();
-    final balances = {
-      for (final row
-          in await (db.selectOnly(db.invoices)
-                ..addColumns([db.invoices.patientId, due])
-                ..where(
-                  mine(db.invoices.practiceId, db.invoices.patientId) &
-                      db.invoices.status.equals('issued') &
-                      db.invoices.deletedAt.isNull(),
-                )
-                ..groupBy([db.invoices.patientId]))
-              .get())
-        row.read(db.invoices.patientId)!: Money(row.read(due) ?? 0),
-    };
+    final balances = await InvoiceLedger(db)
+        .duesByPatient(practiceId, patientId: patientId);
 
     final last = db.appointments.startsAt.max();
     final visits = {

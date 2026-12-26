@@ -96,6 +96,7 @@ class TreatmentPlan extends Equatable {
     this.acceptedAt,
     this.isCancelled = false,
     this.items = const [],
+    this.paid = Money.zero,
     this.createdAt,
   });
 
@@ -108,6 +109,10 @@ class TreatmentPlan extends Equatable {
 
   /// Without the cancelled treatments.
   final List<TreatmentItem> items;
+
+  /// On the invoices of this plan. Zero for people without access to billing,
+  /// because their device does not receive invoices.
+  final Money paid;
   final DateTime? createdAt;
 
   int get doneCount => items.where((item) => item.isDone).length;
@@ -133,6 +138,7 @@ class TreatmentPlan extends Equatable {
     acceptedAt,
     isCancelled,
     items,
+    paid,
     createdAt,
   ];
 }

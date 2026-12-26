@@ -141,3 +141,21 @@ class DfCard extends StatelessWidget {
     child: child,
   );
 }
+
+/// Where the back button of the system leads from a page that is not above
+/// another one in the navigator.
+class BackTo extends StatelessWidget {
+  const BackTo(this.onBack, {super.key, required this.child});
+
+  final VoidCallback onBack;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => PopScope(
+    canPop: false,
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop) onBack();
+    },
+    child: child,
+  );
+}

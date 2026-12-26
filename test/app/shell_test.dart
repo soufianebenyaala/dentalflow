@@ -30,7 +30,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Factures'));
     await tester.pumpAndSettle();
-    expect(find.text('Bientôt disponible'), findsOneWidget);
+    expect(find.text('À encaisser'), findsOneWidget);
   });
 
   testWidgets('a computer shows the sidebar, which can be folded', (

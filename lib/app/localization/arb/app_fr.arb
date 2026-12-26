@@ -1034,5 +1034,196 @@
         "type": "int"
       }
     }
+  },
+  "invoice": "Facture",
+  "newInvoice": "Nouvelle facture",
+  "createInvoice": "Créer la facture",
+  "createAnInvoice": "Créer une facture",
+  "invoicesHint": "Créer, encaisser, imprimer",
+  "billingLoadFailed": "Les factures n’ont pas pu être lues",
+  "toCollect": "À encaisser",
+  "openInvoices": "{count, plural, =0{Aucune facture ouverte} one{{count} facture ouverte} other{{count} factures ouvertes}}",
+  "@openInvoices": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "invoiceCount": "{count, plural, =0{Aucune facture} one{{count} facture} other{{count} factures}}",
+  "@invoiceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "paymentCount": "{count, plural, =0{Aucun paiement} one{{count} paiement} other{{count} paiements}}",
+  "@paymentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "invoicedThisMonth": "Facturé ce mois",
+  "collectedToday": "Encaissé aujourd’hui",
+  "invoicesAll": "Toutes",
+  "invoicesUnpaid": "Impayées",
+  "invoicesPartial": "Partielles",
+  "invoicesPaid": "Payées",
+  "invoicesDraft": "Brouillons",
+  "stateUnpaid": "Impayée",
+  "statePartial": "Partielle",
+  "statePaid": "Payée",
+  "stateInvoiceCancelled": "Annulée",
+  "stateDraft": "Brouillon",
+  "stateRefused": "Refusée",
+  "noInvoice": "Aucune facture",
+  "noInvoiceBody": "Les factures créées apparaissent ici.",
+  "invoiceMissing": "Facture introuvable",
+  "invoiceMissingBody": "Elle a peut-être été supprimée.",
+  "numberPending": "Numéro à venir",
+  "numberPendingBody": "Le numéro est attribué au retour du réseau, pour qu’il soit unique. L’impression sera alors possible.",
+  "amountPaid": "Réglé",
+  "amountDue": "Reste à payer",
+  "amountDueIs": "Reste à payer : {amount}",
+  "@amountDueIs": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "invoicedCare": "Soins facturés",
+  "vatIncluded": "Dont TVA {rate} %",
+  "@vatIncluded": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "total": "Total",
+  "paymentsTitle": "Paiements",
+  "recordPayment": "Enregistrer un paiement",
+  "savePayment": "Enregistrer le paiement",
+  "amountReceived": "Montant reçu (DT)",
+  "amountReceivedHelp": "Un montant partiel est accepté.",
+  "paymentMethod": "Moyen de paiement",
+  "methodCash": "Espèces",
+  "methodCard": "Carte",
+  "methodCheque": "Chèque",
+  "methodTransfer": "Virement",
+  "paymentReference": "Référence",
+  "paymentReferenceHint": "Numéro du chèque ou du virement",
+  "paymentSaved": "Paiement enregistré",
+  "receiptReady": "Le solde est à jour. Le reçu est prêt.",
+  "viewReceipt": "Voir le reçu",
+  "receipt": "Reçu",
+  "paymentReceipt": "Reçu de paiement",
+  "receiptAmount": "Montant reçu",
+  "receiptMethod": "Moyen",
+  "receiptThanks": "Merci de votre confiance.",
+  "receiptMissing": "Paiement introuvable",
+  "printReceipt": "Imprimer le reçu",
+  "invalidAmount": "Saisissez un montant valide",
+  "exceedsDue": "Le montant dépasse le reste à payer",
+  "reversePayment": "Annuler ce paiement",
+  "reversePaymentBody": "Une écriture inverse sera ajoutée. Le paiement et son annulation restent visibles.",
+  "paymentReversed": "Paiement annulé",
+  "reversal": "Annulation",
+  "keepPayment": "Garder le paiement",
+  "paymentRefused": "Un paiement a été refusé par le serveur",
+  "paymentRefusedBody": "La facture a sans doute été réglée sur un autre appareil. Il n’est pas compté dans le solde.",
+  "invoiceRefused": "Cette facture a été refusée par le serveur",
+  "invoiceRefusedBody": "Un soin a sans doute déjà été facturé sur un autre appareil.",
+  "cancelInvoice": "Annuler la facture",
+  "cancelInvoiceBody": "Son numéro reste utilisé et ses soins pourront être facturés à nouveau.",
+  "cancelReason": "Motif",
+  "invoiceCancelled": "Facture annulée",
+  "keepInvoice": "Garder la facture",
+  "reverseFirst": "Annulez d’abord ses paiements.",
+  "issueInvoiceTitle": "Créer cette facture ?",
+  "issueInvoiceBody": "Une facture créée ne peut plus être modifiée, seulement annulée.",
+  "invoiceCreated": "Facture créée",
+  "draftInvoiceDeleted": "Brouillon supprimé",
+  "deleteDraftInvoice": "Supprimer le brouillon",
+  "invoiceNeedsLine": "Ajoutez au moins un soin pour créer la facture.",
+  "careAlreadyInvoiced": "Un de ces soins est déjà sur une autre facture.",
+  "unitPrice": "Prix unitaire",
+  "unitPriceIs": "Prix unitaire {amount}",
+  "@unitPriceIs": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "quantity": "Quantité",
+  "lessOf": "Diminuer la quantité",
+  "moreOf": "Augmenter la quantité",
+  "addFromCatalog": "Ajouter depuis le catalogue",
+  "finishedCare": "Soins terminés à facturer",
+  "invoiceNote": "Note sur la facture",
+  "summary": "Résumé",
+  "vatHint": "Le taux de TVA se règle dans Réglages, Facturation.",
+  "invoiceDate": "Date",
+  "invoiceColumnAmount": "Montant",
+  "invoiceColumnState": "Statut",
+  "latestOf": "Les {count} plus récentes sur {total}",
+  "@latestOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "periodToday": "Aujourd’hui",
+  "periodWeek": "Semaine",
+  "periodMonth": "Mois",
+  "unpaidBalances": "Restes à payer",
+  "sinceDay": "Depuis le {day}",
+  "@sinceDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "seeAll": "Tout voir",
+  "noPayment": "Aucun paiement",
+  "noPaymentBody": "Les paiements enregistrés apparaissent ici.",
+  "totalShown": "Total affiché",
+  "openBalance": "Solde ouvert",
+  "invoiceSettled": "Facture soldée",
+  "methodsAll": "Tous",
+  "taxIdIs": "Matricule fiscal : {number}",
+  "@taxIdIs": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceTitle": "Facture {number}",
+  "@invoiceTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "share": "Partager",
+  "removeLine": "Retirer {name}",
+  "@removeLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

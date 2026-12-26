@@ -55,6 +55,8 @@ abstract final class Routes {
   static bool hidesBar(Uri uri) =>
       (uri.path.startsWith('$_consultations/') ||
           uri.path.startsWith('$prescriptions/') ||
+          uri.path.startsWith('$invoices/') ||
+          uri.path.startsWith('$payments/') ||
           uri.path.startsWith('$documents/') && uri.pathSegments.length > 2) &&
       (!uri.path.endsWith('/new') || uri.hasQuery);
   static const odontogram = '/odontogram';
@@ -99,7 +101,21 @@ abstract final class Routes {
   static String document(String patientId, String id) =>
       '$documents/$patientId/$id';
   static const invoices = '/invoices';
+
+  /// With a patient, their finished treatments are proposed. With a plan, only
+  /// those of this plan.
+  static String newInvoice({String? patientId, String? planId}) {
+    final query = {'patient': ?patientId, 'plan': ?planId};
+    return Uri(
+      path: '/invoices/new',
+      queryParameters: query.isEmpty ? null : query,
+    ).toString();
+  }
+
+  static String invoice(String id) => '/invoices/$id';
+  static String editInvoice(String id) => '/invoices/$id/edit';
   static const payments = '/payments';
+  static String payment(String id) => '/payments/$id';
   static const inventory = '/inventory';
   static const reports = '/reports';
   static const staff = '/staff';

@@ -15,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'fake_appointments.dart';
 import 'fake_consultations.dart';
 import 'fake_documents.dart';
+import 'fake_invoices.dart';
 import 'fake_odontogram.dart';
 import 'fake_patients.dart';
 import 'fake_prescriptions.dart';
@@ -66,11 +67,13 @@ class TestApp {
     FakeTreatments? treatments,
     FakePrescriptions? prescriptions,
     FakeDocuments? documents,
+    FakeInvoices? invoices,
     this.settings = const DeviceSettings(language: AppLanguage.french),
   }) : patients = patients ?? FakePatients(),
        appointments = appointments ?? FakeAppointments(),
        consultations = consultations ?? FakeConsultations(),
        prescriptions = prescriptions ?? FakePrescriptions(),
+       invoices = invoices ?? FakeInvoices(),
        documents = documents ?? FakeDocuments(),
        treatments = treatments ?? FakeTreatments(),
        odontogram = odontogram ?? FakeOdontogram(),
@@ -87,6 +90,7 @@ class TestApp {
   final FakeTreatments treatments;
   final FakePrescriptions prescriptions;
   final FakeDocuments documents;
+  final FakeInvoices invoices;
   final fileSource = FakeSource();
   final output = FakeOutput();
   final codes = FakeCodes();
@@ -128,6 +132,7 @@ class TestApp {
         prescriptions: prescriptions,
         medications: prescriptions,
         documents: documents,
+        invoices: invoices,
         fileSource: fileSource,
         output: output,
         now: () => now,
