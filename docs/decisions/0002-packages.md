@@ -1,0 +1,21 @@
+# 0002: Packages
+
+Versions checked on pub.dev on 2026-12-26 with Flutter 3.50.4.
+
+| Package | Reason |
+| --- | --- |
+| `flutter_bloc`, `go_router`, `freezed`, `json_serializable`, `get_it`, `drift`, `supabase_flutter`, `equatable` | Required by the project |
+| `sqlite3` | Drift's engine. Its build option `sqlite3mc` gives the encryption. `sqlcipher_flutter_libs` is discontinued |
+| `flutter_secure_storage` | Database key and session in the system key store |
+| `connectivity_plus` | A hint to try synchronizing. Never proof of success |
+| `uuid` | Identifiers created on the device |
+| `intl`, `flutter_localizations` | Three languages, dates and amounts |
+| `path_provider`, `path` | Location of the local database |
+| `flutter_svg` | The logo and icons of the design are vectors |
+| `cryptography` | Slow hash of the local code |
+
+Tests: `bloc_test`, `mocktail`.
+
+Not used: `dartz` or `fpdart` (Dart's sealed classes cover the need), `injectable` (a generator for a few lines), `riverpod`, `provider` and others (excluded by the project).
+
+Later, with their task: `local_auth` (T0019), `workmanager` (T0023), `pdf` and `printing` (T0014), an error reporting service (T0024).
