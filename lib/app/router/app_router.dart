@@ -8,6 +8,7 @@ import 'package:dentalflow/app/shell/section.dart';
 import 'package:dentalflow/app/shell/section_pages.dart';
 import 'package:dentalflow/app/theme/tokens.dart';
 import 'package:dentalflow/core/documents/document_output.dart';
+import 'package:dentalflow/core/documents/file_source.dart';
 import 'package:dentalflow/core/widgets/df_button.dart';
 import 'package:dentalflow/core/widgets/df_icon.dart';
 import 'package:dentalflow/core/widgets/df_status.dart';
@@ -21,6 +22,9 @@ import 'package:dentalflow/features/authentication/presentation/cubit/unlock_cub
 import 'package:dentalflow/features/authentication/presentation/pages/auth_pages.dart';
 import 'package:dentalflow/features/authentication/presentation/pages/entry_pages.dart';
 import 'package:dentalflow/features/authentication/presentation/pages/unlock_page.dart';
+import 'package:dentalflow/features/documents/domain/document_repository.dart';
+import 'package:dentalflow/features/documents/presentation/cubit/documents_cubit.dart';
+import 'package:dentalflow/features/documents/presentation/document_routes.dart';
 import 'package:dentalflow/features/medical_records/domain/consultation_repository.dart';
 import 'package:dentalflow/features/medical_records/presentation/medical_records_routes.dart';
 import 'package:dentalflow/features/odontogram/domain/odontogram_repository.dart';
@@ -52,6 +56,8 @@ class RouterDependencies {
     required this.services,
     required this.plans,
     required this.prescriptions,
+    required this.documents,
+    required this.fileSource,
     required this.medications,
     required this.output,
     required this.newId,
@@ -68,6 +74,8 @@ class RouterDependencies {
   final ServiceRepository services;
   final TreatmentPlanRepository plans;
   final PrescriptionRepository prescriptions;
+  final DocumentRepository documents;
+  final FileSource fileSource;
   final MedicationRepository medications;
   final DocumentOutput output;
   final String Function() newId;
@@ -100,6 +108,16 @@ GoRouter createRouter(
     plans: dependencies.plans,
     newId: dependencies.newId,
   );
+
+  DocumentsCubit documents(String practiceId, String patientId) =>
+      DocumentsCubit(
+        dependencies.documents,
+        dependencies.patients,
+        practiceId: practiceId,
+        patientId: patientId,
+        newId: dependencies.newId,
+        now: dependencies.now,
+      );
 
   GoRoute form(String path, Widget page) => GoRoute(
     path: path,
@@ -188,6 +206,11 @@ GoRouter createRouter(
                       odontogramTab(odontogram, toothCare(treatments)),
                       treatmentsTab(treatments),
                       prescriptionsTab(dependencies.prescriptions),
+                      documentsTab(
+                        documents,
+                        dependencies.documents,
+                        dependencies.fileSource,
+                      ),
                     ],
                   )
                 else if (section == AppSection.agenda)
@@ -223,6 +246,16 @@ GoRouter createRouter(
                     practices: dependencies.practices,
                     output: dependencies.output,
                     newId: dependencies.newId,
+                    now: dependencies.now,
+                  )
+                else if (section == AppSection.documents)
+                  documentRoutes(
+                    create: documents,
+                    documents: dependencies.documents,
+                    patients: dependencies.patients,
+                    practices: dependencies.practices,
+                    output: dependencies.output,
+                    source: dependencies.fileSource,
                     now: dependencies.now,
                   )
                 else if (section == AppSection.clinical)

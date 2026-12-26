@@ -110,3 +110,7 @@ Order of priority when several apply: conflict, retry, offline, running, waiting
 
 - `sync_operations` grows with use. Entries older than 90 days can be removed, since no device retries for that long without having pulled (T0024).
 - Pull is per table. Records of different tables may arrive in different calls, so the interface tolerates a missing parent for a moment.
+
+## Files
+
+The content of documents does not travel in the queue. After each successful cycle, `FileTransfer` sends the files whose record is on the server, one at a time, then writes `uploaded_at` through the queue. Details: [documents](features/documents.md).

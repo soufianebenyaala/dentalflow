@@ -49,3 +49,17 @@ class Documents extends Table with SyncedTable, PracticeTable {
   IntColumn get uploadedAt =>
       integer().map(const InstantConverter()).nullable()();
 }
+
+/// The content of a document on this device. Local only: files travel apart
+/// from the records.
+@DataClassName('DocumentFileRow')
+class DocumentFiles extends Table {
+  TextColumn get documentId => text()();
+  BlobColumn get bytes => blob()();
+
+  /// False until the server has the file. It is then the only copy.
+  BoolColumn get isSent => boolean().withDefault(const Constant(false))();
+
+  @override
+  Set<Column<Object>> get primaryKey => {documentId};
+}

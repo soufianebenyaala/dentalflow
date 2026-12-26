@@ -54,7 +54,8 @@ abstract final class Routes {
   /// the place.
   static bool hidesBar(Uri uri) =>
       (uri.path.startsWith('$_consultations/') ||
-          uri.path.startsWith('$prescriptions/')) &&
+          uri.path.startsWith('$prescriptions/') ||
+          uri.path.startsWith('$documents/') && uri.pathSegments.length > 2) &&
       (!uri.path.endsWith('/new') || uri.hasQuery);
   static const odontogram = '/odontogram';
 
@@ -94,6 +95,9 @@ abstract final class Routes {
 
   static String prescription(String id) => '/prescriptions/$id';
   static const documents = '/documents';
+  static String documentsOf(String patientId) => '$documents/$patientId';
+  static String document(String patientId, String id) =>
+      '$documents/$patientId/$id';
   static const invoices = '/invoices';
   static const payments = '/payments';
   static const inventory = '/inventory';
