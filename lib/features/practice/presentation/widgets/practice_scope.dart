@@ -13,14 +13,15 @@ class PracticeScope extends StatelessWidget {
   const PracticeScope({
     super.key,
     required this.practices,
-    required this.permission,
+    this.permission,
     required this.builder,
   });
 
   final PracticeRepository practices;
 
-  /// Without it, the page says that the role has no access.
-  final Permission permission;
+  /// Without it, the page says that the role has no access. Null for a page
+  /// that everyone may open.
+  final Permission? permission;
   final Widget Function(BuildContext context, String practiceId) builder;
 
   @override
@@ -39,7 +40,7 @@ class PracticeScope extends StatelessWidget {
       child: BlocBuilder<AccessCubit, Set<Permission>?>(
         builder: (context, access) => switch (access) {
           null => const SizedBox.shrink(),
-          _ when access.contains(permission) => builder(
+          _ when permission == null || access.contains(permission) => builder(
             context,
             membership.practiceId,
           ),

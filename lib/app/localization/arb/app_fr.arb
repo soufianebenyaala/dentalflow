@@ -1337,5 +1337,101 @@
         "type": "int"
       }
     }
-  }
+  },
+  "helloName": "Bonjour, {name}",
+  "@helloName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dashNextPatient": "Prochain patient",
+  "dashNoNext": "Plus de rendez-vous aujourd’hui",
+  "dashNoNextBody": "Les prochains apparaîtront ici.",
+  "dashOpenFile": "Fiche",
+  "dashQuickConsultation": "Consultation",
+  "dashQuickPatient": "Patient",
+  "dashQuickAppointment": "Rendez-vous",
+  "dashQuickInvoice": "Facture",
+  "dashAppointments": "Rendez-vous du jour",
+  "dashDone": "{count, plural, =0{Aucun terminé} one{{count} terminé} other{{count} terminés}}",
+  "@dashDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashInProgress": "{count} en cours",
+  "@dashInProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashPatients": "Patients",
+  "dashNewThisMonth": "{count, plural, =0{Aucun nouveau ce mois-ci} one{{count} nouveau ce mois-ci} other{{count} nouveaux ce mois-ci}}",
+  "@dashNewThisMonth": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashSeenThisMonth": "{count, plural, one{{count} vu ce mois-ci} other{{count} vus ce mois-ci}}",
+  "@dashSeenThisMonth": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashNewPatients": "Nouveaux patients",
+  "dashSince": "Depuis le {day}",
+  "@dashSince": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "dashUntil": "Au {day}",
+  "@dashUntil": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRevenueToday": "Recette du jour",
+  "dashRevenueMonth": "Recette du mois",
+  "dashOpenInvoices": "Factures ouvertes",
+  "dashUpcoming": "À venir",
+  "dashWeek": "Semaine du {range}",
+  "@dashWeek": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "dashOpenAgenda": "Ouvrir l’agenda",
+  "dashActivity": "Activité récente",
+  "dashNoActivity": "Rien pour l’instant.",
+  "dashPaymentReceived": "Paiement reçu",
+  "dashPrescriptionFinal": "Ordonnance finalisée",
+  "dashXrayAdded": "Radiographie ajoutée",
+  "dashPhotoAdded": "Photo ajoutée",
+  "dashDocumentAdded": "Document ajouté",
+  "dashPendingPayments": "Paiements en attente",
+  "dashNoPending": "Aucun paiement en attente.",
+  "dashPartialBalance": "Solde partiel",
+  "dashRevenue": "Recettes",
+  "dashSixMonths": "Six derniers mois, en milliers de DT",
+  "dashLoadFailed": "Certaines informations n’ont pas pu être lues",
+  "dashTime": "Heure",
+  "dashStatus": "Statut",
+  "openAppointment": "Ouvrir le rendez-vous"
 }

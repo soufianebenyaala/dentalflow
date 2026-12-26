@@ -2,16 +2,15 @@ import 'package:dentalflow/app/localization/l10n.dart';
 import 'package:dentalflow/app/router/routes.dart';
 import 'package:dentalflow/app/theme/tokens.dart';
 import 'package:dentalflow/core/utils/dates.dart';
-import 'package:dentalflow/core/utils/phone_call.dart';
 import 'package:dentalflow/core/widgets/df_button.dart';
 import 'package:dentalflow/core/widgets/df_icon.dart';
 import 'package:dentalflow/core/widgets/df_list.dart';
 import 'package:dentalflow/core/widgets/df_page.dart';
-import 'package:dentalflow/core/widgets/df_panel.dart';
 import 'package:dentalflow/core/widgets/df_status.dart';
 import 'package:dentalflow/core/widgets/df_tabs.dart';
 import 'package:dentalflow/features/patients/domain/patient.dart';
 import 'package:dentalflow/features/patients/domain/patient_summary.dart';
+import 'package:dentalflow/features/patients/presentation/call_patient.dart';
 import 'package:dentalflow/features/patients/presentation/cubit/patient_record_cubit.dart';
 import 'package:dentalflow/features/patients/presentation/pages/patient_form_page.dart';
 import 'package:dentalflow/features/patients/presentation/patient_labels.dart';
@@ -218,12 +217,6 @@ List<(String, String)> _facts(
   ];
 }
 
-Future<void> _call(BuildContext context, String number) async {
-  final opened = await callPhone(number);
-  if (opened || !context.mounted) return;
-  showDfToast(context, context.l10n.callUnavailable(isolateLtr(number)));
-}
-
 class _Mobile extends StatelessWidget {
   const _Mobile(
     this.record, {
@@ -335,7 +328,7 @@ class _Header extends StatelessWidget {
                     context,
                     DfIcons.phone,
                     context.l10n.call,
-                    () => _call(context, phone),
+                    () => callPatient(context, phone),
                   ),
                 if (context.watch<AccessCubit>().can(Permission.agenda))
                   _action(
@@ -447,7 +440,7 @@ class _IdentityCard extends StatelessWidget {
                     icon: DfIcons.phone,
                     kind: DfButtonKind.secondary,
                     size: DfButtonSize.compact,
-                    onPressed: () => _call(context, phone),
+                    onPressed: () => callPatient(context, phone),
                   ),
                 ),
               Expanded(
