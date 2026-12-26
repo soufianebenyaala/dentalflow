@@ -16,6 +16,7 @@ import 'fake_appointments.dart';
 import 'fake_consultations.dart';
 import 'fake_odontogram.dart';
 import 'fake_patients.dart';
+import 'fake_treatments.dart';
 import 'fakes.dart';
 
 class MemorySettingsRepository implements DeviceSettingsRepository {
@@ -60,10 +61,12 @@ class TestApp {
     FakeAppointments? appointments,
     FakeConsultations? consultations,
     FakeOdontogram? odontogram,
+    FakeTreatments? treatments,
     this.settings = const DeviceSettings(language: AppLanguage.french),
   }) : patients = patients ?? FakePatients(),
        appointments = appointments ?? FakeAppointments(),
        consultations = consultations ?? FakeConsultations(),
+       treatments = treatments ?? FakeTreatments(),
        odontogram = odontogram ?? FakeOdontogram(),
        auth = auth ?? FakeAuth(remembered: doctor),
        practices = practices ?? FakePractices(local: const [tunis]);
@@ -75,6 +78,7 @@ class TestApp {
   final FakeAppointments appointments;
   final FakeConsultations consultations;
   final FakeOdontogram odontogram;
+  final FakeTreatments treatments;
   final codes = FakeCodes();
   final workspace = FakeWorkspace();
   final statuses = StreamController<SyncStatus>.broadcast();
@@ -109,6 +113,8 @@ class TestApp {
         appointments: appointments,
         consultations: consultations,
         odontogram: odontogram,
+        services: treatments,
+        plans: treatments,
         now: () => now,
         newId: () => 'new-${ids++}',
       ),

@@ -29,6 +29,12 @@ GoRoute medicalRecordsRoutes({
   required String Function() newId,
   required DateTime Function() now,
   required String? Function() memberName,
+  required Widget Function(
+    String practiceId,
+    String patientId,
+    ValueChanged<String> onDone,
+  )
+  careToDo,
 }) {
   Widget scope(
     Widget Function(BuildContext context, String practiceId) builder,
@@ -80,6 +86,8 @@ GoRoute medicalRecordsRoutes({
       ),
       child: ConsultationPage(
         now: now,
+        careToDo: (patientId, onDone) =>
+            careToDo(practiceId, patientId, onDone),
         createList: (patientId) => PatientConsultationsCubit(
           consultations,
           patients,

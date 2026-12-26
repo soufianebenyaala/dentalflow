@@ -32,11 +32,13 @@ class ConsultationPage extends StatefulWidget {
     super.key,
     required this.createList,
     required this.createChanges,
+    required this.careToDo,
     required this.now,
   });
 
   final PatientConsultationsCubit Function(String patientId) createList;
   final ConsultationChangesCubit Function(String consultationId) createChanges;
+  final CareToDoOf careToDo;
   final DateTime Function() now;
 
   @override
@@ -114,8 +116,12 @@ class _ConsultationPageState extends State<ConsultationPage> {
         },
         child: LayoutBuilder(
           builder: (context, box) => desktop
-              ? _Desktop(now: widget.now, wide: box.maxWidth >= 1100)
-              : const _Mobile(),
+              ? _Desktop(
+                  now: widget.now,
+                  careToDo: widget.careToDo,
+                  wide: box.maxWidth >= 1100,
+                )
+              : _Mobile(widget.careToDo),
         ),
       ),
     );
@@ -138,7 +144,9 @@ String _savedText(AppLocalizations l10n, ConsultationEditorState state) {
 }
 
 class _Mobile extends StatelessWidget {
-  const _Mobile();
+  const _Mobile(this.careToDo);
+
+  final CareToDoOf careToDo;
 
   @override
   Widget build(BuildContext context) {
@@ -177,7 +185,7 @@ class _Mobile extends StatelessWidget {
                   if (consultation.isFinalized)
                     _Reading(consultation)
                   else
-                    const ConsultationForm(),
+                    ConsultationForm(careToDo: careToDo),
                 ],
               ),
             ),
@@ -208,7 +216,13 @@ class _Mobile extends StatelessWidget {
 }
 
 class _Desktop extends StatelessWidget {
-  const _Desktop({required this.now, required this.wide});
+  const _Desktop({
+    required this.now,
+    required this.careToDo,
+    required this.wide,
+  });
+
+  final CareToDoOf careToDo;
 
   final DateTime Function() now;
 
@@ -307,7 +321,7 @@ class _Desktop extends StatelessWidget {
                       if (consultation.isFinalized)
                         _Reading(consultation)
                       else
-                        const ConsultationForm(wide: true),
+                        ConsultationForm(careToDo: careToDo, wide: true),
                     ],
                   ),
                 ),

@@ -17,9 +17,10 @@ import 'package:material_ui/material_ui.dart';
 /// The chart with its legend and history. The details of a tooth are next to
 /// it when [hasDetailsAside], and open over it otherwise.
 class OdontogramBoard extends StatelessWidget {
-  const OdontogramBoard({super.key, this.hasDetailsAside = false});
+  const OdontogramBoard({super.key, this.hasDetailsAside = false, this.care});
 
   final bool hasDetailsAside;
+  final CareOfTooth? care;
 
   @override
   Widget build(BuildContext context) {
@@ -77,8 +78,10 @@ class OdontogramBoard extends StatelessWidget {
     await showDfPanel<void>(
       context,
       title: context.l10n.selectedTooth,
-      builder: (_) =>
-          BlocProvider.value(value: cubit, child: const ToothDetails()),
+      builder: (_) => BlocProvider.value(
+        value: cubit,
+        child: ToothDetails(care: care),
+      ),
     );
     if (!cubit.isClosed) cubit.select(null);
   }

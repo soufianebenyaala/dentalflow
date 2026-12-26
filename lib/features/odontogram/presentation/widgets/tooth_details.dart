@@ -16,9 +16,14 @@ import 'package:dentalflow/features/patients/presentation/patient_labels.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// What another feature shows about a tooth and the surfaces chosen on it.
+typedef CareOfTooth = Widget Function(Tooth tooth, Set<ToothSurface> surfaces);
+
 /// The selected tooth: its findings, a new one, its note.
 class ToothDetails extends StatelessWidget {
-  const ToothDetails({super.key});
+  const ToothDetails({super.key, this.care});
+
+  final CareOfTooth? care;
 
   @override
   Widget build(BuildContext context) {
@@ -96,6 +101,11 @@ class ToothDetails extends StatelessWidget {
             }
           },
         ),
+        if (care != null)
+          KeyedSubtree(
+            key: ValueKey((tooth, 'care')),
+            child: care!(tooth, state.surfaces),
+          ),
         DfTextField(
           key: ValueKey(tooth),
           label: l10n.clinicalNotes,

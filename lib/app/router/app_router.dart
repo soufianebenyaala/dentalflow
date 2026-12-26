@@ -30,6 +30,8 @@ import 'package:dentalflow/features/practice/domain/practice.dart';
 import 'package:dentalflow/features/practice/presentation/cubit/setup_cubit.dart';
 import 'package:dentalflow/features/practice/presentation/pages/setup_page.dart';
 import 'package:dentalflow/features/settings/presentation/settings_page.dart';
+import 'package:dentalflow/features/treatments/domain/treatment_repository.dart';
+import 'package:dentalflow/features/treatments/presentation/treatment_routes.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -44,6 +46,8 @@ class RouterDependencies {
     required this.appointments,
     required this.consultations,
     required this.odontogram,
+    required this.services,
+    required this.plans,
     required this.newId,
     required this.now,
   });
@@ -55,6 +59,8 @@ class RouterDependencies {
   final AppointmentRepository appointments;
   final ConsultationRepository consultations;
   final OdontogramRepository odontogram;
+  final ServiceRepository services;
+  final TreatmentPlanRepository plans;
   final String Function() newId;
   final DateTime Function() now;
 }
@@ -78,6 +84,12 @@ GoRouter createRouter(
     patients: dependencies.patients,
     newId: dependencies.newId,
     now: dependencies.now,
+  );
+
+  final treatments = createTreatments(
+    services: dependencies.services,
+    plans: dependencies.plans,
+    newId: dependencies.newId,
   );
 
   GoRoute form(String path, Widget page) => GoRoute(
@@ -164,7 +176,8 @@ GoRouter createRouter(
                         dependencies.consultations,
                         dependencies.patients,
                       ),
-                      odontogramTab(odontogram),
+                      odontogramTab(odontogram, toothCare(treatments)),
+                      treatmentsTab(treatments),
                     ],
                   )
                 else if (section == AppSection.agenda)
@@ -183,6 +196,14 @@ GoRouter createRouter(
                     patients: dependencies.patients,
                     practices: dependencies.practices,
                     now: dependencies.now,
+                    care: toothCare(treatments),
+                  )
+                else if (section == AppSection.treatments)
+                  treatmentRoutes(
+                    create: treatments,
+                    patients: dependencies.patients,
+                    practices: dependencies.practices,
+                    now: dependencies.now,
                   )
                 else if (section == AppSection.clinical)
                   medicalRecordsRoutes(
@@ -193,6 +214,7 @@ GoRouter createRouter(
                     newId: dependencies.newId,
                     now: dependencies.now,
                     memberName: memberName,
+                    careToDo: careToDo(treatments),
                   )
                 else
                   GoRoute(
