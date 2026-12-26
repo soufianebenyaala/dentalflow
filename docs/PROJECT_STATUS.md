@@ -21,7 +21,7 @@ Handoff file. Update it at the end of each session.
 ## Known issues
 
 - Sign-in was never tried against the hosted project: the build environment cannot reach it. Try it first from a device, with `config/dev.json`.
-- GitHub Actions has started no run, although the workflow is in `development`. Until it does, checks are run locally before each merge. Look at the Actions settings of the repository.
+- GitHub Actions runs since the workflow reached `development`. Wait for its result before each merge.
 - Limits of authentication: [feature document](features/authentication.md#limits).
 
 ## Decisions the owner must make
