@@ -53,12 +53,15 @@ abstract final class Routes {
   /// Pages with their own actions at the bottom: the bar of mobile leaves them
   /// the place.
   static bool hidesBar(Uri uri) =>
+      uri.path == newProduct ||
       (uri.path.startsWith('$_consultations/') ||
-          uri.path.startsWith('$prescriptions/') ||
-          uri.path.startsWith('$invoices/') ||
-          uri.path.startsWith('$payments/') ||
-          uri.path.startsWith('$documents/') && uri.pathSegments.length > 2) &&
-      (!uri.path.endsWith('/new') || uri.hasQuery);
+              uri.path.startsWith('$prescriptions/') ||
+              uri.path.startsWith('$invoices/') ||
+              uri.path.startsWith('$payments/') ||
+              uri.path.startsWith('$inventory/') ||
+              uri.path.startsWith('$documents/') &&
+                  uri.pathSegments.length > 2) &&
+          (!uri.path.endsWith('/new') || uri.hasQuery);
   static const odontogram = '/odontogram';
 
   /// [from] is the page to go back to, when it is not the choice of a patient.
@@ -117,6 +120,9 @@ abstract final class Routes {
   static const payments = '/payments';
   static String payment(String id) => '/payments/$id';
   static const inventory = '/inventory';
+  static const newProduct = '/inventory/new';
+  static String product(String id) => '/inventory/$id';
+  static String editProduct(String id) => '/inventory/$id/edit';
   static const reports = '/reports';
   static const staff = '/staff';
   static const subscription = '/subscription';

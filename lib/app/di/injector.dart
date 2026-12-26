@@ -23,6 +23,8 @@ import 'package:dentalflow/features/billing/data/local_invoice_repository.dart';
 import 'package:dentalflow/features/billing/domain/invoice_repository.dart';
 import 'package:dentalflow/features/documents/data/local_document_repository.dart';
 import 'package:dentalflow/features/documents/domain/document_repository.dart';
+import 'package:dentalflow/features/inventory/data/local_inventory_repository.dart';
+import 'package:dentalflow/features/inventory/domain/inventory_repository.dart';
 import 'package:dentalflow/features/medical_records/data/audit_source.dart';
 import 'package:dentalflow/features/medical_records/data/local_consultation_repository.dart';
 import 'package:dentalflow/features/medical_records/domain/consultation_repository.dart';
@@ -146,6 +148,13 @@ void _registerRepositories() => getIt
   )
   ..registerSingleton<DocumentOutput>(const SystemDocumentOutput())
   ..registerSingleton<FileSource>(const SystemFileSource())
+  ..registerLazySingleton<InventoryRepository>(
+    () => LocalInventoryRepository(
+      getIt(),
+      now: getIt<Now>(),
+      newId: getIt<NewId>(),
+    ),
+  )
   ..registerLazySingleton<InvoiceRepository>(
     () => LocalInvoiceRepository(getIt(), now: getIt<Now>()),
   )

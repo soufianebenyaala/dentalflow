@@ -2,6 +2,7 @@ import 'package:dentalflow/app/localization/l10n.dart';
 import 'package:dentalflow/app/router/routes.dart';
 import 'package:dentalflow/app/theme/tokens.dart';
 import 'package:dentalflow/core/documents/document_output.dart';
+import 'package:dentalflow/core/utils/csv.dart';
 import 'package:dentalflow/core/utils/dates.dart';
 import 'package:dentalflow/core/utils/money.dart';
 import 'package:dentalflow/core/widgets/df_button.dart';
@@ -289,7 +290,7 @@ class PaymentsPage extends StatelessWidget {
             final worked = await output.shareFile(
               BillingCsv.payments(l10n, all),
               '${l10n.navPayments}.csv',
-              BillingCsv.mimeType,
+              Csv.mimeType,
             );
             if (!worked && context.mounted) {
               showDfToast(context, l10n.exportFailed);
