@@ -41,6 +41,7 @@ Future<void> _start(AppConfig config) async {
           prescriptions: getIt(),
           documents: getIt(),
           invoices: getIt(),
+          inventory: getIt(),
           fileSource: getIt(),
           medications: getIt(),
           output: getIt(),

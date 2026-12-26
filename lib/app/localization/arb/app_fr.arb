@@ -1225,5 +1225,117 @@
         "type": "String"
       }
     }
+  },
+  "stockCategoryRestoration": "Restauration",
+  "stockCategoryAnesthesia": "Anesthésie",
+  "stockCategoryHygiene": "Hygiène",
+  "stockCategoryInstruments": "Instruments",
+  "stockCategoryProsthesis": "Prothèse",
+  "stockCategoryOther": "Autre",
+  "stockIn": "En stock",
+  "stockLow": "Stock bas",
+  "stockOut": "Rupture",
+  "stockAll": "Tous",
+  "stockToOrder": "À commander",
+  "stockReceived": "Réception",
+  "stockUsed": "Utilisation",
+  "stockCorrection": "Correction",
+  "stockAlertTitle": "{count, plural, =1{1 produit à commander} other{{count} produits à commander}}",
+  "@stockAlertTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockAlertOut": "En rupture : {names}.",
+  "@stockAlertOut": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "stockAlertLow": "Sous le seuil : {names}.",
+  "@stockAlertLow": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "stockAndOthers": "et {count} autres",
+  "@stockAndOthers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "prepareOrder": "Préparer la commande",
+  "addProduct": "Ajouter un produit",
+  "newProduct": "Nouveau produit",
+  "editProduct": "Modifier le produit",
+  "product": "Produit",
+  "productName": "Nom du produit",
+  "productNameHint": "Ex. Composite A3",
+  "productCategory": "Catégorie",
+  "productQuantity": "Quantité",
+  "productThreshold": "Seuil d’alerte",
+  "productSupplier": "Fournisseur",
+  "productSupplierHint": "Nom du fournisseur",
+  "productExpiry": "Péremption",
+  "productExpiryHint": "MM/AAAA",
+  "productExpiryInvalid": "Écrivez le mois et l’année, par exemple 03/2028",
+  "productExpired": "Périmé",
+  "productPrice": "Prix d’achat",
+  "productPriceField": "Prix d’achat (DT)",
+  "addToStock": "Ajouter au stock",
+  "productAdded": "Produit ajouté",
+  "productSaved": "Produit enregistré",
+  "productDeleted": "Produit supprimé",
+  "deleteProduct": "Supprimer le produit",
+  "deleteProductTitle": "Supprimer ce produit ?",
+  "deleteProductBody": "Il ne sera plus dans le stock. Ses mouvements restent conservés.",
+  "productMissing": "Produit introuvable",
+  "productMissingBody": "Il a peut-être été supprimé.",
+  "quantityInvalid": "Écrivez un nombre entier",
+  "stockThreshold": "en stock, seuil {count}",
+  "@stockThreshold": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockColumn": "Stock / seuil",
+  "stockState": "État",
+  "stockLess": "Diminuer",
+  "stockMore": "Augmenter",
+  "stockReason": "Motif du mouvement",
+  "stockNote": "Précision",
+  "stockNoteHint": "Ex. fauteuil 1",
+  "saveStock": "Enregistrer le stock",
+  "stockSaved": "Stock enregistré",
+  "stockMovements": "Mouvements",
+  "stockNoMovement": "Aucun mouvement pour l’instant.",
+  "stockRefused": "Refusé, ne compte pas",
+  "stockNegativeTitle": "Stock à recompter",
+  "stockNegativeBody": "Plus de produits ont été utilisés qu’il n’y en avait. Comptez-les et enregistrez une correction.",
+  "stockEmpty": "Aucun produit",
+  "stockEmptyBody": "Ajoutez vos produits pour savoir ce qu’il faut commander.",
+  "stockNoneInFilter": "Aucun produit dans cette liste",
+  "stockLoadFailed": "Le stock n’a pas pu être lu",
+  "orderHelp": "Les quantités proposées ramènent le stock à deux fois le seuil.",
+  "orderNoSupplier": "Sans fournisseur",
+  "orderExport": "Exporter la liste",
+  "orderFile": "Commande",
+  "orderInStock": "{count} en stock",
+  "@orderInStock": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

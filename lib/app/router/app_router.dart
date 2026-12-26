@@ -28,6 +28,8 @@ import 'package:dentalflow/features/billing/presentation/cubit/billing_cubit.dar
 import 'package:dentalflow/features/documents/domain/document_repository.dart';
 import 'package:dentalflow/features/documents/presentation/cubit/documents_cubit.dart';
 import 'package:dentalflow/features/documents/presentation/document_routes.dart';
+import 'package:dentalflow/features/inventory/domain/inventory_repository.dart';
+import 'package:dentalflow/features/inventory/presentation/inventory_routes.dart';
 import 'package:dentalflow/features/medical_records/domain/consultation_repository.dart';
 import 'package:dentalflow/features/medical_records/presentation/medical_records_routes.dart';
 import 'package:dentalflow/features/odontogram/domain/odontogram_repository.dart';
@@ -61,6 +63,7 @@ class RouterDependencies {
     required this.prescriptions,
     required this.documents,
     required this.invoices,
+    required this.inventory,
     required this.fileSource,
     required this.medications,
     required this.output,
@@ -80,6 +83,7 @@ class RouterDependencies {
   final PrescriptionRepository prescriptions;
   final DocumentRepository documents;
   final InvoiceRepository invoices;
+  final InventoryRepository inventory;
   final FileSource fileSource;
   final MedicationRepository medications;
   final DocumentOutput output;
@@ -287,6 +291,14 @@ GoRouter createRouter(
                     create: billing,
                     practices: dependencies.practices,
                     output: dependencies.output,
+                  )
+                else if (section == AppSection.inventory)
+                  ...inventoryRoutes(
+                    inventory: dependencies.inventory,
+                    practices: dependencies.practices,
+                    output: dependencies.output,
+                    newId: dependencies.newId,
+                    now: dependencies.now,
                   )
                 else if (section == AppSection.clinical)
                   medicalRecordsRoutes(
