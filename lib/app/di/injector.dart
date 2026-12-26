@@ -8,6 +8,8 @@ import 'package:dentalflow/core/session/workspace.dart';
 import 'package:dentalflow/core/sync/supabase_sync_remote.dart';
 import 'package:dentalflow/core/sync/sync_cubit.dart';
 import 'package:dentalflow/core/sync/sync_remote.dart';
+import 'package:dentalflow/features/appointments/data/local_appointment_repository.dart';
+import 'package:dentalflow/features/appointments/domain/appointment_repository.dart';
 import 'package:dentalflow/features/authentication/data/secure_local_code_repository.dart';
 import 'package:dentalflow/features/authentication/data/secure_session_storage.dart';
 import 'package:dentalflow/features/authentication/data/supabase_auth_repository.dart';
@@ -98,6 +100,9 @@ void _registerRepositories() => getIt
   )
   ..registerLazySingleton<PracticeRepository>(
     () => SupabasePracticeRepository(getIt(), getIt()),
+  )
+  ..registerLazySingleton<AppointmentRepository>(
+    () => LocalAppointmentRepository(getIt(), now: getIt<Now>()),
   )
   ..registerLazySingleton<PatientRepository>(
     () => LocalPatientRepository(

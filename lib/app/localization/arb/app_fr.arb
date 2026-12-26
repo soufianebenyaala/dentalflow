@@ -365,7 +365,135 @@
   "timelineConsultation": "Consultation",
   "timelineEmpty": "Les rendez-vous et consultations apparaîtront ici.",
   "today": "Aujourd’hui",
-  "noPatientAccessTitle": "Accès non autorisé",
-  "noPatientAccessBody": "Votre rôle ne permet pas de voir les patients.",
-  "patientEmail": "E-mail"
+  "patientEmail": "E-mail",
+  "noAccessBody": "Votre rôle ne donne pas accès à cette partie.",
+  "appointment": "Rendez-vous",
+  "newAppointment": "Nouveau rendez-vous",
+  "editAppointment": "Modifier le rendez-vous",
+  "appointmentCount": "{count, plural, =0{Aucun rendez-vous} one{{count} rendez-vous} other{{count} rendez-vous}}",
+  "@appointmentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "careTime": "{duration} de soins",
+  "@careTime": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "durationMinutes": "{minutes} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHours": "{hours} h",
+  "@durationHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "viewDay": "Jour",
+  "viewWeek": "Semaine",
+  "viewMonth": "Mois",
+  "viewList": "Liste",
+  "allDentists": "Tous les dentistes",
+  "dragToMove": "Glissez un rendez-vous pour le déplacer",
+  "previousPeriod": "Période précédente",
+  "nextPeriod": "Période suivante",
+  "dayRange": "{from} au {to}",
+  "@dayRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "timeRange": "{from} à {to}",
+  "@timeRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "breakTime": "Pause",
+  "closedDay": "Cabinet fermé ce jour",
+  "noAppointmentTitle": "Aucun rendez-vous ce jour",
+  "noAppointmentBody": "Les rendez-vous ajoutés apparaîtront ici, même hors ligne.",
+  "agendaLoadFailed": "L’agenda n’a pas pu être lu",
+  "statusPlanned": "Planifié",
+  "statusConfirmed": "Confirmé",
+  "statusWaiting": "En salle d’attente",
+  "statusInProgress": "En cours",
+  "statusDone": "Terminé",
+  "statusNoShow": "Absent",
+  "statusCancelled": "Annulé",
+  "statusLabel": "Statut",
+  "reason": "Motif",
+  "reasonHint": "Choisissez ou précisez, ex. Soin de carie, dent 16",
+  "reasonCheck": "Contrôle",
+  "reasonScaling": "Détartrage",
+  "reasonFilling": "Soin de carie",
+  "reasonRoot": "Canal",
+  "reasonExtraction": "Extraction",
+  "duration": "Durée",
+  "day": "Jour",
+  "freeSlots": "Créneaux libres",
+  "noFreeSlot": "Aucun créneau libre ce jour pour cette durée.",
+  "otherTime": "Autre heure",
+  "otherTimeHint": "HH:MM",
+  "teamNote": "Note pour l’équipe",
+  "note": "Note",
+  "room": "Salle",
+  "confirmAppointment": "Confirmer le rendez-vous",
+  "appointmentSaved": "Rendez-vous enregistré sur cet appareil",
+  "appointmentMoved": "Rendez-vous déplacé",
+  "overlapTitle": "Ce créneau en chevauche un autre",
+  "outsideHoursTitle": "En dehors des horaires du cabinet",
+  "chooseTime": "Choisissez une heure",
+  "choosePatient": "Choisissez un patient",
+  "changePatient": "Changer",
+  "noDentistTitle": "Aucun dentiste dans ce cabinet",
+  "changeStatus": "Changer le statut",
+  "move": "Déplacer",
+  "moveAppointment": "Déplacer le rendez-vous",
+  "cancelAppointmentTitle": "Annuler ce rendez-vous ?",
+  "cancelAppointmentBody": "Le créneau de {time} sera libéré. L’historique est conservé.",
+  "@cancelAppointmentBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelByPatient": "Demande du patient",
+  "cancelByPractice": "Cabinet indisponible",
+  "cancelOther": "Autre",
+  "cancelAppointment": "Annuler le rendez-vous",
+  "keepAppointment": "Garder le rendez-vous",
+  "appointmentMissingTitle": "Rendez-vous introuvable",
+  "appointmentMissingBody": "Il n’existe pas dans ce cabinet, ou n’est pas encore arrivé sur cet appareil.",
+  "plan": "Planifier",
+  "tabOverview": "Aperçu",
+  "tabAppointments": "Rendez-vous",
+  "noVisitTitle": "Aucun rendez-vous",
+  "noVisitBody": "Planifiez le premier rendez-vous de ce patient.",
+  "noAccessTitle": "Accès non autorisé",
+  "dentist": "Dentiste"
 }

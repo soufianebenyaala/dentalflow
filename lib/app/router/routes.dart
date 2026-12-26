@@ -18,6 +18,15 @@ abstract final class Routes {
   static String patient(String id) => '/patients/$id';
   static String editPatient(String id) => '/patients/$id/edit';
   static const agenda = '/agenda';
+  static String newAppointment({String? patientId, DateTime? start}) => Uri(
+    path: '/agenda/new',
+    queryParameters: {
+      'patient': ?patientId,
+      'start': ?start?.toIso8601String(),
+    },
+  ).toString();
+  static String appointment(String id) => '/agenda/$id';
+  static String editAppointment(String id) => '/agenda/$id/edit';
   static const clinical = '/clinical';
   static const odontogram = '/odontogram';
   static const treatments = '/treatments';

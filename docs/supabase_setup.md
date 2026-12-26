@@ -5,7 +5,7 @@
 | Environment | Project | Region | Plan | State |
 | --- | --- | --- | --- | --- |
 | Development | `dentalflow-dev` | `eu-west-3` (Paris) | Free | Created 2026-12-26, five migrations applied |
-| Production | none | to decide | | Blocked by [ADR-0004](decisions/0004-supabase-hosting.md) |
+| Production | none | Tunisia, run by us | | Waits for the host, [ADR-0004](decisions/0004-supabase-hosting.md) |
 
 **Development holds invented data only.** The free plan has no guarantee for real use: it can be paused when idle, and its backups are not a recovery plan.
 

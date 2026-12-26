@@ -57,8 +57,9 @@ class DfPage extends StatelessWidget {
           ),
         ),
         ...actions,
-        // The desktop has it in its top bar.
-        if (!desktop) ?PageAccessory.of(context),
+        // The desktop has it in its top bar, and a page under another one
+        // leaves the place to its title.
+        if (!desktop && parent == null) ?PageAccessory.of(context),
       ],
     );
     final header = parent == null || !desktop

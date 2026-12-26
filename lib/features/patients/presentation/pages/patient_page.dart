@@ -9,6 +9,7 @@ import 'package:dentalflow/core/widgets/df_list.dart';
 import 'package:dentalflow/core/widgets/df_page.dart';
 import 'package:dentalflow/core/widgets/df_panel.dart';
 import 'package:dentalflow/core/widgets/df_status.dart';
+import 'package:dentalflow/core/widgets/df_tabs.dart';
 import 'package:dentalflow/features/patients/domain/patient.dart';
 import 'package:dentalflow/features/patients/domain/patient_summary.dart';
 import 'package:dentalflow/features/patients/presentation/cubit/patient_record_cubit.dart';
@@ -22,13 +23,46 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The overview of a patient. The tabs of the design come with the features
-/// they show.
-class PatientPage extends StatelessWidget {
-  const PatientPage({super.key, required this.createForm, required this.now});
+/// Another feature seen from a patient.
+class PatientTab {
+  const PatientTab({
+    required this.permission,
+    required this.label,
+    required this.builder,
+  });
+
+  final Permission permission;
+  final String Function(AppLocalizations l10n) label;
+  final Widget Function(
+    BuildContext context,
+    String practiceId,
+    String patientId,
+  )
+  builder;
+}
+
+/// The record of a patient: the overview, then what other features show.
+class PatientPage extends StatefulWidget {
+  const PatientPage({
+    super.key,
+    required this.createForm,
+    required this.now,
+    required this.practiceId,
+    this.tabs = const [],
+  });
 
   final CreatePatientForm createForm;
   final DateTime Function() now;
+  final String practiceId;
+  final List<PatientTab> tabs;
+
+  @override
+  State<PatientPage> createState() => _PatientPageState();
+}
+
+class _PatientPageState extends State<PatientPage> {
+  /// Null for the overview.
+  PatientTab? _tab;
 
   @override
   Widget build(BuildContext context) {
@@ -61,24 +95,71 @@ class PatientPage extends StatelessWidget {
     final record = state.record;
     void edit() => openPatientForm(
       context,
-      createForm,
+      widget.createForm,
       desktop: desktop,
       patientId: record.patient.id,
     );
-    if (!desktop) return _Mobile(record, today: now(), onEdit: edit);
+    final access = context.watch<AccessCubit>();
+    final tabs = [
+      for (final tab in widget.tabs)
+        if (access.can(tab.permission)) tab,
+    ];
+    final bar = tabs.isEmpty
+        ? null
+        : DfTabs<PatientTab?>(
+            value: _tab,
+            options: {
+              null: l10n.tabOverview,
+              for (final tab in tabs) tab: tab.label(l10n),
+            },
+            onChanged: (tab) => setState(() => _tab = tab),
+          );
+    final content = _tab?.builder(
+      context,
+      widget.practiceId,
+      record.patient.id,
+    );
+    final today = widget.now();
+    if (!desktop) {
+      return _Mobile(
+        record,
+        today: today,
+        onEdit: edit,
+        tabs: bar,
+        content: content,
+      );
+    }
     return DfPage(
       title: l10n.patientFile,
       parent: _parent(context, record.patient.fullName),
+      actions: [
+        if (access.can(Permission.agenda))
+          DfButton(
+            label: l10n.newAppointment,
+            icon: DfIcons.calendar,
+            kind: DfButtonKind.secondary,
+            onPressed: () =>
+                context.go(Routes.newAppointment(patientId: record.patient.id)),
+          ),
+      ],
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 20,
         children: [
           SizedBox(
             width: 300,
-            child: _IdentityCard(record, today: now(), onEdit: edit),
+            child: _IdentityCard(record, today: today, onEdit: edit),
           ),
           Expanded(
-            child: DfCard(child: _Timeline(record.timeline, today: now())),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: Space.xl,
+              children: [
+                ?bar,
+                content ??
+                    DfCard(child: _Timeline(record.timeline, today: today)),
+              ],
+            ),
           ),
         ],
       ),
@@ -144,7 +225,18 @@ Future<void> _call(BuildContext context, String number) async {
 }
 
 class _Mobile extends StatelessWidget {
-  const _Mobile(this.record, {required this.today, required this.onEdit});
+  const _Mobile(
+    this.record, {
+    required this.today,
+    required this.onEdit,
+    this.tabs,
+    this.content,
+  });
+
+  final Widget? tabs;
+
+  /// Instead of the overview.
+  final Widget? content;
 
   final PatientRecord record;
   final DateTime today;
@@ -160,24 +252,30 @@ class _Mobile extends StatelessWidget {
           _Header(record.patient, today: today, onEdit: onEdit),
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.fromLTRB(20, 6, 20, 24),
               children: [
+                ?tabs,
+                const SizedBox(height: Space.xl),
                 PatientAlerts(record.patient),
                 const SizedBox(height: 20),
-                _Timeline(record.timeline, today: today),
-                const SizedBox(height: 20),
-                Semantics(
-                  header: true,
-                  child: Text(
-                    l10n.contactDetails,
-                    style: context.type.titleMedium,
+                if (content != null)
+                  content!
+                else ...[
+                  _Timeline(record.timeline, today: today),
+                  const SizedBox(height: 20),
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      l10n.contactDetails,
+                      style: context.type.titleMedium,
+                    ),
                   ),
-                ),
-                const SizedBox(height: Space.md),
-                DfCard(
-                  padding: const EdgeInsets.symmetric(horizontal: Space.lg),
-                  child: PatientFacts(_facts(context, record.summary)),
-                ),
+                  const SizedBox(height: Space.md),
+                  DfCard(
+                    padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+                    child: PatientFacts(_facts(context, record.summary)),
+                  ),
+                ],
               ],
             ),
           ),
@@ -229,22 +327,51 @@ class _Header extends StatelessWidget {
               ],
             ),
             _Name(patient, today: today, onNavy: true),
-            if (patient.phone case final phone?)
-              OutlinedButton.icon(
-                onPressed: () => _call(context, phone),
-                icon: const DfIcon(DfIcons.phone, size: 18, color: OnNavy.text),
-                label: Text(context.l10n.call),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: OnNavy.text,
-                  textStyle: context.type.labelMedium,
-                  minimumSize: const Size(0, 46),
-                  side: const BorderSide(color: OnNavy.line),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(Corner.control),
+            Row(
+              spacing: Space.sm,
+              children: [
+                if (patient.phone case final phone?)
+                  _action(
+                    context,
+                    DfIcons.phone,
+                    context.l10n.call,
+                    () => _call(context, phone),
                   ),
-                ),
-              ),
+                if (context.watch<AccessCubit>().can(Permission.agenda))
+                  _action(
+                    context,
+                    DfIcons.calendar,
+                    context.l10n.plan,
+                    () => context.go(
+                      Routes.newAppointment(patientId: patient.id),
+                    ),
+                  ),
+              ],
+            ),
           ],
+        ),
+      ),
+    ),
+  );
+
+  Widget _action(
+    BuildContext context,
+    DfIcons icon,
+    String label,
+    VoidCallback onPressed,
+  ) => Expanded(
+    child: OutlinedButton.icon(
+      onPressed: onPressed,
+      icon: DfIcon(icon, size: 18, color: OnNavy.text),
+      label: Text(label, overflow: TextOverflow.ellipsis),
+      style: OutlinedButton.styleFrom(
+        foregroundColor: OnNavy.text,
+        textStyle: context.type.labelMedium,
+        padding: const EdgeInsets.symmetric(horizontal: Space.sm),
+        minimumSize: const Size(0, 46),
+        side: const BorderSide(color: OnNavy.line),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Corner.control),
         ),
       ),
     ),

@@ -10,6 +10,8 @@ import 'package:dentalflow/app/theme/tokens.dart';
 import 'package:dentalflow/core/widgets/df_button.dart';
 import 'package:dentalflow/core/widgets/df_icon.dart';
 import 'package:dentalflow/core/widgets/df_status.dart';
+import 'package:dentalflow/features/appointments/domain/appointment_repository.dart';
+import 'package:dentalflow/features/appointments/presentation/appointment_routes.dart';
 import 'package:dentalflow/features/authentication/domain/auth_repository.dart';
 import 'package:dentalflow/features/authentication/presentation/cubit/auth_form_cubit.dart';
 import 'package:dentalflow/features/authentication/presentation/cubit/local_code_cubit.dart';
@@ -35,6 +37,7 @@ class RouterDependencies {
     required this.auth,
     required this.practices,
     required this.patients,
+    required this.appointments,
     required this.newId,
     required this.now,
   });
@@ -43,6 +46,7 @@ class RouterDependencies {
   final AuthRepository auth;
   final PracticeRepository practices;
   final PatientRepository patients;
+  final AppointmentRepository appointments;
   final String Function() newId;
   final DateTime Function() now;
 }
@@ -132,6 +136,20 @@ GoRouter createRouter(
                     practices: dependencies.practices,
                     newId: dependencies.newId,
                     now: dependencies.now,
+                    rootNavigator: rootNavigator,
+                    tabs: [appointmentsTab(dependencies.appointments)],
+                  )
+                else if (section == AppSection.agenda)
+                  appointmentRoutes(
+                    appointments: dependencies.appointments,
+                    patients: dependencies.patients,
+                    practices: dependencies.practices,
+                    newId: dependencies.newId,
+                    now: dependencies.now,
+                    memberName: () => switch (session.state) {
+                      SessionReady(:final current) => current.displayName,
+                      _ => null,
+                    },
                     rootNavigator: rootNavigator,
                   )
                 else
