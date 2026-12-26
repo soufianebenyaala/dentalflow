@@ -84,7 +84,7 @@ void main() {
     await tester.enterText(field(1), 'secret-123');
     await press(tester, 'Se connecter');
     // Back on the same page.
-    expect(find.text('Bientôt disponible'), findsOneWidget);
+    expect(find.text('Aucun patient pour le moment'), findsOneWidget);
     expect(app.workspace.events.last, 'synchronize');
   });
 

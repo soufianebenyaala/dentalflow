@@ -1,7 +1,7 @@
 -- Money, locked records and the synchronization protocol.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(49);
+select plan(53);
 
 create function pg_temp.login(p uuid) returns void language plpgsql as $$ begin
   perform set_config('request.jwt.claims', json_build_object('sub', p, 'role', 'authenticated')::text, true);
@@ -82,5 +82,11 @@ select is(pg_temp.op('62', 'consultations', 'aaaaaaaa-2222-0000-0000-00000000000
 select is(pg_temp.op('63', 'consultations', 'aaaaaaaa-2222-0000-0000-000000000001', 'update', '{"diagnosis":"Autre"}', '{"diagnosis":"Carie 16"}') ->> 'code', 'DF002', 'a finalized consultation is locked');
 select is(pg_temp.op('64', 'tooth_findings', 'aaaaaaaa-9999-0000-0000-000000000001', 'insert', '{"patient_id":"aaaaaaaa-1111-0000-0000-000000000001","tooth":16,"condition":"caries","surfaces":["O","M"],"noted_at":"2027-01-11"}') ->> 'status', 'applied', 'a finding on tooth 16');
 select is(pg_temp.op('65', 'tooth_findings', 'aaaaaaaa-9999-0000-0000-000000000002', 'insert', '{"patient_id":"aaaaaaaa-1111-0000-0000-000000000001","tooth":19,"condition":"crown","noted_at":"2027-01-11"}') ->> 'code', '23514', 'tooth 19 does not exist');
+
+-- File numbers
+select is((select file_number from public.patients where full_name = 'Amira'), 'P-0001', 'the first patient gets a file number');
+select is(pg_temp.op('70', 'patients', 'aaaaaaaa-1111-0000-0000-000000000070', 'insert', '{"full_name":"Rim","file_number":"P-0001","no_known_allergies":true}') -> 'row' ->> 'file_number', 'P-0003', 'the number of a device is replaced by the next one');
+select is(pg_temp.op('71', 'patients', 'aaaaaaaa-1111-0000-0000-000000000070', 'update', '{"file_number":"P-9999"}', jsonb_build_object('file_number', (select file_number from public.patients where full_name = 'Rim'))) ->> 'code', 'DF003', 'and cannot be changed');
+select is(pg_temp.op('72', 'patients', 'aaaaaaaa-1111-0000-0000-000000000070', 'update', '{"phone":"5"}', '{"phone":null}') ->> 'status', 'applied', 'other fields can');
 select * from finish();
 rollback;

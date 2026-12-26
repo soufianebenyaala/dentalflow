@@ -14,6 +14,9 @@ abstract final class Routes {
 
   static const home = '/home';
   static const patients = '/patients';
+  static const newPatient = '/patients/new';
+  static String patient(String id) => '/patients/$id';
+  static String editPatient(String id) => '/patients/$id/edit';
   static const agenda = '/agenda';
   static const clinical = '/clinical';
   static const odontogram = '/odontogram';

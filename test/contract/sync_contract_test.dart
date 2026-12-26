@@ -216,7 +216,9 @@ void main() {
     ], isEmpty);
     await theirs.engine.run();
     final other = theirs.db;
-    expect((await other.select(other.services).getSingle()).isActive, isFalse);
+    final service = other.select(other.services)
+      ..where((s) => s.id.equals('a1000000-0000-0000-0000-000000000001'));
+    expect((await service.getSingle()).isActive, isFalse);
     expect(
       (await other.select(other.appointments).getSingle()).startsAt,
       startsAt,

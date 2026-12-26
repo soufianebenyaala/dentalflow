@@ -100,6 +100,12 @@ class FakePractices implements PracticeRepository {
     listener.onCancel = () async => unawaited(changes.cancel());
   });
 
+  Set<Permission> permissions = Permission.values.toSet();
+
+  @override
+  Stream<Set<Permission>> watchPermissions(Membership membership) =>
+      Stream.multi((listener) => listener.add(permissions));
+
   @override
   Future<Result<List<Membership>>> refreshMemberships() async {
     if (answer case Err(:final failure)) return Err(failure);

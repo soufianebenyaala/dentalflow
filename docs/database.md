@@ -60,7 +60,7 @@ Own columns only. `?` means optional.
 | `role_permissions` | `role`, `permission`, `allowed` |
 | `practice_invitations` | `email`, `role`, `expires_at`, `accepted_at`?, `revoked_at`? |
 | **Patients and agenda** | |
-| `patients` | `file_number`?, `full_name`, `birth_date`?, `sex`?, `phone`?, `email`?, `address`?, `coverage`?, `coverage_number`?, `notes`? |
+| `patients` | `file_number`?, `full_name`, `birth_date`?, `sex`?, `phone`?, `email`?, `address`?, `coverage`?, `coverage_number`?, `notes`?, `no_known_allergies`. The server gives `file_number` at the first insert, and it never changes |
 | `patient_alerts` | `patient_id`, `kind` (allergy, condition, medication), `label`, `code`?, `severity`, `details`? |
 | `services` | `name`, `category`, `duration_minutes`, `sessions`, `price_millimes`, `is_active` |
 | `appointments` | `patient_id`, `dentist_id`, `service_id`?, `starts_at`, `duration_minutes`, `reason`?, `tooth`?, `room`?, `note`?, `status`, `arrived_at`?, `cancel_reason`? |
@@ -82,7 +82,7 @@ Own columns only. `?` means optional.
 | `inventory_items` | `supplier_id`?, `name`, `category`, `alert_threshold`, `purchase_price_millimes`?, `expires_on`?, `on_hand` |
 | `inventory_movements` | `item_id`, `delta`, `reason`, `note`?, `moved_at` |
 | **Internal** | |
-| `document_counters` | `kind`, `year`, `last_number`. No client access |
+| `document_counters` | `kind` (invoice, receipt, patient), `year` (0 for patients), `last_number`. No client access |
 | `audit_log` | `actor_id`?, `entity_table`, `entity_id`, `action`, `changed_fields` (names, never values) |
 | `devices` | `user_id`, `name`, `platform`, `last_sync_at`?, `revoked_at`? |
 | `sync_operations`, `sync_conflicts` | See [synchronization.md](synchronization.md) |

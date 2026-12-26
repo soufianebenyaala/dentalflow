@@ -18,6 +18,8 @@ import 'package:dentalflow/features/authentication/presentation/cubit/unlock_cub
 import 'package:dentalflow/features/authentication/presentation/pages/auth_pages.dart';
 import 'package:dentalflow/features/authentication/presentation/pages/entry_pages.dart';
 import 'package:dentalflow/features/authentication/presentation/pages/unlock_page.dart';
+import 'package:dentalflow/features/patients/domain/patient_repository.dart';
+import 'package:dentalflow/features/patients/presentation/patient_routes.dart';
 import 'package:dentalflow/features/practice/domain/practice.dart';
 import 'package:dentalflow/features/practice/presentation/cubit/setup_cubit.dart';
 import 'package:dentalflow/features/practice/presentation/pages/setup_page.dart';
@@ -32,13 +34,17 @@ class RouterDependencies {
     required this.session,
     required this.auth,
     required this.practices,
+    required this.patients,
     required this.newId,
+    required this.now,
   });
 
   final SessionCubit session;
   final AuthRepository auth;
   final PracticeRepository practices;
+  final PatientRepository patients;
   final String Function() newId;
+  final DateTime Function() now;
 }
 
 /// Pages are changed with `go`, never `push`: a pushed page stays on top when the
@@ -48,6 +54,7 @@ GoRouter createRouter(
   String initialLocation = Routes.home,
 }) {
   final session = dependencies.session;
+  final rootNavigator = GlobalKey<NavigatorState>();
 
   GoRoute form(String path, Widget page) => GoRoute(
     path: path,
@@ -58,6 +65,7 @@ GoRouter createRouter(
   );
 
   return GoRouter(
+    navigatorKey: rootNavigator,
     initialLocation: initialLocation,
     refreshListenable: _StreamListenable(session.stream),
     redirect: (context, state) => sessionRedirect(
@@ -118,10 +126,19 @@ GoRouter createRouter(
           for (final section in AppSection.values)
             StatefulShellBranch(
               routes: [
-                GoRoute(
-                  path: section.path,
-                  builder: (_, _) => _page(section, session),
-                ),
+                if (section == AppSection.patients)
+                  patientRoutes(
+                    patients: dependencies.patients,
+                    practices: dependencies.practices,
+                    newId: dependencies.newId,
+                    now: dependencies.now,
+                    rootNavigator: rootNavigator,
+                  )
+                else
+                  GoRoute(
+                    path: section.path,
+                    builder: (_, _) => _page(section, session),
+                  ),
               ],
             ),
         ],

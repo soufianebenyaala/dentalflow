@@ -28,9 +28,10 @@ echo "# concurrent pull"
 # A slow transaction starts first and commits last. Its row must not be skipped.
 uid=a0000000-0000-0000-0000-000000000001; prac=aaaaaaaa-0000-0000-0000-000000000000
 login="select set_config('request.jwt.claims','{\"sub\":\"$uid\"}',false); set role authenticated;"
-pull() { run -Atc "$login select 'rows=' || jsonb_array_length(sync_pull('$prac','patients') -> 'rows')" | grep -o 'rows=[0-9]*'; }
+pull() { run -Atc "$login select 'rows=' || jsonb_array_length(sync_pull('$prac','services') -> 'rows')" | grep -o 'rows=[0-9]*'; }
 run -Atc "insert into auth.users (id) values ('$uid'); $login select create_practice('$prac','A','Dr A')" >/dev/null
-row() { echo "insert into patients (id, practice_id, full_name) values (gen_random_uuid(), '$prac', '$1');"; }
+# Not patients: their file number makes one insert wait for the other.
+row() { echo "insert into services (id, practice_id, name) values (gen_random_uuid(), '$prac', '$1');"; }
 run -Atc "$login begin; $(row slow) select pg_sleep(2); commit;" >/dev/null &
 sleep 0.7; run -Atc "$login $(row fast)" >/dev/null
 during="$(pull)"; wait; after="$(pull)"

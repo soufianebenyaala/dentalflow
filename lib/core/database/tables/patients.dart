@@ -18,6 +18,10 @@ class Patients extends Table with SyncedTable, PracticeTable {
   TextColumn get coverage => text().nullable()();
   TextColumn get coverageNumber => text().nullable()();
   TextColumn get notes => text().nullable()();
+
+  /// The question was asked and the answer is none.
+  BoolColumn get noKnownAllergies =>
+      boolean().withDefault(const Constant(false))();
 }
 
 @TableIndex(name: 'patient_alerts_patient', columns: {#patientId})

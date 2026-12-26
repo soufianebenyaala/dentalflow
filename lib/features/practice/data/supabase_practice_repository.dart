@@ -45,6 +45,27 @@ class SupabasePracticeRepository implements PracticeRepository {
   }
 
   @override
+  Stream<Set<Permission>> watchPermissions(Membership membership) {
+    if (membership.isOwner) return Stream.value(Permission.values.toSet());
+    final db = _workspace.services.database;
+    final allowed = db.select(db.rolePermissions)
+      ..where(
+        (p) =>
+            p.practiceId.equals(membership.practiceId) &
+            p.role.equals(membership.role.name) &
+            p.allowed.equals(true) &
+            p.deletedAt.isNull(),
+      );
+    return allowed.watch().map((rows) {
+      final codes = {for (final row in rows) row.permission};
+      return {
+        for (final permission in Permission.values)
+          if (codes.contains(permission.code)) permission,
+      };
+    });
+  }
+
+  @override
   Future<Result<List<Membership>>> refreshMemberships() =>
       guardSupabase(() async {
         await _workspace.services.engine.refreshMemberships();

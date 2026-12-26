@@ -101,9 +101,11 @@ class DfInitials extends StatelessWidget {
         .split(RegExp(r'\s+'))
         .where((word) => word.isNotEmpty && word.toLowerCase() != 'dr')
         .toList();
+    // Two Arabic letters side by side would join into something else.
+    final single =
+        words.isNotEmpty && RegExp('^[\u0600-\u06FF]').hasMatch(words.first);
     return [
-      if (words.isNotEmpty) words.first.characters.first,
-      if (words.length > 1) words.last.characters.first,
+      for (final word in words.take(single ? 1 : 2)) word.characters.first,
     ].join().toUpperCase();
   }
 
