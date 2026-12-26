@@ -21,4 +21,4 @@ Know what comes next and what needs attention, without opening each section.
 
 ## Limits
 
-- The top bar of the design (search, notifications, quick creation) is a separate task, T0026.
+- The top bar of the design (search, notifications, quick creation) is described in [the top bar](top_bar.md).

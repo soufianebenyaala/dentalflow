@@ -2022,5 +2022,77 @@
     }
   },
   "keepFiles": "Garder les documents des patients du jour",
-  "keepFilesHelp": "Les derniers documents, radiographies comprises, restent lisibles sans réseau."
+  "keepFilesHelp": "Les derniers documents, radiographies comprises, restent lisibles sans réseau.",
+  "topSearch": "Rechercher un patient, une facture…",
+  "topSearchTitle": "Recherche",
+  "topSearchLabel": "Que cherchez-vous ?",
+  "topSearchHint": "Nom, téléphone, numéro de facture",
+  "topSearchNone": "Aucun résultat",
+  "topNew": "Nouveau",
+  "topCreate": "Créer",
+  "topStartConsultation": "Commencer une consultation",
+  "topCreateInvoice": "Créer une facture",
+  "topNotifications": "Notifications",
+  "topNoNotification": "Rien à signaler",
+  "topNoNotificationBody": "Les patients arrivés, les ruptures de stock et les factures impayées apparaissent ici.",
+  "topArrived": "{name} est en salle d’attente",
+  "@topArrived": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "topArrivedAt": "Rendez-vous de {time}",
+  "@topArrivedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "topOutOfStock": "{name} en rupture",
+  "@topOutOfStock": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "topThreshold": "Seuil : {count}",
+  "@topThreshold": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "topUnpaidOf": "{name}, {amount}",
+  "@topUnpaidOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "topLoadFailed": "Les données n’ont pas pu être lues",
+  "topUnpaid": "{count, plural, one{Facture impayée depuis {count} jour} other{Facture impayée depuis {count} jours}}",
+  "@topUnpaid": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "topMoreUnpaid": "{count, plural, one{et {count} autre facture impayée} other{et {count} autres factures impayées}}",
+  "@topMoreUnpaid": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
