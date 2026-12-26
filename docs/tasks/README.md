@@ -14,7 +14,7 @@ A task file is written when the task is close. Later tasks are only listed here.
 | [T0007](T0007.md) | Flutter foundation | T0002 | HIGH | REVIEW | 95 % | `lib/app`, `lib/core` |
 | [T0008](T0008.md) | Local database and synchronization | T0005, T0007 | HIGH | REVIEW | 95 % | `lib/core/{database,sync}` |
 | [T0006](T0006.md) | Authentication and practice setup | T0005, T0007, T0008 | HIGH | REVIEW | 90 % | `lib/features/authentication` |
-| [T0009](T0009.md) | Design system components | T0007 | HIGH | NOT_STARTED | 0 % | `lib/core/widgets` |
+| [T0009](T0009.md) | Design system components | T0007 | HIGH | REVIEW | 95 % | `lib/core/widgets` |
 | T0010 | Patients | T0006, T0009 | HIGH | NOT_STARTED | 0 % | [feature](../features/patients.md) |
 | T0011 | Appointments | T0010 | HIGH | NOT_STARTED | 0 % | [feature](../features/appointments.md) |
 | T0012 | Medical records | T0011 | HIGH | NOT_STARTED | 0 % | [feature](../features/medical_records.md) |

@@ -54,6 +54,11 @@ Figures in tables use tabular digits.
 
 Buttons (primary, secondary, consultation, destructive, compact, icon), segmented control, filter chips, tabs, switch, text field, select, status badge, alert, appointment card, list row, table, dialog, sheet, toast, synchronization panel, and the loading, empty and error states.
 
+They are in `lib/core/widgets/`. `flutter run -t lib/gallery.dart` shows them all, without a server. Reference images are in `test/core/widgets/goldens/` and are made on Linux: after a wanted change, run `flutter test --update-goldens test/core/widgets` and look at the images.
+
+Built with the feature that needs them: appointment card (T0011), tooth (T0013), synchronization panel (T0023).
+
+- A short task opens with `showDfPanel`: a sheet on mobile, a dialog on desktop. A success is confirmed with `showDfToast`. A failure uses an alert, which stays.
 - One primary action per screen.
 - Loading shows the shape of the content. Empty says what to do next. Error says what happened and that data is safe.
 - Touch targets are at least 44 on mobile. Focus is a 2.5 teal outline.
