@@ -94,7 +94,9 @@ class PermissionTable extends StatelessWidget {
                 child: DfIcon(
                   allowed ? DfIcons.check : DfIcons.minus,
                   size: 18,
-                  color: allowed ? context.colors.link : context.colors.secondary,
+                  color: allowed
+                      ? context.colors.link
+                      : context.colors.secondary,
                 ),
               );
             },
