@@ -58,11 +58,11 @@ Future<Uint8List> prescriptionPdf(
                   child: pw.Column(
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
-                      pw.Text(
+                      kit.textOf(
                         text.dentist,
                         style: style(13, color: PdfKit.navy, bold: true),
                       ),
-                      pw.Text(
+                      kit.textOf(
                         text.profession,
                         style: style(9, color: PdfKit.secondary),
                       ),
@@ -78,7 +78,7 @@ Future<Uint8List> prescriptionPdf(
             pw.Row(
               crossAxisAlignment: pw.CrossAxisAlignment.end,
               children: [
-                pw.Text(
+                kit.textOf(
                   text.title,
                   style: style(16, color: PdfKit.navy, bold: true),
                 ),
@@ -118,7 +118,7 @@ Future<Uint8List> prescriptionPdf(
                 children: [
                   pw.SizedBox(
                     width: 18 * paper.scale,
-                    child: pw.Text(
+                    child: kit.textOf(
                       '${index + 1}.',
                       style: style(11, bold: true),
                     ),
@@ -136,13 +136,13 @@ Future<Uint8List> prescriptionPdf(
               ),
             ),
           if (text.instructions.isNotEmpty)
-            pw.Text(text.instructions, style: style(10)),
+            kit.textOf(text.instructions, style: style(10)),
           gap(14),
           pw.Align(
             alignment: text.isArabic
                 ? pw.Alignment.centerLeft
                 : pw.Alignment.centerRight,
-            child: pw.Text(
+            child: kit.textOf(
               text.signature,
               style: style(9, color: PdfKit.secondary),
             ),

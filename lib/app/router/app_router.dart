@@ -43,6 +43,7 @@ import 'package:dentalflow/features/practice/presentation/cubit/setup_cubit.dart
 import 'package:dentalflow/features/practice/presentation/pages/setup_page.dart';
 import 'package:dentalflow/features/prescriptions/domain/prescription_repository.dart';
 import 'package:dentalflow/features/prescriptions/presentation/prescription_routes.dart';
+import 'package:dentalflow/features/reports/presentation/reports_route.dart';
 import 'package:dentalflow/features/settings/presentation/settings_page.dart';
 import 'package:dentalflow/features/treatments/domain/treatment_repository.dart';
 import 'package:dentalflow/features/treatments/presentation/treatment_routes.dart';
@@ -313,6 +314,17 @@ GoRouter createRouter(
                     practices: dependencies.practices,
                     output: dependencies.output,
                     newId: dependencies.newId,
+                    now: dependencies.now,
+                  )
+                else if (section == AppSection.reports)
+                  reportsRoute(
+                    appointments: dependencies.appointments,
+                    invoices: dependencies.invoices,
+                    plans: dependencies.plans,
+                    patients: dependencies.patients,
+                    inventory: dependencies.inventory,
+                    practices: dependencies.practices,
+                    output: dependencies.output,
                     now: dependencies.now,
                   )
                 else if (section == AppSection.clinical)
