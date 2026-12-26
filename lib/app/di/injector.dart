@@ -19,6 +19,8 @@ import 'package:dentalflow/features/authentication/presentation/cubit/session_cu
 import 'package:dentalflow/features/medical_records/data/audit_source.dart';
 import 'package:dentalflow/features/medical_records/data/local_consultation_repository.dart';
 import 'package:dentalflow/features/medical_records/domain/consultation_repository.dart';
+import 'package:dentalflow/features/odontogram/data/local_odontogram_repository.dart';
+import 'package:dentalflow/features/odontogram/domain/odontogram_repository.dart';
 import 'package:dentalflow/features/patients/data/local_patient_repository.dart';
 import 'package:dentalflow/features/patients/domain/patient_repository.dart';
 import 'package:dentalflow/features/practice/data/supabase_practice_repository.dart';
@@ -111,6 +113,13 @@ void _registerRepositories() => getIt
     () => LocalConsultationRepository(
       getIt(),
       SupabaseAuditSource(getIt()),
+      now: getIt<Now>(),
+    ),
+  )
+  ..registerLazySingleton<OdontogramRepository>(
+    () => LocalOdontogramRepository(
+      getIt(),
+      newId: getIt<NewId>(),
       now: getIt<Now>(),
     ),
   )

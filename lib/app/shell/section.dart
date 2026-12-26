@@ -39,6 +39,12 @@ enum AppSection {
       if (!bottomBar.contains(s)) s,
   ];
 
+  /// The entry of the mobile bar that leads to this section.
+  AppSection get inBottomBar => switch (this) {
+    odontogram || treatments || prescriptions => clinical,
+    _ => bottomBar.contains(this) ? this : more,
+  };
+
   DfIcons get mobileIcon => this == clinical ? DfIcons.tooth : icon;
 
   String label(AppLocalizations l10n) => switch (this) {

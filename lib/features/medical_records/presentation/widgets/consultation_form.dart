@@ -107,7 +107,7 @@ class ConsultationForm extends StatelessWidget {
                   kind: DfButtonKind.secondary,
                   size: DfButtonSize.narrow,
                   expand: true,
-                  onPressed: () => context.go(Routes.odontogram),
+                  onPressed: () => _openChart(context),
                 ),
               ),
           ],
@@ -137,6 +137,23 @@ class ConsultationForm extends StatelessWidget {
               cubit.edit(cubit.state.consultation!.copyWith(nextVisit: visit)),
         ),
       ],
+    );
+  }
+
+  /// The way back leads to this consultation, so it is saved first.
+  Future<void> _openChart(BuildContext context) async {
+    final cubit = context.read<ConsultationEditorCubit>();
+    final here = GoRouterState.of(context).uri.toString();
+    await cubit.save();
+    if (!context.mounted) return;
+    final consultation = cubit.state.consultation!;
+    context.go(
+      Routes.odontogramOf(
+        consultation.patientId,
+        from: consultation.savedAt == null
+            ? here
+            : Routes.consultation(consultation.id),
+      ),
     );
   }
 

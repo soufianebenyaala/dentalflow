@@ -87,7 +87,7 @@ void main() {
     expect(
       offenders(
         (p) => p.startsWith('lib/features/'),
-        RegExp(r'Color\(0x|Colors\.(?!transparent)'),
+        RegExp(r'Color\(0x|(?<!context\.dental)Colors\.(?!transparent)'),
       ),
       isEmpty,
     );

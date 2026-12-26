@@ -22,6 +22,8 @@ import 'package:dentalflow/features/authentication/presentation/pages/entry_page
 import 'package:dentalflow/features/authentication/presentation/pages/unlock_page.dart';
 import 'package:dentalflow/features/medical_records/domain/consultation_repository.dart';
 import 'package:dentalflow/features/medical_records/presentation/medical_records_routes.dart';
+import 'package:dentalflow/features/odontogram/domain/odontogram_repository.dart';
+import 'package:dentalflow/features/odontogram/presentation/odontogram_routes.dart';
 import 'package:dentalflow/features/patients/domain/patient_repository.dart';
 import 'package:dentalflow/features/patients/presentation/patient_routes.dart';
 import 'package:dentalflow/features/practice/domain/practice.dart';
@@ -41,6 +43,7 @@ class RouterDependencies {
     required this.patients,
     required this.appointments,
     required this.consultations,
+    required this.odontogram,
     required this.newId,
     required this.now,
   });
@@ -51,6 +54,7 @@ class RouterDependencies {
   final PatientRepository patients;
   final AppointmentRepository appointments;
   final ConsultationRepository consultations;
+  final OdontogramRepository odontogram;
   final String Function() newId;
   final DateTime Function() now;
 }
@@ -68,6 +72,13 @@ GoRouter createRouter(
     SessionReady(:final current) => current.displayName,
     _ => null,
   };
+
+  final odontogram = createOdontogram(
+    odontogram: dependencies.odontogram,
+    patients: dependencies.patients,
+    newId: dependencies.newId,
+    now: dependencies.now,
+  );
 
   GoRoute form(String path, Widget page) => GoRoute(
     path: path,
@@ -153,6 +164,7 @@ GoRouter createRouter(
                         dependencies.consultations,
                         dependencies.patients,
                       ),
+                      odontogramTab(odontogram),
                     ],
                   )
                 else if (section == AppSection.agenda)
@@ -164,6 +176,13 @@ GoRouter createRouter(
                     now: dependencies.now,
                     memberName: memberName,
                     rootNavigator: rootNavigator,
+                  )
+                else if (section == AppSection.odontogram)
+                  odontogramRoutes(
+                    create: odontogram,
+                    patients: dependencies.patients,
+                    practices: dependencies.practices,
+                    now: dependencies.now,
                   )
                 else if (section == AppSection.clinical)
                   medicalRecordsRoutes(

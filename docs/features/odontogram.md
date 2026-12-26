@@ -18,8 +18,7 @@ See the state of the mouth and record a finding in a few touches.
 
 ## Domain
 
-- **Entities:** `Tooth` (number, jaw, side, type), `ToothSurface`, `ToothFinding`, `ToothCondition`
-- **Use cases:** `AddFinding`, `ResolveFinding`
+- **Entities:** `Tooth` (FDI number), `ToothSurface`, `ToothFinding`, `ToothCondition`, `DentalChart` (look and history)
 - **Repository contract:** `OdontogramRepository`
 
 ## Data
@@ -27,14 +26,22 @@ See the state of the mouth and record a finding in a few touches.
 - **Sources:** Drift tables and the sync queue. No direct network call
 - **Tables:** `tooth_findings`, `tooth_notes`, `treatment_items`
 
+## Choices
+
+- The drawings are those of the canvas, copied as data. The left side mirrors the right one.
+- The same condition on the same tooth grows by its new surfaces instead of being repeated.
+- A finding ends in two ways: treated, it stays in the history; entered by mistake, it disappears.
+- Touching a surface on the drawing selects it, but every surface also has a large button.
+- Printing waits for the PDF work of T0014. "Add a treatment" comes with T0017.
+
 ## Presentation
 
 - **State:** `OdontogramCubit`
-- **Navigation:** `/odontogram`, `/patients/:patientId/odontogram`
+- **Navigation:** `/odontogram`, `/odontogram/:patientId`, and a tab of the patient record
 
 ## Tests
 
 - Mesial and distal are mirrored between left and right.
 - Surface names by tooth.
 - A condition of the whole tooth takes no surface.
-- Drawing checked against reference images.
+- The drawing is compared with the canvas by eye.
