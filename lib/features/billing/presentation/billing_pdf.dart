@@ -106,7 +106,7 @@ Future<Uint8List> invoicePdf(
                   child: pw.Column(
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
-                      pw.Text(
+                      kit.textOf(
                         profile.name,
                         style: _style(15, bold: true, color: PdfKit.navy),
                       ),
@@ -140,7 +140,7 @@ Future<Uint8List> invoicePdf(
               style: _style(11),
             ),
             if (invoice.isCancelled)
-              pw.Text(
+              kit.textOf(
                 l10n.stateInvoiceCancelled,
                 style: _style(13, bold: true),
               ),
@@ -210,7 +210,7 @@ Future<Uint8List> invoicePdf(
           ],
           if (invoice.note.isNotEmpty) ...[
             pw.SizedBox(height: 12),
-            pw.Text(invoice.note, style: _style(10)),
+            kit.textOf(invoice.note, style: _style(10)),
           ],
         ],
       ),
@@ -256,12 +256,12 @@ Future<Uint8List> receiptPdf(
           children: [
             kit.logoOf(92),
             pw.SizedBox(height: 12),
-            pw.Text(
+            kit.textOf(
               l10n.paymentReceipt,
               style: _style(14, bold: true, color: PdfKit.navy),
             ),
             pw.SizedBox(height: 4),
-            pw.Text(
+            kit.textOf(
               [
                 profile.name,
                 if (profile.address.isNotEmpty) profile.address,
@@ -286,7 +286,7 @@ Future<Uint8List> receiptPdf(
               style: _style(8.5, color: PdfKit.secondary),
             ),
             pw.SizedBox(height: 8),
-            pw.Text(l10n.receiptThanks, style: _style(8.5)),
+            kit.textOf(l10n.receiptThanks, style: _style(8.5)),
           ],
         ),
       ),

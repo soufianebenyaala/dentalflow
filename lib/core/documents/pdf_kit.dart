@@ -43,6 +43,16 @@ class PdfKit {
     );
   }
 
+  /// Short vowels after a letter with a hamza or a madda make the package that
+  /// orders Arabic text fail, and the whole document with it. The word reads
+  /// the same without them.
+  static String _printable(String text) => text.replaceAllMapped(
+    RegExp('([\u0622-\u0626])[\u064B-\u065F]+'),
+    (match) => match[1]!,
+  );
+
+  /// Every text goes through here, above all one that a person wrote.
+  ///
   /// A sentence whose isolated parts (see `isolate`) each keep their own order.
   /// The package only guesses one direction for a whole text, so every part is
   /// given to it apart.
@@ -55,7 +65,7 @@ class PdfKit {
     text: pw.TextSpan(
       style: style,
       children: [
-        for (final part in text.split(RegExp('[\u2066-\u2069]')))
+        for (final part in _printable(text).split(RegExp('[\u2066-\u2069]')))
           if (part.isNotEmpty) pw.TextSpan(text: part),
       ],
     ),

@@ -1433,5 +1433,82 @@
   "dashLoadFailed": "Certaines informations n’ont pas pu être lues",
   "dashTime": "Heure",
   "dashStatus": "Statut",
-  "openAppointment": "Ouvrir le rendez-vous"
+  "openAppointment": "Ouvrir le rendez-vous",
+  "reportMonth": "Mois",
+  "reportQuarter": "3 mois",
+  "reportYear": "12 mois",
+  "reportSixMonths": "6 mois",
+  "reportPeriodTo": "{from} à {to}",
+  "@reportPeriodTo": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "reportMonthUntil": "{month}, au {day}",
+  "@reportMonthUntil": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "reportRevenueByMonth": "Recettes par mois",
+  "reportRevenueByDay": "Recettes par jour",
+  "reportThousands": "En milliers de DT",
+  "reportShowTable": "Afficher en tableau",
+  "reportShowChart": "Afficher en graphique",
+  "reportPatientRecords": "Dossiers patients",
+  "reportTopCare": "Soins les plus réalisés",
+  "reportNoCare": "Aucun soin terminé sur cette période.",
+  "reportVisits": "Rendez-vous",
+  "reportVisitsSince": "{count} depuis le {day}",
+  "@reportVisitsSince": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "reportHonoured": "Honorés",
+  "reportCancelled": "Annulés",
+  "reportAbsent": "Absents",
+  "reportDebts": "Restes à payer",
+  "reportAge": "Ancienneté",
+  "reportAgeWeek": "Moins de 7 jours",
+  "reportAgeMonth": "7 à 30 jours",
+  "reportAgeOlder": "Plus de 30 jours",
+  "reportStockValue": "Valeur du stock",
+  "reportProducts": "Produits",
+  "reportValue": "Valeur",
+  "reportUnpriced": "{count, plural, one{{count} produit sans prix n’est pas compté} other{{count} produits sans prix ne sont pas comptés}}",
+  "@reportUnpriced": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportExport": "Exporter en PDF",
+  "reportTitleOf": "Rapport d’activité",
+  "reportMadeOn": "Établi le {day}",
+  "@reportMadeOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "reportMonthName": "Mois",
+  "reportNoBilling": "Les montants demandent l’accès à la facturation."
 }

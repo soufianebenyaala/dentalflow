@@ -25,7 +25,7 @@ A task file is written when the task is close. Later tasks are only listed here.
 | [T0016](T0016.md) | Billing and payments | T0017 | HIGH | REVIEW | 95 % | `lib/features/billing` |
 | [T0018](T0018.md) | Inventory | T0009 | MEDIUM | REVIEW | 95 % | `lib/features/inventory` |
 | [T0020](T0020.md) | Dashboard | T0011, T0016 | MEDIUM | REVIEW | 95 % | `lib/features/dashboard` |
-| T0025 | Reports | T0016 | MEDIUM | NOT_STARTED | 0 % | [feature](../features/reports.md) |
+| [T0025](T0025.md) | Reports | T0016 | MEDIUM | REVIEW | 95 % | `lib/features/reports` |
 | T0021 | Staff and permissions | T0006 | MEDIUM | NOT_STARTED | 0 % | [feature](../features/staff.md) |
 | T0019 | Settings, biometrics | T0006 | MEDIUM | NOT_STARTED | 0 % | |
 | T0023 | Synchronization screens, background work | T0008, T0009 | MEDIUM | NOT_STARTED | 0 % | [protocol](../synchronization.md) |
