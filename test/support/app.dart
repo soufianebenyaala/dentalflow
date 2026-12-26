@@ -12,6 +12,7 @@ import 'package:dentalflow/features/settings/presentation/cubit/settings_cubit.d
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'fake_activity.dart';
 import 'fake_appointments.dart';
 import 'fake_consultations.dart';
 import 'fake_documents.dart';
@@ -70,6 +71,7 @@ class TestApp {
     FakeDocuments? documents,
     FakeInvoices? invoices,
     FakeInventory? inventory,
+    FakeActivity? activity,
     this.settings = const DeviceSettings(language: AppLanguage.french),
   }) : patients = patients ?? FakePatients(),
        appointments = appointments ?? FakeAppointments(),
@@ -77,6 +79,7 @@ class TestApp {
        prescriptions = prescriptions ?? FakePrescriptions(),
        invoices = invoices ?? FakeInvoices(),
        inventory = inventory ?? FakeInventory(),
+       activity = activity ?? FakeActivity(),
        documents = documents ?? FakeDocuments(),
        treatments = treatments ?? FakeTreatments(),
        odontogram = odontogram ?? FakeOdontogram(),
@@ -95,6 +98,7 @@ class TestApp {
   final FakeDocuments documents;
   final FakeInvoices invoices;
   final FakeInventory inventory;
+  final FakeActivity activity;
   final fileSource = FakeSource();
   final output = FakeOutput();
   final codes = FakeCodes();
@@ -138,6 +142,7 @@ class TestApp {
         documents: documents,
         invoices: invoices,
         inventory: inventory,
+        activity: activity,
         fileSource: fileSource,
         output: output,
         now: () => now,

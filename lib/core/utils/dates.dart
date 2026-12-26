@@ -34,15 +34,23 @@ abstract final class Dates {
   static String long(DateTime day, String locale) =>
       '${dayMonth(day, locale)} ${day.year}';
 
-  /// "6 mai".
+  /// "6 mai", and "1er mai" in French.
   static String dayMonth(DateTime day, String locale) => _isArabic(locale)
       ? '${day.day} ${_arabicMonths[day.month - 1]}'
-      : DateFormat('d MMMM', locale).format(day);
+      : DateFormat(
+          day.day == 1 && locale.startsWith('fr') ? "d'er' MMMM" : 'd MMMM',
+          locale,
+        ).format(day);
 
   /// "Janvier 2027".
   static String month(DateTime day, String locale) => _isArabic(locale)
       ? '${_arabicMonths[day.month - 1]} ${day.year}'
       : _capital(DateFormat('MMMM y', locale).format(day));
+
+  /// "Janv.".
+  static String monthShort(DateTime day, String locale) => _isArabic(locale)
+      ? _arabicMonths[day.month - 1]
+      : _capital(DateFormat('MMM', locale).format(day));
 
   /// "Lundi 11 janvier".
   static String weekdayLong(DateTime day, String locale) => _isArabic(locale)

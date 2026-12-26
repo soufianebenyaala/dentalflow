@@ -21,6 +21,8 @@ import 'package:dentalflow/features/authentication/domain/local_code.dart';
 import 'package:dentalflow/features/authentication/presentation/cubit/session_cubit.dart';
 import 'package:dentalflow/features/billing/data/local_invoice_repository.dart';
 import 'package:dentalflow/features/billing/domain/invoice_repository.dart';
+import 'package:dentalflow/features/dashboard/data/local_activity_repository.dart';
+import 'package:dentalflow/features/dashboard/domain/activity.dart';
 import 'package:dentalflow/features/documents/data/local_document_repository.dart';
 import 'package:dentalflow/features/documents/domain/document_repository.dart';
 import 'package:dentalflow/features/inventory/data/local_inventory_repository.dart';
@@ -154,6 +156,9 @@ void _registerRepositories() => getIt
       now: getIt<Now>(),
       newId: getIt<NewId>(),
     ),
+  )
+  ..registerLazySingleton<ActivityRepository>(
+    () => LocalActivityRepository(getIt()),
   )
   ..registerLazySingleton<InvoiceRepository>(
     () => LocalInvoiceRepository(getIt(), now: getIt<Now>()),

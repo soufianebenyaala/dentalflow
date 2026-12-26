@@ -148,6 +148,9 @@ abstract final class OnNavy {
 
   /// What happens now, and links.
   static const accent = Color(0xFF65D6C5);
+
+  /// What must be known, such as an allergy.
+  static const attention = Color(0xFFF6C878);
 }
 
 extension AppThemeContext on BuildContext {

@@ -17,7 +17,8 @@ void main() {
   testWidgets('a phone shows five entries at the bottom', (tester) async {
     await pumpApp(tester);
     for (final label in ['Accueil', 'Patients', 'Agenda', 'Clinique', 'Plus']) {
-      expect(find.text(label), findsOneWidget);
+      // The dashboard also names the patients.
+      expect(find.text(label), findsWidgets);
     }
     expect(find.text('Odontogramme'), findsNothing);
     // The bar keeps to the bottom and leaves the height to the page.

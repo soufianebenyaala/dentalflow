@@ -25,6 +25,8 @@ import 'package:dentalflow/features/authentication/presentation/pages/unlock_pag
 import 'package:dentalflow/features/billing/domain/invoice_repository.dart';
 import 'package:dentalflow/features/billing/presentation/billing_routes.dart';
 import 'package:dentalflow/features/billing/presentation/cubit/billing_cubit.dart';
+import 'package:dentalflow/features/dashboard/domain/activity.dart';
+import 'package:dentalflow/features/dashboard/presentation/dashboard_routes.dart';
 import 'package:dentalflow/features/documents/domain/document_repository.dart';
 import 'package:dentalflow/features/documents/presentation/cubit/documents_cubit.dart';
 import 'package:dentalflow/features/documents/presentation/document_routes.dart';
@@ -64,6 +66,7 @@ class RouterDependencies {
     required this.documents,
     required this.invoices,
     required this.inventory,
+    required this.activity,
     required this.fileSource,
     required this.medications,
     required this.output,
@@ -84,6 +87,7 @@ class RouterDependencies {
   final DocumentRepository documents;
   final InvoiceRepository invoices;
   final InventoryRepository inventory;
+  final ActivityRepository activity;
   final FileSource fileSource;
   final MedicationRepository medications;
   final DocumentOutput output;
@@ -206,7 +210,18 @@ GoRouter createRouter(
           for (final section in AppSection.values)
             StatefulShellBranch(
               routes: [
-                if (section == AppSection.patients)
+                if (section == AppSection.home)
+                  dashboardRoute(
+                    appointments: dependencies.appointments,
+                    patients: dependencies.patients,
+                    invoices: dependencies.invoices,
+                    inventory: dependencies.inventory,
+                    activity: dependencies.activity,
+                    practices: dependencies.practices,
+                    memberName: memberName,
+                    now: dependencies.now,
+                  )
+                else if (section == AppSection.patients)
                   patientRoutes(
                     patients: dependencies.patients,
                     practices: dependencies.practices,

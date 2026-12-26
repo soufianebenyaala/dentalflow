@@ -24,10 +24,11 @@ A task file is written when the task is close. Later tasks are only listed here.
 | [T0015](T0015.md) | Documents and file transfer | T0010 | MEDIUM | REVIEW | 95 % | `lib/features/documents` |
 | [T0016](T0016.md) | Billing and payments | T0017 | HIGH | REVIEW | 95 % | `lib/features/billing` |
 | [T0018](T0018.md) | Inventory | T0009 | MEDIUM | REVIEW | 95 % | `lib/features/inventory` |
-| T0020 | Dashboard | T0011, T0016 | MEDIUM | NOT_STARTED | 0 % | |
+| [T0020](T0020.md) | Dashboard | T0011, T0016 | MEDIUM | REVIEW | 95 % | `lib/features/dashboard` |
 | T0025 | Reports | T0016 | MEDIUM | NOT_STARTED | 0 % | [feature](../features/reports.md) |
 | T0021 | Staff and permissions | T0006 | MEDIUM | NOT_STARTED | 0 % | [feature](../features/staff.md) |
 | T0019 | Settings, biometrics | T0006 | MEDIUM | NOT_STARTED | 0 % | |
 | T0023 | Synchronization screens, background work | T0008, T0009 | MEDIUM | NOT_STARTED | 0 % | [protocol](../synchronization.md) |
+| T0026 | Desktop top bar: search, quick creation, notifications | T0020 | MEDIUM | NOT_STARTED | 0 % | |
 | T0022 | Subscription | Owner decision | LOW | BLOCKED | 0 % | [feature](../features/subscription.md) |
 | T0024 | Release preparation | All, ADR-0004 | HIGH | BLOCKED | 0 % | [deployment](../deployment.md) |
