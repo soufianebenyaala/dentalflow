@@ -33,6 +33,7 @@ Future<void> _start(AppConfig config) async {
           auth: getIt(),
           practices: getIt(),
           patients: getIt(),
+          appointments: getIt(),
           newId: getIt<NewId>(),
           now: getIt<Now>(),
         ),

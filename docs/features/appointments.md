@@ -18,9 +18,18 @@ Plan the day and follow each patient from arrival to departure.
 
 ## Domain
 
-- **Entities:** `Appointment`, `AppointmentStatus`, `TimeSlot`, `OpeningHours`
-- **Use cases:** `FindFreeSlots`, `ChangeAppointmentStatus`, `RescheduleAppointment`
-- **Repository contract:** `AppointmentRepository`: watch range, save, change status
+- **Entities:** `Appointment`, `AppointmentStatus`, `AgendaSetup`, `OpeningHours`
+- **Rules:** `AgendaRules` (free slots, overlaps, weeks), `Appointment.nextStatuses`
+- **Repository contract:** `AppointmentRepository`: setup of the practice, watch range, one or those of a patient, save, move, change status, cancel
+
+## Choices
+
+- Times are saved as instants and shown on the clock of the practice (`PracticeTime`). A device abroad shows the same agenda.
+- Free slots follow each other from the opening, around the appointments of the dentist. Another time can be typed, for emergencies: an overlap or a closed hour is signalled and allowed.
+- A status that tells about the day (waiting, in progress, done, absent) cannot be set before it. A cancelled appointment is planned again before anything else.
+- Cancelled and absent appointments leave the calendar and stay in the day list and in the record of the patient.
+- Reasons come from the catalogue of treatments. Until it is filled (T0017), usual reasons are offered.
+- The reminder line of the design waits for an SMS provider.
 
 ## Data
 
@@ -29,8 +38,8 @@ Plan the day and follow each patient from arrival to departure.
 
 ## Presentation
 
-- **State:** `CalendarBloc`, `AppointmentFormCubit`, `AppointmentDetailCubit`
-- **Navigation:** `/agenda`, `/agenda/:appointmentId`
+- **State:** `AgendaCubit`, `AppointmentFormCubit`, `AppointmentDetailCubit`, `PatientAppointmentsCubit`
+- **Navigation:** `/agenda`, `/agenda/new`, `/agenda/:appointmentId`, `/agenda/:appointmentId/edit`
 
 ## Tests
 
