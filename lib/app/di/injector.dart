@@ -41,6 +41,9 @@ import 'package:dentalflow/features/prescriptions/domain/prescription_repository
 import 'package:dentalflow/features/settings/data/shared_preferences_settings_repository.dart';
 import 'package:dentalflow/features/settings/domain/device_settings.dart';
 import 'package:dentalflow/features/settings/presentation/cubit/settings_cubit.dart';
+import 'package:dentalflow/features/staff/data/staff_remote.dart';
+import 'package:dentalflow/features/staff/data/synced_staff_repository.dart';
+import 'package:dentalflow/features/staff/domain/staff_repository.dart';
 import 'package:dentalflow/features/treatments/data/local_treatment_repository.dart';
 import 'package:dentalflow/features/treatments/domain/treatment_repository.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -159,6 +162,13 @@ void _registerRepositories() => getIt
   )
   ..registerLazySingleton<ActivityRepository>(
     () => LocalActivityRepository(getIt()),
+  )
+  ..registerLazySingleton<StaffRepository>(
+    () => SyncedStaffRepository(
+      getIt(),
+      SupabaseStaffRemote(getIt()),
+      now: getIt<Now>(),
+    ),
   )
   ..registerLazySingleton<InvoiceRepository>(
     () => LocalInvoiceRepository(getIt(), now: getIt<Now>()),

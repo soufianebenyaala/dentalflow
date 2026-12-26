@@ -45,6 +45,8 @@ import 'package:dentalflow/features/prescriptions/domain/prescription_repository
 import 'package:dentalflow/features/prescriptions/presentation/prescription_routes.dart';
 import 'package:dentalflow/features/reports/presentation/reports_route.dart';
 import 'package:dentalflow/features/settings/presentation/settings_page.dart';
+import 'package:dentalflow/features/staff/domain/staff_repository.dart';
+import 'package:dentalflow/features/staff/presentation/staff_route.dart';
 import 'package:dentalflow/features/treatments/domain/treatment_repository.dart';
 import 'package:dentalflow/features/treatments/presentation/treatment_routes.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -68,6 +70,7 @@ class RouterDependencies {
     required this.invoices,
     required this.inventory,
     required this.activity,
+    required this.staff,
     required this.fileSource,
     required this.medications,
     required this.output,
@@ -89,6 +92,7 @@ class RouterDependencies {
   final InvoiceRepository invoices;
   final InventoryRepository inventory;
   final ActivityRepository activity;
+  final StaffRepository staff;
   final FileSource fileSource;
   final MedicationRepository medications;
   final DocumentOutput output;
@@ -326,6 +330,11 @@ GoRouter createRouter(
                     practices: dependencies.practices,
                     output: dependencies.output,
                     now: dependencies.now,
+                  )
+                else if (section == AppSection.staff)
+                  staffRoute(
+                    staff: dependencies.staff,
+                    practices: dependencies.practices,
                   )
                 else if (section == AppSection.clinical)
                   medicalRecordsRoutes(

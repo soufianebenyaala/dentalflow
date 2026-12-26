@@ -14,6 +14,7 @@ import 'package:dentalflow/features/authentication/presentation/widgets/auth_sca
 import 'package:dentalflow/features/practice/domain/practice.dart';
 import 'package:dentalflow/features/practice/presentation/cubit/setup_cubit.dart';
 import 'package:dentalflow/features/practice/presentation/practice_labels.dart';
+import 'package:dentalflow/features/practice/presentation/widgets/invite_form.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -275,7 +276,7 @@ class SetupPage extends StatelessWidget {
     SetupState state,
     SetupCubit cubit,
   ) => [
-    _InviteForm(busy: state.busy, onInvite: cubit.invite),
+    InviteForm(busy: state.busy, onInvite: cubit.invite),
     if (state.invited.isNotEmpty) ...[
       DfCard(
         child: Column(
@@ -368,76 +369,6 @@ class _Progress extends StatelessWidget {
       ),
     ],
   );
-}
-
-class _InviteForm extends StatefulWidget {
-  const _InviteForm({required this.busy, required this.onInvite});
-
-  final bool busy;
-  final void Function(String email, PracticeRole role) onInvite;
-
-  @override
-  State<_InviteForm> createState() => _InviteFormState();
-}
-
-class _InviteFormState extends State<_InviteForm> {
-  final _email = TextEditingController();
-  PracticeRole _role = PracticeRole.secretary;
-  bool _tried = false;
-
-  @override
-  void dispose() {
-    _email.dispose();
-    super.dispose();
-  }
-
-  void _submit() {
-    final email = _email.text.trim().toLowerCase();
-    final valid = Validators.email(email);
-    setState(() => _tried = !valid);
-    if (!valid) return;
-    widget.onInvite(email, _role);
-    _email.clear();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: Space.lg,
-      children: [
-        EmailField(
-          controller: _email,
-          label: l10n.colleagueEmail,
-          isRequired: false,
-          error: _tried,
-          onSubmitted: _submit,
-        ),
-        DfChips<PracticeRole>(
-          label: l10n.role,
-          value: _role,
-          options: {
-            for (final role in const [
-              PracticeRole.secretary,
-              PracticeRole.assistant,
-              PracticeRole.dentist,
-            ])
-              role: l10n.roleName(role),
-          },
-          onChanged: (role) => setState(() => _role = role),
-        ),
-        Text(l10n.roleHelp(_role), style: context.type.bodySmall),
-        DfButton(
-          label: l10n.invite,
-          icon: DfIcons.plus,
-          kind: DfButtonKind.secondary,
-          busy: widget.busy,
-          onPressed: _submit,
-        ),
-      ],
-    );
-  }
 }
 
 class _Done extends StatelessWidget {

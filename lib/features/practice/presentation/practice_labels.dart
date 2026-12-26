@@ -14,6 +14,18 @@ extension PracticeLabels on AppLocalizations {
     PracticeRole.assistant => roleAssistantHelp,
   };
 
+  String permissionName(Permission permission) => switch (permission) {
+    Permission.agenda => permAgenda,
+    Permission.patients => permPatients,
+    Permission.odontogram => permOdontogram,
+    Permission.clinicalNotes => permClinicalNotes,
+    Permission.prescriptions => permPrescriptions,
+    Permission.billing => permBilling,
+    Permission.inventory => permInventory,
+    Permission.financialReports => permFinancialReports,
+    Permission.teamSettings => permTeamSettings,
+  };
+
   String practiceTypeName(PracticeType type) => switch (type) {
     PracticeType.individual => typeIndividual,
     PracticeType.group => typeGroup,

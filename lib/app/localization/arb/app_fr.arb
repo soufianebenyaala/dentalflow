@@ -1510,5 +1510,205 @@
     }
   },
   "reportMonthName": "Mois",
-  "reportNoBilling": "Les montants demandent l’accès à la facturation."
+  "reportNoBilling": "Les montants demandent l’accès à la facturation.",
+  "staffInvite": "Inviter un collaborateur",
+  "staffRecent": "Activité récente",
+  "staffActivity": "Activité",
+  "staffPermissions": "Rôles et permissions",
+  "staffSavePermissions": "Enregistrer les permissions",
+  "staffName": "Nom",
+  "staffLastActivity": "Dernière activité",
+  "staffState": "État",
+  "staffPermission": "Permission",
+  "staffOwner": "{role}, titulaire",
+  "@staffOwner": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "staffActive": "Actif",
+  "staffSuspended": "Accès suspendu",
+  "staffInvited": "Invitation en attente",
+  "staffInvitationExpired": "Invitation expirée",
+  "staffNever": "Aucune activité",
+  "staffNotYet": "Pas encore arrivé",
+  "staffOffline": "Invitations et activité indisponibles",
+  "staffNoActivity": "Aucune activité pour l’instant.",
+  "staffServer": "Système",
+  "staffSuspend": "Suspendre l’accès",
+  "staffSuspendHelp": "La personne ne pourra plus ouvrir le cabinet. Son travail reste enregistré. Vous pourrez rétablir son accès.",
+  "staffRestore": "Rétablir l’accès",
+  "staffChangeRole": "Enregistrer le rôle",
+  "staffOwnerFixed": "Le titulaire garde toujours tous les droits.",
+  "staffSelfFixed": "Vous ne pouvez pas modifier votre propre accès.",
+  "staffChanged": "Accès mis à jour",
+  "staffRevoke": "Annuler l’invitation",
+  "staffRevoked": "Invitation annulée",
+  "staffValidUntil": "Valable jusqu’au {date}.",
+  "@staffValidUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "staffExpiredHelp": "Cette invitation n’est plus valable. Invitez de nouveau la personne.",
+  "staffFullAccess": "Accès complet",
+  "staffPermissionsNote": "Les changements s’appliquent à la prochaine synchronisation de chaque appareil.",
+  "staffPermissionsSaved": "Permissions enregistrées",
+  "staffAllowFor": "{permission}, {role}",
+  "@staffAllowFor": {
+    "placeholders": {
+      "permission": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "staffAt": "{day}, {time}",
+  "@staffAt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "permAgenda": "Agenda et rendez-vous",
+  "permPatients": "Fiches patients",
+  "permOdontogram": "Odontogramme et soins",
+  "permClinicalNotes": "Notes cliniques",
+  "permPrescriptions": "Ordonnances",
+  "permBilling": "Factures et paiements",
+  "permInventory": "Stock",
+  "permFinancialReports": "Rapports financiers",
+  "permTeamSettings": "Équipe et réglages",
+  "didAppointment": "{action, select, created{Rendez-vous créé} moved{Rendez-vous déplacé} removed{Rendez-vous supprimé} other{Rendez-vous modifié}}",
+  "@didAppointment": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "didPatient": "{action, select, created{Patient ajouté} removed{Patient supprimé} other{Fiche patient modifiée}}",
+  "@didPatient": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "didDocument": "{action, select, created{Document ajouté} removed{Document supprimé} other{Document modifié}}",
+  "@didDocument": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "didConsultation": "{action, select, created{Consultation commencée} removed{Consultation supprimée} other{Consultation modifiée}}",
+  "@didConsultation": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "didTooth": "{action, select, created{Odontogramme complété} removed{Constat dentaire supprimé} other{Odontogramme modifié}}",
+  "@didTooth": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "didPlan": "{action, select, created{Plan de traitement créé} removed{Plan de traitement supprimé} other{Plan de traitement modifié}}",
+  "@didPlan": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "didPrescription": "{action, select, created{Ordonnance créée} removed{Ordonnance supprimée} other{Ordonnance modifiée}}",
+  "@didPrescription": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "didInvoice": "{action, select, created{Facture créée} removed{Facture supprimée} other{Facture modifiée}}",
+  "@didInvoice": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "didPayment": "{action, select, created{Paiement enregistré} removed{Paiement supprimé} other{Paiement modifié}}",
+  "@didPayment": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "didProduct": "{action, select, created{Produit ajouté} removed{Produit supprimé} other{Produit modifié}}",
+  "@didProduct": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "didStock": "{action, select, created{Stock mis à jour} removed{Stock mis à jour} other{Stock mis à jour}}",
+  "@didStock": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "didService": "{action, select, created{Soin ajouté au catalogue} removed{Soin retiré du catalogue} other{Catalogue des soins modifié}}",
+  "@didService": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "didMember": "{action, select, created{Membre ajouté à l’équipe} removed{Membre retiré de l’équipe} other{Membre de l’équipe modifié}}",
+  "@didMember": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "didPermission": "{action, select, created{Permission modifiée} removed{Permission modifiée} other{Permission modifiée}}",
+  "@didPermission": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "didPractice": "{action, select, created{Cabinet créé} removed{Cabinet fermé} other{Réglages du cabinet modifiés}}",
+  "@didPractice": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "staffPending": "En attente",
+  "staffExpired": "Expirée"
 }
