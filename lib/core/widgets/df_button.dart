@@ -120,6 +120,7 @@ class DfIconButton extends StatelessWidget {
     required this.onPressed,
     this.size = 44,
     this.outlined = false,
+    this.filled = false,
     this.color,
   });
 
@@ -128,6 +129,9 @@ class DfIconButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final double size;
   final bool outlined;
+
+  /// The main action of a page.
+  final bool filled;
   final Color? color;
 
   @override
@@ -140,13 +144,17 @@ class DfIconButton extends StatelessWidget {
       constraints: BoxConstraints.tightFor(width: size, height: size),
       style: IconButton.styleFrom(
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        backgroundColor: outlined ? c.surface : Colors.transparent,
+        backgroundColor: filled
+            ? c.primary
+            : outlined
+            ? c.surface
+            : Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(Corner.control),
           side: outlined ? BorderSide(color: c.line) : BorderSide.none,
         ),
       ),
-      icon: DfIcon(icon, color: color ?? c.heading),
+      icon: DfIcon(icon, color: color ?? (filled ? c.onPrimary : c.heading)),
     );
   }
 }

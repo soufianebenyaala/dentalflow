@@ -26,6 +26,7 @@ class DfTextField extends StatelessWidget {
     this.autofillHints,
     this.inputFormatters,
     this.textDirection,
+    this.lines = 1,
   });
 
   final String label;
@@ -47,6 +48,9 @@ class DfTextField extends StatelessWidget {
 
   /// E-mails, phones and numbers stay left to right in Arabic.
   final TextDirection? textDirection;
+
+  /// More than one for a text area.
+  final int lines;
 
   @override
   Widget build(BuildContext context) {
@@ -78,6 +82,8 @@ class DfTextField extends StatelessWidget {
             onChanged: onChanged,
             onFieldSubmitted: (_) => onSubmitted?.call(),
             obscureText: obscure,
+            minLines: lines,
+            maxLines: lines == 1 ? 1 : lines + 4,
             enabled: enabled,
             autofocus: autofocus,
             autocorrect: !obscure && keyboardType != TextInputType.emailAddress,

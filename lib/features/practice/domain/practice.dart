@@ -3,6 +3,25 @@ import 'package:equatable/equatable.dart';
 
 enum PracticeRole { dentist, secretary, assistant }
 
+/// What a role may see and change. The server applies the same rules: this only
+/// decides what is shown.
+enum Permission {
+  agenda('agenda'),
+  patients('patients'),
+  odontogram('odontogram'),
+  clinicalNotes('clinical_notes'),
+  prescriptions('prescriptions'),
+  billing('billing'),
+  inventory('inventory'),
+  financialReports('financial_reports'),
+  teamSettings('team_settings');
+
+  const Permission(this.code);
+
+  /// Name on the server.
+  final String code;
+}
+
 /// A practice the person belongs to.
 class Membership extends Equatable {
   const Membership({
@@ -168,6 +187,9 @@ class PracticeDraft extends Equatable {
 abstract interface class PracticeRepository {
   /// Practices known on this device, by name.
   Stream<List<Membership>> watchMemberships();
+
+  /// What this member may do, as known on this device.
+  Stream<Set<Permission>> watchPermissions(Membership membership);
 
   /// Asks the server which practices the person belongs to.
   Future<Result<List<Membership>>> refreshMemberships();

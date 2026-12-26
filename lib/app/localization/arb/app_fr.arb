@@ -236,5 +236,136 @@
   "sessionExpiredBody": "Votre travail continue sur cet appareil. Reconnectez-vous pour l’envoyer.",
   "syncNow": "Synchroniser maintenant",
   "syncNever": "À synchroniser",
-  "errorKeyStore": "Le trousseau de cet appareil ne répond pas. Déverrouillez-le, puis réessayez."
+  "errorKeyStore": "Le trousseau de cet appareil ne répond pas. Déverrouillez-le, puis réessayez.",
+  "searchPatient": "Rechercher un patient",
+  "search": "Rechercher",
+  "searchPatientHint": "Nom ou téléphone",
+  "filterAll": "Tous",
+  "filterBalance": "Reste à payer",
+  "filterAlert": "Alerte médicale",
+  "filterChildren": "Enfants",
+  "recentPatients": "Récents",
+  "searchResults": "Résultats",
+  "addPatient": "Ajouter un patient",
+  "noPatientFoundTitle": "Aucun patient trouvé",
+  "noPatientFoundBody": "Vérifiez l’orthographe ou créez une nouvelle fiche.",
+  "noPatientTitle": "Aucun patient pour le moment",
+  "noPatientBody": "Créez la première fiche. Elle est enregistrée même hors ligne.",
+  "patientsLoadFailed": "Les patients n’ont pas pu être lus",
+  "columnPatient": "Patient",
+  "columnAge": "Âge",
+  "lastVisit": "Dernière visite",
+  "remainingShort": "Reste",
+  "ageYears": "{count, plural, =0{Moins d’un an} one{{count} an} other{{count} ans}}",
+  "@ageYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "previous": "Précédent",
+  "next": "Suivant",
+  "newPatient": "Nouveau patient",
+  "editPatient": "Modifier la fiche",
+  "stepIdentity": "Identité",
+  "stepMedical": "Médical",
+  "stepSummary": "Résumé",
+  "patientName": "Nom et prénom",
+  "patientNameHint": "Ex. Amira Ben Salah",
+  "birthDate": "Date de naissance",
+  "birthDateHint": "JJ/MM/AAAA",
+  "birthDateInvalid": "Date invalide",
+  "sex": "Sexe",
+  "sexFemale": "Femme",
+  "sexMale": "Homme",
+  "choose": "Choisir",
+  "phoneInvalid": "Le numéro doit avoir au moins 8 chiffres",
+  "optional": "Facultatif",
+  "addressHint": "Ville, rue",
+  "coverage": "Couverture",
+  "coverageCnam": "CNAM",
+  "coveragePrivate": "Assurance privée",
+  "coverageNone": "Aucune",
+  "askAllergiesTitle": "Demandez toujours les allergies",
+  "askAllergiesBody": "Elles s’affichent en haut de chaque écran clinique.",
+  "allergies": "Allergies",
+  "allergyPenicillin": "Pénicilline",
+  "allergyLatex": "Latex",
+  "allergyAnesthetics": "Anesthésiques",
+  "noKnownAllergy": "Aucune connue",
+  "otherAllergies": "Autres allergies",
+  "onePerLine": "Une par ligne",
+  "currentMedication": "Traitements en cours",
+  "medicalHistory": "Antécédents médicaux",
+  "summaryContact": "Contact",
+  "summaryComplete": "Complète",
+  "summaryCompleteContact": "Complet",
+  "summaryFilled": "Renseignées",
+  "summaryNotFilled": "À demander",
+  "summarySync": "Synchronisation",
+  "summarySyncAuto": "Automatique",
+  "readyToSave": "Prêt à enregistrer",
+  "readyToSaveBody": "La fiche est disponible immédiatement, même hors ligne.",
+  "createRecord": "Créer la fiche",
+  "duplicateTitle": "Une fiche ressemblante existe",
+  "duplicateBody": "{name}, {phone}. Vérifiez avant de créer une deuxième fiche.",
+  "@duplicateBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "openRecord": "Ouvrir la fiche",
+  "patientSaved": "Fiche enregistrée sur cet appareil",
+  "patientMissingTitle": "Fiche introuvable",
+  "patientMissingBody": "Elle n’existe pas dans ce cabinet, ou n’est pas encore arrivée sur cet appareil.",
+  "patientFile": "Fiche patient",
+  "fileNumber": "dossier {number}",
+  "@fileNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "fileNumberPending": "numéro après synchronisation",
+  "call": "Appeler",
+  "callUnavailable": "Aucune application d’appel sur cet appareil. Numéro : {number}",
+  "@callUnavailable": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "edit": "Modifier",
+  "contactDetails": "Coordonnées",
+  "birth": "Naissance",
+  "noneMasculine": "Aucun",
+  "notProvided": "Non renseigné",
+  "allergyTo": "Allergie : {name}",
+  "@allergyTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "allergiesUnknownTitle": "Allergies non renseignées",
+  "allergiesUnknownBody": "Posez la question avant tout soin.",
+  "noKnownAllergyTitle": "Aucune allergie connue",
+  "timeline": "Parcours",
+  "timelineCreated": "Fiche créée",
+  "timelineVisit": "Rendez-vous",
+  "timelineConsultation": "Consultation",
+  "timelineEmpty": "Les rendez-vous et consultations apparaîtront ici.",
+  "today": "Aujourd’hui",
+  "noPatientAccessTitle": "Accès non autorisé",
+  "noPatientAccessBody": "Votre rôle ne permet pas de voir les patients.",
+  "patientEmail": "E-mail"
 }

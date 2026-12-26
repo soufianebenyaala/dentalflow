@@ -12,6 +12,7 @@ import 'package:dentalflow/features/settings/presentation/cubit/settings_cubit.d
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'fake_patients.dart';
 import 'fakes.dart';
 
 class MemorySettingsRepository implements DeviceSettingsRepository {
@@ -52,13 +53,16 @@ class TestApp {
   TestApp({
     FakeAuth? auth,
     FakePractices? practices,
+    FakePatients? patients,
     this.settings = const DeviceSettings(language: AppLanguage.french),
-  }) : auth = auth ?? FakeAuth(remembered: doctor),
+  }) : patients = patients ?? FakePatients(),
+       auth = auth ?? FakeAuth(remembered: doctor),
        practices = practices ?? FakePractices(local: const [tunis]);
 
   final FakeAuth auth;
   final FakePractices practices;
   final DeviceSettings settings;
+  final FakePatients patients;
   final codes = FakeCodes();
   final workspace = FakeWorkspace();
   final statuses = StreamController<SyncStatus>.broadcast();
@@ -89,6 +93,8 @@ class TestApp {
         session: session,
         auth: auth,
         practices: practices,
+        patients: patients,
+        now: () => now,
         newId: () => 'new-${ids++}',
       ),
       initialLocation: location,

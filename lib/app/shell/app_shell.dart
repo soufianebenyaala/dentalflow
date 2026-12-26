@@ -30,10 +30,8 @@ class AppShell extends StatelessWidget {
     final current = AppSection.values[shell.currentIndex];
     if (!Breakpoint.isDesktop(context)) {
       return Scaffold(
-        body: SafeArea(
-          bottom: false,
-          child: PageAccessory(accessory: const SyncBadge(), child: shell),
-        ),
+        // Each page keeps clear of the status bar, or colors it.
+        body: PageAccessory(accessory: const SyncBadge(), child: shell),
         bottomNavigationBar: _BottomBar(current: current, onOpen: _open),
       );
     }

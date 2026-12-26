@@ -1,4 +1,7 @@
+import 'package:dentalflow/app/localization/l10n.dart';
 import 'package:dentalflow/app/theme/tokens.dart';
+import 'package:dentalflow/core/widgets/df_button.dart';
+import 'package:dentalflow/core/widgets/df_icon.dart';
 import 'package:dentalflow/core/widgets/df_page_accessory.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,6 +13,7 @@ class DfPage extends StatelessWidget {
     required this.child,
     this.actions = const [],
     this.scrollable = true,
+    this.parent,
   });
 
   final String title;
@@ -19,12 +23,28 @@ class DfPage extends StatelessWidget {
   /// False when [child] scrolls by itself or fills the height.
   final bool scrollable;
 
+  /// The page above: a way back before the title on mobile, a path over the
+  /// title on desktop.
+  final DfPageParent? parent;
+
   @override
   Widget build(BuildContext context) {
+    // The desktop has its top bar above the page.
+    if (Breakpoint.isDesktop(context)) return _content(context);
+    return SafeArea(bottom: false, child: _content(context));
+  }
+
+  Widget _content(BuildContext context) {
     final desktop = Breakpoint.isDesktop(context);
-    final header = Row(
+    final bar = Row(
       spacing: Space.sm,
       children: [
+        if (parent != null && !desktop)
+          DfIconButton(
+            icon: DfIcons.chevronLeft,
+            label: context.l10n.back,
+            onPressed: parent!.onOpen,
+          ),
         Expanded(
           child: Semantics(
             header: true,
@@ -41,6 +61,12 @@ class DfPage extends StatelessWidget {
         if (!desktop) ?PageAccessory.of(context),
       ],
     );
+    final header = parent == null || !desktop
+        ? bar
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [_path(context, parent!), bar],
+          );
     final padding = EdgeInsets.all(desktop ? Space.xxl : 20);
     if (!scrollable) {
       return Padding(
@@ -63,7 +89,24 @@ class DfPage extends StatelessWidget {
       ],
     );
   }
+
+  Widget _path(BuildContext context, DfPageParent parent) => Row(
+    spacing: Space.sm,
+    children: [
+      InkWell(
+        onTap: parent.onOpen,
+        child: Text(
+          parent.label,
+          style: context.type.labelMedium!.copyWith(color: context.colors.link),
+        ),
+      ),
+      DfIcon(DfIcons.chevronRight, size: 14, color: context.colors.secondary),
+      Flexible(child: Text(parent.current, style: context.type.bodySmall)),
+    ],
+  );
 }
+
+typedef DfPageParent = ({String label, String current, VoidCallback onOpen});
 
 class DfCard extends StatelessWidget {
   const DfCard({

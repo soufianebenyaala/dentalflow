@@ -19,9 +19,17 @@ Find a patient in seconds and see what matters before treating them.
 
 ## Domain
 
-- **Entities:** `Patient`, `PatientAlert`, `PatientSummary`, `TimelineEvent`
-- **Use cases:** `SavePatient` (validation, duplicates), `WatchPatientTimeline`
-- **Repository contract:** `PatientRepository`: watch list, watch one, save, archive
+- **Entities:** `Patient`, `PatientAlert`, `PatientSummary`, `PatientRecord`, `TimelineEvent`
+- **Rules:** `PatientDraft` (validation, duplicates), `PatientSearch` (search, filters, order)
+- **Repository contract:** `PatientRepository`: watch list, watch one, save
+
+## Choices
+
+- A patient created offline has no file number until the first synchronization. The screen says so.
+- "No known allergy" is recorded on its own. Without an answer, the record says that allergies were never asked.
+- Medication and medical history are typed one per line. Each line is an alert of its own.
+- A child is a person under 18. The balance is the total minus the paid amount of issued invoices. The last visit is the last appointment marked as done.
+- The duplicate warning never blocks: families share phones.
 
 ## Data
 
@@ -30,8 +38,8 @@ Find a patient in seconds and see what matters before treating them.
 
 ## Presentation
 
-- **State:** `PatientListBloc` (search), `PatientDetailCubit`, `PatientFormCubit`
-- **Navigation:** `/patients`, `/patients/:patientId`. Creation is a page on mobile and a panel on desktop
+- **State:** `PatientListCubit`, `PatientRecordCubit`, `PatientFormCubit`. Permissions come from `AccessCubit`
+- **Navigation:** `/patients`, `/patients/new`, `/patients/:patientId`, `/patients/:patientId/edit`. Creation is a page on mobile and a panel on desktop
 
 ## Tests
 

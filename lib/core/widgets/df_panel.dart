@@ -7,16 +7,19 @@ import 'package:material_ui/material_ui.dart';
 const _barrier = Color(0x6B0D1F30);
 
 /// A short task over the page: a sheet from the bottom on mobile, a dialog on
-/// desktop. It closes with the page when the session changes.
+/// desktop. With [dismissible] false, a tap outside does not lose what was
+/// typed. It closes with the page when the session changes.
 Future<T?> showDfPanel<T>(
   BuildContext context, {
   required String title,
   required WidgetBuilder builder,
   double width = 440,
+  bool dismissible = true,
 }) {
   if (Breakpoint.isDesktop(context)) {
     return showDialog<T>(
       context: context,
+      barrierDismissible: dismissible,
       barrierColor: _barrier,
       builder: (context) => Dialog(
         backgroundColor: context.colors.surface,
@@ -36,6 +39,8 @@ Future<T?> showDfPanel<T>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
+    isDismissible: dismissible,
+    enableDrag: dismissible,
     barrierColor: _barrier,
     backgroundColor: context.colors.surface,
     shape: const RoundedRectangleBorder(

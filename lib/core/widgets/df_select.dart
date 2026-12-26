@@ -9,10 +9,14 @@ class DfSelect<T extends Object> extends StatelessWidget {
     required this.value,
     required this.options,
     required this.onChanged,
+    this.hint,
   });
 
   final String label;
-  final T value;
+
+  /// Null until something is chosen: [hint] is shown.
+  final T? value;
+  final String? hint;
   final Map<T, String> options;
   final ValueChanged<T> onChanged;
 
@@ -26,6 +30,15 @@ class DfSelect<T extends Object> extends StatelessWidget {
         label: label,
         child: DropdownButtonFormField<T>(
           initialValue: value,
+          hint: hint == null
+              ? null
+              : Text(
+                  hint!,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.type.bodyMedium!.copyWith(
+                    color: context.colors.secondary,
+                  ),
+                ),
           isExpanded: true,
           icon: DfIcon(
             DfIcons.chevronDown,
@@ -41,7 +54,9 @@ class DfSelect<T extends Object> extends StatelessWidget {
                 child: Text(text, overflow: TextOverflow.ellipsis),
               ),
           ],
-          onChanged: (value) => onChanged(value ?? this.value),
+          onChanged: (value) {
+            if (value != null) onChanged(value);
+          },
         ),
       ),
     ],
@@ -65,7 +80,6 @@ class DfChips<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.colors;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: Space.sm,
@@ -76,40 +90,69 @@ class DfChips<T> extends StatelessWidget {
           runSpacing: Space.sm,
           children: [
             for (final MapEntry(:key, value: text) in options.entries)
-              Semantics(
-                inMutuallyExclusiveGroup: true,
+              DfChip(
+                label: text,
                 selected: key == value,
-                button: true,
-                child: Material(
-                  color: key == value ? c.primary : c.surface,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(Corner.control),
-                    side: BorderSide(color: key == value ? c.primary : c.line),
-                  ),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(Corner.control),
-                    onTap: () => onChanged(key),
-                    child: Container(
-                      constraints: const BoxConstraints(minHeight: 44),
-                      padding: const EdgeInsets.symmetric(horizontal: 14),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            text,
-                            style: context.type.labelMedium!.copyWith(
-                              color: key == value ? c.onPrimary : c.heading,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
+                exclusive: true,
+                onTap: () => onChanged(key),
               ),
           ],
         ),
       ],
+    );
+  }
+}
+
+/// A choice that is on or off.
+class DfChip extends StatelessWidget {
+  const DfChip({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    this.exclusive = false,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  /// Choosing it removes the choice of its neighbors.
+  final bool exclusive;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Semantics(
+      inMutuallyExclusiveGroup: exclusive,
+      selected: selected,
+      button: true,
+      child: Material(
+        color: selected ? c.primary : c.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Corner.control),
+          side: BorderSide(color: selected ? c.primary : c.line),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(Corner.control),
+          onTap: onTap,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 44),
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  label,
+                  style: context.type.labelMedium!.copyWith(
+                    color: selected ? c.onPrimary : c.heading,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

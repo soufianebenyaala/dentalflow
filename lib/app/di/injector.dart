@@ -14,6 +14,8 @@ import 'package:dentalflow/features/authentication/data/supabase_auth_repository
 import 'package:dentalflow/features/authentication/domain/auth_repository.dart';
 import 'package:dentalflow/features/authentication/domain/local_code.dart';
 import 'package:dentalflow/features/authentication/presentation/cubit/session_cubit.dart';
+import 'package:dentalflow/features/patients/data/local_patient_repository.dart';
+import 'package:dentalflow/features/patients/domain/patient_repository.dart';
 import 'package:dentalflow/features/practice/data/supabase_practice_repository.dart';
 import 'package:dentalflow/features/practice/domain/practice.dart';
 import 'package:dentalflow/features/settings/data/shared_preferences_settings_repository.dart';
@@ -96,6 +98,13 @@ void _registerRepositories() => getIt
   )
   ..registerLazySingleton<PracticeRepository>(
     () => SupabasePracticeRepository(getIt(), getIt()),
+  )
+  ..registerLazySingleton<PatientRepository>(
+    () => LocalPatientRepository(
+      getIt(),
+      newId: getIt<NewId>(),
+      now: getIt<Now>(),
+    ),
   );
 
 Future<void> _registerCubits() async {
