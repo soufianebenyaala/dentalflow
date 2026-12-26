@@ -6,6 +6,8 @@ import 'package:dentalflow/app/router/session_redirect.dart';
 import 'package:dentalflow/app/shell/app_shell.dart';
 import 'package:dentalflow/app/shell/section.dart';
 import 'package:dentalflow/app/shell/section_pages.dart';
+import 'package:dentalflow/app/shell/top_bar/top_bar.dart';
+import 'package:dentalflow/app/shell/top_bar/top_bar_cubits.dart';
 import 'package:dentalflow/app/theme/tokens.dart';
 import 'package:dentalflow/core/documents/document_output.dart';
 import 'package:dentalflow/core/documents/file_source.dart';
@@ -218,8 +220,20 @@ GoRouter createRouter(
         ),
       ),
       StatefulShellRoute.indexedStack(
-        builder: (_, state, shell) =>
-            AppShell(shell: shell, hidesBar: Routes.hidesBar(state.uri)),
+        builder: (_, state, shell) => AppShell(
+          shell: shell,
+          hidesBar: Routes.hidesBar(state.uri),
+          topBar: TopBar(
+            practices: dependencies.practices,
+            sources: TopBarSources(
+              patients: dependencies.patients,
+              invoices: dependencies.invoices,
+              appointments: dependencies.appointments,
+              inventory: dependencies.inventory,
+              now: dependencies.now,
+            ),
+          ),
+        ),
         branches: [
           for (final section in AppSection.values)
             StatefulShellBranch(

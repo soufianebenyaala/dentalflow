@@ -3,7 +3,6 @@ import 'package:dentalflow/app/shell/section.dart';
 import 'package:dentalflow/app/shell/sidebar_identity.dart';
 import 'package:dentalflow/app/shell/sync_badge.dart';
 import 'package:dentalflow/app/theme/tokens.dart';
-import 'package:dentalflow/core/widgets/df_button.dart';
 import 'package:dentalflow/core/widgets/df_icon.dart';
 import 'package:dentalflow/core/widgets/df_logo.dart';
 import 'package:dentalflow/core/widgets/df_page_accessory.dart';
@@ -15,9 +14,17 @@ import 'package:material_ui/material_ui.dart';
 /// Frame around every section: sidebar and top bar on desktop, bottom bar on
 /// mobile. The same route tree serves both.
 class AppShell extends StatelessWidget {
-  const AppShell({super.key, required this.shell, this.hidesBar = false});
+  const AppShell({
+    super.key,
+    required this.shell,
+    required this.topBar,
+    this.hidesBar = false,
+  });
 
   final StatefulNavigationShell shell;
+
+  /// On desktop, above every page.
+  final Widget topBar;
 
   /// On mobile, for a page with its own actions at the bottom.
   final bool hidesBar;
@@ -50,7 +57,7 @@ class AppShell extends StatelessWidget {
           Expanded(
             child: Column(
               children: [
-                const _TopBar(),
+                topBar,
                 Expanded(child: shell),
               ],
             ),
@@ -202,35 +209,6 @@ class _SidebarItem extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Search, notifications and creation join this bar with the
-/// features they open.
-class _TopBar extends StatelessWidget {
-  const _TopBar();
-
-  @override
-  Widget build(BuildContext context) => Container(
-    height: 62,
-    padding: const EdgeInsets.symmetric(horizontal: Space.xxl),
-    decoration: BoxDecoration(
-      color: context.colors.surface,
-      border: Border(bottom: BorderSide(color: context.colors.line)),
-    ),
-    child: Row(
-      children: [
-        if (MediaQuery.sizeOf(context).width >= Breakpoint.fullSidebar)
-          DfIconButton(
-            icon: DfIcons.panel,
-            label: context.l10n.toggleSidebar,
-            size: 40,
-            onPressed: context.read<SettingsCubit>().toggleSidebar,
-          ),
-        const Spacer(),
-        const SyncBadge(),
-      ],
-    ),
-  );
 }
 
 class _BottomBar extends StatelessWidget {
