@@ -9,6 +9,8 @@
 - No business rule in a widget, no Supabase or Drift outside `data` and `core`.
 - A new package needs a line in [ADR-0002](decisions/0002-packages.md).
 
+- Generated files (`*.g.dart`, `*.freezed.dart`, localizations) are not committed. After a checkout: `flutter pub get`, `flutter gen-l10n`, `dart run build_runner build`.
+
 ## SQL
 
 - Lower case keywords, explicit columns, fixed `search_path` in every function.

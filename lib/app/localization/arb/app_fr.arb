@@ -1,0 +1,58 @@
+{
+  "@@locale": "fr",
+  "navHome": "Accueil",
+  "navDashboard": "Tableau de bord",
+  "navPatients": "Patients",
+  "navAgenda": "Agenda",
+  "navClinical": "Clinique",
+  "navMore": "Plus",
+  "navOdontogram": "Odontogramme",
+  "navTreatments": "Soins",
+  "navClinicalRecords": "Dossiers cliniques",
+  "navPrescriptions": "Ordonnances",
+  "navDocuments": "Documents",
+  "navInvoices": "Factures",
+  "navPayments": "Paiements",
+  "navInventory": "Stock",
+  "navReports": "Rapports",
+  "navStaff": "Équipe",
+  "navSubscription": "Abonnement",
+  "navSettings": "Réglages",
+  "toggleSidebar": "Réduire ou ouvrir le menu",
+  "syncUpToDate": "À jour",
+  "syncPending": "{count, plural, one{{count} en attente} other{{count} en attente}}",
+  "@syncPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncRunning": "Synchronisation",
+  "syncOffline": "Hors ligne",
+  "syncError": "À réessayer",
+  "syncConflicts": "{count, plural, one{{count} conflit} other{{count} conflits}}",
+  "@syncConflicts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionPendingTitle": "Bientôt disponible",
+  "sectionPendingBody": "Cette partie de DentalFlow est en cours de développement.",
+  "appearance": "Apparence",
+  "language": "Langue",
+  "theme": "Thème",
+  "themeSystem": "Système",
+  "themeLight": "Clair",
+  "themeDark": "Sombre",
+  "notFoundTitle": "Page introuvable",
+  "notFoundBody": "Le lien suivi ne mène à aucune page.",
+  "backHome": "Revenir à l’accueil",
+  "configMissingTitle": "Configuration absente",
+  "configMissingBody": "Lancez l’application avec --dart-define-from-file=config/dev.json. Voir docs/supabase_setup.md.",
+  "close": "Fermer",
+  "cancel": "Annuler",
+  "required": "obligatoire"
+}
