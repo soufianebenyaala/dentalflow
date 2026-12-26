@@ -22,6 +22,9 @@ import 'package:dentalflow/features/authentication/presentation/cubit/unlock_cub
 import 'package:dentalflow/features/authentication/presentation/pages/auth_pages.dart';
 import 'package:dentalflow/features/authentication/presentation/pages/entry_pages.dart';
 import 'package:dentalflow/features/authentication/presentation/pages/unlock_page.dart';
+import 'package:dentalflow/features/billing/domain/invoice_repository.dart';
+import 'package:dentalflow/features/billing/presentation/billing_routes.dart';
+import 'package:dentalflow/features/billing/presentation/cubit/billing_cubit.dart';
 import 'package:dentalflow/features/documents/domain/document_repository.dart';
 import 'package:dentalflow/features/documents/presentation/cubit/documents_cubit.dart';
 import 'package:dentalflow/features/documents/presentation/document_routes.dart';
@@ -57,6 +60,7 @@ class RouterDependencies {
     required this.plans,
     required this.prescriptions,
     required this.documents,
+    required this.invoices,
     required this.fileSource,
     required this.medications,
     required this.output,
@@ -75,6 +79,7 @@ class RouterDependencies {
   final TreatmentPlanRepository plans;
   final PrescriptionRepository prescriptions;
   final DocumentRepository documents;
+  final InvoiceRepository invoices;
   final FileSource fileSource;
   final MedicationRepository medications;
   final DocumentOutput output;
@@ -118,6 +123,13 @@ GoRouter createRouter(
         newId: dependencies.newId,
         now: dependencies.now,
       );
+
+  BillingCubit billing(String practiceId) => BillingCubit(
+    dependencies.invoices,
+    practiceId: practiceId,
+    newId: dependencies.newId,
+    now: dependencies.now,
+  );
 
   GoRoute form(String path, Widget page) => GoRoute(
     path: path,
@@ -206,6 +218,7 @@ GoRouter createRouter(
                       odontogramTab(odontogram, toothCare(treatments)),
                       treatmentsTab(treatments),
                       prescriptionsTab(dependencies.prescriptions),
+                      invoicesTab(billing),
                       documentsTab(
                         documents,
                         dependencies.documents,
@@ -257,6 +270,23 @@ GoRouter createRouter(
                     output: dependencies.output,
                     source: dependencies.fileSource,
                     now: dependencies.now,
+                  )
+                else if (section == AppSection.invoices)
+                  ...invoiceRoutes(
+                    create: billing,
+                    invoices: dependencies.invoices,
+                    services: dependencies.services,
+                    patients: dependencies.patients,
+                    practices: dependencies.practices,
+                    output: dependencies.output,
+                    newId: dependencies.newId,
+                    now: dependencies.now,
+                  )
+                else if (section == AppSection.payments)
+                  ...paymentRoutes(
+                    create: billing,
+                    practices: dependencies.practices,
+                    output: dependencies.output,
                   )
                 else if (section == AppSection.clinical)
                   medicalRecordsRoutes(

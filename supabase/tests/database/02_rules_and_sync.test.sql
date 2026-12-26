@@ -1,7 +1,7 @@
 -- Money, locked records and the synchronization protocol.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(53);
+select plan(56);
 
 create function pg_temp.login(p uuid) returns void language plpgsql as $$ begin
   perform set_config('request.jwt.claims', json_build_object('sub', p, 'role', 'authenticated')::text, true);
@@ -66,6 +66,20 @@ select is(pg_temp.op('40', 'payments', 'aaaaaaaa-6666-0000-0000-000000000001', '
 select is(pg_temp.op('41', 'invoices', 'aaaaaaaa-4444-0000-0000-000000000001', 'update', '{"status":"cancelled","cancel_reason":"x"}', '{"status":"issued","cancel_reason":null}') ->> 'code', 'DF004', 'a paid invoice cannot be cancelled');
 select is(pg_temp.op('42', 'payments', 'aaaaaaaa-6666-0000-0000-000000000003', 'insert', '{"invoice_id":"aaaaaaaa-4444-0000-0000-000000000001","amount_millimes":-100000,"method":"cash","reverses_id":"aaaaaaaa-6666-0000-0000-000000000001","paid_at":"2027-01-11T10:00:00Z"}') ->> 'status', 'applied', 'a reversal');
 select is(pg_temp.op('43', 'invoices', 'aaaaaaaa-4444-0000-0000-000000000001', 'update', '{"status":"cancelled","cancel_reason":"x"}', '{"status":"issued","cancel_reason":null}') ->> 'status', 'applied', 'then the invoice can be cancelled');
+
+-- A treatment is invoiced once
+do $$ begin
+  perform pg_temp.op('a1', 'treatment_plans', 'aaaaaaaa-7777-0000-0000-000000000001', 'insert', '{"patient_id":"aaaaaaaa-1111-0000-0000-000000000001","title":"Plan"}');
+  perform pg_temp.op('a2', 'treatment_items', 'aaaaaaaa-7777-0000-0000-000000000002', 'insert', '{"plan_id":"aaaaaaaa-7777-0000-0000-000000000001","label":"Composite","price_millimes":120000}');
+  perform pg_temp.op('a3', 'invoices', 'aaaaaaaa-4444-0000-0000-000000000002', 'insert', '{"patient_id":"aaaaaaaa-1111-0000-0000-000000000001","invoice_date":"2027-01-11"}');
+  perform pg_temp.op('a4', 'invoice_items', 'aaaaaaaa-5555-0000-0000-000000000004', 'insert', '{"invoice_id":"aaaaaaaa-4444-0000-0000-000000000002","treatment_item_id":"aaaaaaaa-7777-0000-0000-000000000002","label":"Composite","unit_price_millimes":120000}');
+  perform pg_temp.op('a5', 'invoices', 'aaaaaaaa-4444-0000-0000-000000000003', 'insert', '{"patient_id":"aaaaaaaa-1111-0000-0000-000000000001","invoice_date":"2027-01-11"}');
+  perform pg_temp.op('a6', 'invoice_items', 'aaaaaaaa-5555-0000-0000-000000000005', 'insert', '{"invoice_id":"aaaaaaaa-4444-0000-0000-000000000003","treatment_item_id":"aaaaaaaa-7777-0000-0000-000000000002","label":"Composite","unit_price_millimes":120000}');
+end $$;
+select is(pg_temp.op('a7', 'invoices', 'aaaaaaaa-4444-0000-0000-000000000002', 'update', '{"status":"issued"}', '{"status":"draft"}') ->> 'status', 'applied', 'a treatment is invoiced');
+select is(pg_temp.op('a8', 'invoices', 'aaaaaaaa-4444-0000-0000-000000000003', 'update', '{"status":"issued"}', '{"status":"draft"}') ->> 'code', 'DF004', 'but not twice');
+do $$ begin perform pg_temp.op('a9', 'invoices', 'aaaaaaaa-4444-0000-0000-000000000002', 'update', '{"status":"cancelled","cancel_reason":"x"}', '{"status":"issued","cancel_reason":null}'); end $$;
+select is(pg_temp.op('b0', 'invoices', 'aaaaaaaa-4444-0000-0000-000000000003', 'update', '{"status":"issued"}', '{"status":"draft"}') ->> 'status', 'applied', 'cancelling the first one frees it');
 
 -- Stock
 select is(pg_temp.op('50', 'inventory_items', 'aaaaaaaa-7777-0000-0000-000000000001', 'insert', '{"name":"Composite A2","on_hand":99}') ->> 'status', 'applied', 'setup');

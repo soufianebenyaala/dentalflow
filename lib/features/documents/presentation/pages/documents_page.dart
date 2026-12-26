@@ -47,7 +47,10 @@ class DocumentsPage extends StatelessWidget {
     builder: (context, constraints) {
       final wide = constraints.maxWidth >= _wide;
       return documentId != null && !wide
-          ? _single(context)
+          ? BackTo(
+              () => context.go(Routes.documentsOf(patientId)),
+              child: _single(context),
+            )
           : _list(context, wide: wide);
     },
   );

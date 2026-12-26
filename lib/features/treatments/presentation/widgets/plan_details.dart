@@ -99,6 +99,16 @@ class _PlanDetailsState extends State<PlanDetails> {
               ),
             ),
           ),
+        if (plan.doneCount > 0 &&
+            context.watch<AccessCubit>().can(Permission.billing))
+          DfButton(
+            label: l10n.createInvoice,
+            icon: DfIcons.document,
+            kind: DfButtonKind.secondary,
+            onPressed: () => context.go(
+              Routes.newInvoice(patientId: plan.patientId, planId: plan.id),
+            ),
+          ),
         if (writes) ...[
           if (plan.stage == PlanStage.waiting && plan.items.isNotEmpty)
             DfButton(
@@ -257,6 +267,15 @@ class _Progress extends StatelessWidget {
             ),
           ],
         ),
+        if (context.watch<AccessCubit>().can(Permission.billing))
+          Row(
+            children: [
+              Expanded(
+                child: Text(l10n.amountPaid, style: context.type.bodySmall),
+              ),
+              Text(plan.paid.format(l10n.localeName), style: text),
+            ],
+          ),
       ],
     );
   }

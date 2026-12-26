@@ -163,19 +163,44 @@ void main() {
 
   test('the balance counts issued invoices, the visit those done', () async {
     await save(_draft);
-    Future<void> invoice(String id, String status, int total, int paid) => db()
-        .into(db().invoices)
-        .insert(
-          InvoicesCompanion.insert(
-            id: id,
-            practiceId: practiceId,
-            patientId: 'p1',
-            invoiceDate: DateTime.utc(2026, 6, 28),
-            status: Value(status),
-            totalMillimes: Value(total),
-            paidMillimes: Value(paid),
-          ),
-        );
+    Future<void> invoice(String id, String status, int total, int paid) async {
+      await db()
+          .into(db().invoices)
+          .insert(
+            InvoicesCompanion.insert(
+              id: id,
+              practiceId: practiceId,
+              patientId: 'p1',
+              invoiceDate: DateTime.utc(2026, 6, 28),
+              status: Value(status),
+            ),
+          );
+      await db()
+          .into(db().invoiceItems)
+          .insert(
+            InvoiceItemsCompanion.insert(
+              id: 'l-$id',
+              practiceId: practiceId,
+              invoiceId: id,
+              label: 'Soin',
+              unitPriceMillimes: total,
+            ),
+          );
+      if (paid == 0) return;
+      await db()
+          .into(db().payments)
+          .insert(
+            PaymentsCompanion.insert(
+              id: 'p-$id',
+              practiceId: practiceId,
+              invoiceId: id,
+              amountMillimes: paid,
+              method: 'cash',
+              paidAt: DateTime.utc(2026, 6, 28),
+            ),
+          );
+    }
+
     await invoice('i1', 'issued', 200000, 65000);
     await invoice('i2', 'issued', 10000, 0);
     await invoice('i3', 'draft', 500000, 0);
