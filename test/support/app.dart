@@ -21,6 +21,7 @@ import 'fake_invoices.dart';
 import 'fake_odontogram.dart';
 import 'fake_patients.dart';
 import 'fake_prescriptions.dart';
+import 'fake_staff.dart';
 import 'fake_treatments.dart';
 import 'fakes.dart';
 
@@ -72,6 +73,7 @@ class TestApp {
     FakeInvoices? invoices,
     FakeInventory? inventory,
     FakeActivity? activity,
+    FakeStaff? staff,
     this.settings = const DeviceSettings(language: AppLanguage.french),
   }) : patients = patients ?? FakePatients(),
        appointments = appointments ?? FakeAppointments(),
@@ -80,6 +82,7 @@ class TestApp {
        invoices = invoices ?? FakeInvoices(),
        inventory = inventory ?? FakeInventory(),
        activity = activity ?? FakeActivity(),
+       staff = staff ?? FakeStaff(members: designTeam),
        documents = documents ?? FakeDocuments(),
        treatments = treatments ?? FakeTreatments(),
        odontogram = odontogram ?? FakeOdontogram(),
@@ -99,6 +102,7 @@ class TestApp {
   final FakeInvoices invoices;
   final FakeInventory inventory;
   final FakeActivity activity;
+  final FakeStaff staff;
   final fileSource = FakeSource();
   final output = FakeOutput();
   final codes = FakeCodes();
@@ -143,6 +147,7 @@ class TestApp {
         invoices: invoices,
         inventory: inventory,
         activity: activity,
+        staff: staff,
         fileSource: fileSource,
         output: output,
         now: () => now,

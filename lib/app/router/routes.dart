@@ -59,6 +59,7 @@ abstract final class Routes {
               uri.path.startsWith('$invoices/') ||
               uri.path.startsWith('$payments/') ||
               uri.path.startsWith('$inventory/') ||
+              uri.path == permissions ||
               uri.path.startsWith('$documents/') &&
                   uri.pathSegments.length > 2) &&
           (!uri.path.endsWith('/new') || uri.hasQuery);
@@ -125,6 +126,7 @@ abstract final class Routes {
   static String editProduct(String id) => '/inventory/$id/edit';
   static const reports = '/reports';
   static const staff = '/staff';
+  static const permissions = '/staff/permissions';
   static const subscription = '/subscription';
   static const settings = '/settings';
   static const more = '/more';
