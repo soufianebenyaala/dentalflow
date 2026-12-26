@@ -13,6 +13,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fake_appointments.dart';
+import 'fake_consultations.dart';
 import 'fake_patients.dart';
 import 'fakes.dart';
 
@@ -56,9 +57,11 @@ class TestApp {
     FakePractices? practices,
     FakePatients? patients,
     FakeAppointments? appointments,
+    FakeConsultations? consultations,
     this.settings = const DeviceSettings(language: AppLanguage.french),
   }) : patients = patients ?? FakePatients(),
        appointments = appointments ?? FakeAppointments(),
+       consultations = consultations ?? FakeConsultations(),
        auth = auth ?? FakeAuth(remembered: doctor),
        practices = practices ?? FakePractices(local: const [tunis]);
 
@@ -67,6 +70,7 @@ class TestApp {
   final DeviceSettings settings;
   final FakePatients patients;
   final FakeAppointments appointments;
+  final FakeConsultations consultations;
   final codes = FakeCodes();
   final workspace = FakeWorkspace();
   final statuses = StreamController<SyncStatus>.broadcast();
@@ -99,6 +103,7 @@ class TestApp {
         practices: practices,
         patients: patients,
         appointments: appointments,
+        consultations: consultations,
         now: () => now,
         newId: () => 'new-${ids++}',
       ),

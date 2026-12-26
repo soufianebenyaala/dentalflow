@@ -69,12 +69,15 @@ class SyncStore {
       });
 
   /// Saves the fields set in [companion] that really change, and queues them.
-  /// Returns false when nothing changes.
+  /// Returns false when nothing changes. With [mergeWithLast], the change joins
+  /// the last entry of the queue when it is about the same record and was never
+  /// sent: a text saved while it is typed then leaves as one change.
   Future<bool> update(
     SyncedTableInfo table,
     String id,
-    Insertable<Object?> companion,
-  ) => _db.transaction(() async {
+    Insertable<Object?> companion, {
+    bool mergeWithLast = false,
+  }) => _db.transaction(() async {
     final name = table.actualTableName;
     final current = await _codec.read(name, id);
     if (current == null) throw StateError('$name/$id is not on this device');
@@ -90,18 +93,53 @@ class SyncStore {
       ...patch,
       'updated_at': _now().microsecondsSinceEpoch,
     });
+    final sent = _codec.toServer(name, patch);
+    final base = _codec.toServer(name, {
+      for (final key in patch.keys) key: current[key],
+    });
+    if (mergeWithLast && await _joinLast(name, id, sent, base)) return true;
     await _enqueue(
       practiceId: (current['practice_id'] ?? id) as String,
       table: name,
       id: id,
       isInsert: false,
-      patch: _codec.toServer(name, patch),
-      base: _codec.toServer(name, {
-        for (final key in patch.keys) key: current[key],
-      }),
+      patch: sent,
+      base: base,
     );
     return true;
   });
+
+  /// Only the very last entry can grow: what it now refers to is never created
+  /// after it. An entry that was sent once keeps its content for good.
+  Future<bool> _joinLast(
+    String table,
+    String id,
+    ServerRow patch,
+    ServerRow base,
+  ) async {
+    final last =
+        await (_db.select(_db.syncQueue)
+              ..orderBy([(q) => OrderingTerm.desc(q.seq)])
+              ..limit(1))
+            .getSingleOrNull();
+    if (last == null ||
+        last.entityTable != table ||
+        last.entityId != id ||
+        last.status != QueueStatus.pending ||
+        last.attempts > 0) {
+      return false;
+    }
+    await _write(
+      last,
+      SyncQueueCompanion(
+        patch: Value(jsonEncode({..._decode(last.patch), ...patch})),
+        base: last.isInsert
+            ? const Value.absent()
+            : Value(jsonEncode({...base, ..._decode(last.base)})),
+      ),
+    );
+    return true;
+  }
 
   Future<void> _enqueue({
     required String practiceId,
@@ -158,8 +196,16 @@ class SyncStore {
   ///
   /// It stops before a second change of the same record, because that change
   /// and everything after it may depend on the answer to the first one.
-  /// Records with an unsolved problem are passed over.
-  Future<List<QueueEntry>> nextBatch({int limit = 50}) async {
+  /// Records with an unsolved problem are passed over. The entries are counted
+  /// as sent in the same transaction, so that none grows on its way.
+  Future<List<QueueEntry>> takeBatch({int limit = 50}) =>
+      _db.transaction(() async {
+        final batch = await _nextBatch(limit);
+        if (batch.isNotEmpty) await _countAttempt(batch);
+        return batch;
+      });
+
+  Future<List<QueueEntry>> _nextBatch(int limit) async {
     final entries = await (_db.select(
       _db.syncQueue,
     )..orderBy([(q) => OrderingTerm.asc(q.seq)])).get();
@@ -176,7 +222,7 @@ class SyncStore {
     return batch;
   }
 
-  Future<void> countAttempt(List<QueueEntry> batch) => _db.customUpdate(
+  Future<void> _countAttempt(List<QueueEntry> batch) => _db.customUpdate(
     'UPDATE sync_queue SET attempts = attempts + 1 '
     'WHERE seq IN (${batch.map((e) => e.seq).join(', ')})',
     updates: {_db.syncQueue},

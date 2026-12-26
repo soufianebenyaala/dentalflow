@@ -9,6 +9,9 @@ enum DfButtonSize {
   large(52, 18),
   medium(44, 16),
 
+  /// Two side by side on a phone.
+  narrow(44, 12),
+
   /// Desktop bars and tables only, below the touch size of 44.
   compact(40, 14);
 

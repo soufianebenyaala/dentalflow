@@ -137,6 +137,9 @@ abstract final class OnNavy {
   static const secondary = Color(0xFFA9BBCA);
   static const selected = Color(0xFF24506F);
   static const line = Color(0xFF2B4E6B);
+
+  /// What happens now, and links.
+  static const accent = Color(0xFF65D6C5);
 }
 
 extension AppThemeContext on BuildContext {

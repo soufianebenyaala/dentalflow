@@ -1,7 +1,7 @@
 -- Tenant isolation, roles and the absence of hard deletes.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(43);
+select plan(45);
 
 create function pg_temp.login(p uuid) returns void language plpgsql as $$ begin
   perform set_config('request.jwt.claims', json_build_object('sub', p, 'role', 'authenticated')::text, true);
@@ -83,6 +83,8 @@ select pg_temp.login('a0000000-0000-0000-0000-000000000001');
 select isnt_empty($$ update public.role_permissions set allowed = true where role = 'secretary' and permission = 'clinical_notes' returning 1 $$, 'owner grants a permission');
 select pg_temp.login('a0000000-0000-0000-0000-000000000002');
 select is((select count(*)::int from public.consultations), 1, 'the grant applies at once');
+select isnt_empty($$ select 1 from public.audit_log where entity_table = 'consultations' $$, 'whoever reads consultations sees their history');
+select is_empty($$ select 1 from public.audit_log where entity_table <> 'consultations' $$, 'and no other history');
 select pg_temp.login('a0000000-0000-0000-0000-000000000001');
 select lives_ok($$ select public.set_member_access((select id from public.practice_members where role = 'secretary'), 'secretary', 'suspended') $$, 'owner suspends the secretary');
 select is((select changed_fields from public.audit_log where entity_table = 'consultations'), array['consulted_at', 'dentist_id', 'notes', 'patient_id', 'status'], 'audit keeps field names, never values');

@@ -28,6 +28,33 @@ abstract final class Routes {
   static String appointment(String id) => '/agenda/$id';
   static String editAppointment(String id) => '/agenda/$id/edit';
   static const clinical = '/clinical';
+  static const clinicalPatients = '/clinical/patients';
+  static String clinicalHistory(String patientId) =>
+      '/clinical/patients/$patientId';
+  static const _consultations = '/clinical/consultations';
+  static String newConsultation({
+    String? patientId,
+    String? appointmentId,
+    String? amendsId,
+  }) {
+    final query = {
+      'patient': ?patientId,
+      'appointment': ?appointmentId,
+      'amends': ?amendsId,
+    };
+    return Uri(
+      path: '$_consultations/new',
+      queryParameters: query.isEmpty ? null : query,
+    ).toString();
+  }
+
+  static String consultation(String id) => '$_consultations/$id';
+
+  /// Pages with their own actions at the bottom: the bar of mobile leaves them
+  /// the place.
+  static bool hidesBar(Uri uri) =>
+      uri.path.startsWith('$_consultations/') &&
+      (!uri.path.endsWith('/new') || uri.hasQuery);
   static const odontogram = '/odontogram';
   static const treatments = '/treatments';
   static const prescriptions = '/prescriptions';
