@@ -19,6 +19,8 @@ class SessionCubit extends Cubit<SessionState> {
     required this._workspace,
     required this._practices,
     required this._codes,
+    required this._biometrics,
+    required this._lockAfter,
     required this._now,
   }) : super(const SessionStarting());
 
@@ -26,6 +28,10 @@ class SessionCubit extends Cubit<SessionState> {
   final Workspace _workspace;
   final PracticeRepository _practices;
   final LocalCodeRepository _codes;
+  final Biometrics _biometrics;
+
+  /// How long the person may leave before the code is asked again.
+  final Duration Function() _lockAfter;
   final DateTime Function() _now;
 
   StreamSubscription<void>? _recovery;
@@ -72,6 +78,20 @@ class SessionCubit extends Cubit<SessionState> {
     final result = await _codes.unlock(account.id, code);
     if (result is Unlocked) await _enter(account);
     return result;
+  }
+
+  Future<bool> canUnlockWithBiometrics() async =>
+      account != null &&
+      await _codes.usesBiometrics(account!.id) &&
+      await _biometrics.isAvailable();
+
+  /// False when the code is still needed.
+  Future<bool> unlockWithBiometrics(String reason) async {
+    if (!await canUnlockWithBiometrics()) return false;
+    if (!await _biometrics.recognize(reason)) return false;
+    // The person may have signed out or typed the code meanwhile.
+    if (state case SessionLocked(:final account)) await _enter(account);
+    return true;
   }
 
   Future<void> _enter(Account account) async {
@@ -143,12 +163,27 @@ class SessionCubit extends Cubit<SessionState> {
 
   Future<void> removeLocalCode() => _codes.remove(account!.id);
 
+  Future<bool> hasBiometrics() => _biometrics.isAvailable();
+
+  Future<bool> usesBiometrics() async =>
+      account != null && await _codes.usesBiometrics(account!.id);
+
+  /// Asks for the fingerprint or the face once before relying on it.
+  Future<bool> useBiometrics({
+    required bool value,
+    required String reason,
+  }) async {
+    if (value && !await _biometrics.recognize(reason)) return false;
+    await _codes.useBiometrics(account!.id, value: value);
+    return true;
+  }
+
   void applicationHidden() => _leftAt ??= _now();
 
   Future<void> applicationShown() async {
     final leftAt = _leftAt;
     _leftAt = null;
-    if (leftAt == null || _now().difference(leftAt) < LocalCodeRules.idle) {
+    if (leftAt == null || _now().difference(leftAt) < _lockAfter()) {
       return;
     }
     if (state

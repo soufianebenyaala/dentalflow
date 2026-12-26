@@ -5,73 +5,9 @@ import 'package:dentalflow/core/widgets/df_icon.dart';
 import 'package:dentalflow/core/widgets/df_page.dart';
 import 'package:dentalflow/core/widgets/df_panel.dart';
 import 'package:dentalflow/core/widgets/df_status.dart';
-import 'package:dentalflow/features/authentication/domain/local_code.dart';
-import 'package:dentalflow/features/authentication/presentation/cubit/local_code_cubit.dart';
 import 'package:dentalflow/features/authentication/presentation/cubit/session_cubit.dart';
-import 'package:dentalflow/features/authentication/presentation/widgets/code_field.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-
-/// Local code, in the settings.
-class LocalCodeCard extends StatefulWidget {
-  const LocalCodeCard({super.key});
-
-  @override
-  State<LocalCodeCard> createState() => _LocalCodeCardState();
-}
-
-class _LocalCodeCardState extends State<LocalCodeCard> {
-  final _code = TextEditingController();
-
-  @override
-  void dispose() {
-    _code.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final state = context.watch<LocalCodeCubit>().state;
-    final cubit = context.read<LocalCodeCubit>();
-    return DfCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: Space.lg,
-        children: [
-          Text(l10n.security, style: context.type.titleMedium),
-          if (state.isSet) ...[
-            DfAlert(
-              icon: DfIcons.lock,
-              tone: DfTone.positive,
-              title: l10n.codeActive,
-            ),
-            DfButton(
-              label: l10n.remove,
-              kind: DfButtonKind.secondary,
-              onPressed: cubit.remove,
-            ),
-          ] else ...[
-            Text(l10n.codeHelp, style: context.type.bodySmall),
-            CodeField(
-              controller: _code,
-              error: state.refused ? l10n.codeRule : null,
-            ),
-            DfButton(
-              label: l10n.save,
-              busy: state.saving,
-              onPressed: () async {
-                final code = _code.text;
-                if (LocalCodeRules.isValid(code)) _code.clear();
-                await cubit.save(code);
-              },
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
 
 class AccountCard extends StatelessWidget {
   const AccountCard({super.key});

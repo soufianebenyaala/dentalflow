@@ -24,6 +24,19 @@ class _UnlockPageState extends State<UnlockPage> {
   final _code = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    // The texts are not readable before the first frame.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        context.read<UnlockCubit>().startBiometrics(
+          context.l10n.biometricReason,
+        );
+      }
+    });
+  }
+
+  @override
   void dispose() {
     _code.dispose();
     super.dispose();
@@ -62,13 +75,29 @@ class _UnlockPageState extends State<UnlockPage> {
         if (problem != null)
           DfAlert(icon: DfIcons.warning, tone: DfTone.alert, title: problem),
         if (!revoked) ...[
-          CodeField(controller: _code, autofocus: true, onSubmitted: _submit),
+          CodeField(
+            controller: _code,
+            autofocus: !state.hasBiometrics,
+            onSubmitted: _submit,
+          ),
           DfButton(
             label: l10n.unlock,
             size: DfButtonSize.large,
             busy: state.checking,
             onPressed: _submit,
           ),
+          if (state.hasBiometrics)
+            DfButton(
+              label: l10n.biometricUnlock,
+              icon: DfIcons.eye,
+              size: DfButtonSize.large,
+              kind: DfButtonKind.secondary,
+              onPressed: state.checking
+                  ? null
+                  : () => context.read<UnlockCubit>().recognize(
+                      l10n.biometricReason,
+                    ),
+            ),
         ],
         DfButton(
           label: l10n.usePassword,

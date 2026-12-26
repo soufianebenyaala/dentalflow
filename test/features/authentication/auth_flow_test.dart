@@ -90,7 +90,11 @@ void main() {
 
   testWidgets('signing out warns about waiting changes', (tester) async {
     final app = TestApp()..workspace.waiting = 3;
-    await app.pump(tester, location: Routes.settings);
+    await app.pump(
+      tester,
+      location: Routes.settings,
+      size: const Size(390, 1300),
+    );
     await press(tester, 'Se déconnecter');
     expect(find.textContaining('3'), findsWidgets);
     await press(tester, 'Annuler');
@@ -101,14 +105,21 @@ void main() {
     expect(app.workspace.events, isNot(contains('erase account-1')));
   });
 
-  testWidgets('a local code can be set in the settings', (tester) async {
+  testWidgets('a finger opens the locked application, the code still works', (
+    tester,
+  ) async {
     final app = TestApp();
-    await app.pump(tester, location: Routes.settings);
-    await tester.enterText(field(0), '123456');
-    await press(tester, 'Enregistrer');
-    expect(app.codes.code, isNull);
-    await tester.enterText(field(0), '204815');
-    await press(tester, 'Enregistrer');
-    expect(app.codes.code, '204815');
+    app.codes
+      ..code = '204815'
+      ..biometrics = true;
+    app.biometrics
+      ..available = true
+      ..recognized = false;
+    await app.pump(tester);
+    expect(app.biometrics.asked, 1);
+    expect(find.text('Saisissez votre code'), findsOneWidget);
+    app.biometrics.recognized = true;
+    await press(tester, 'Empreinte ou visage');
+    expect(find.text('Saisissez votre code'), findsNothing);
   });
 }

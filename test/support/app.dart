@@ -21,6 +21,7 @@ import 'fake_invoices.dart';
 import 'fake_odontogram.dart';
 import 'fake_patients.dart';
 import 'fake_prescriptions.dart';
+import 'fake_settings.dart';
 import 'fake_staff.dart';
 import 'fake_treatments.dart';
 import 'fakes.dart';
@@ -106,6 +107,9 @@ class TestApp {
   final fileSource = FakeSource();
   final output = FakeOutput();
   final codes = FakeCodes();
+  final biometrics = FakeBiometrics();
+  final practiceSettings = FakePracticeSettings();
+  final storage = FakeStorage();
   final workspace = FakeWorkspace();
   final statuses = StreamController<SyncStatus>.broadcast();
   DateTime now = DateTime(2026, 12, 26, 9);
@@ -115,6 +119,8 @@ class TestApp {
     workspace: workspace,
     practices: practices,
     codes: codes,
+    biometrics: biometrics,
+    lockAfter: () => const Duration(minutes: 5),
     now: () => now,
   );
 
@@ -148,6 +154,8 @@ class TestApp {
         inventory: inventory,
         activity: activity,
         staff: staff,
+        settings: practiceSettings,
+        storage: storage,
         fileSource: fileSource,
         output: output,
         now: () => now,

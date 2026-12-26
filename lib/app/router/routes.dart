@@ -129,5 +129,6 @@ abstract final class Routes {
   static const permissions = '/staff/permissions';
   static const subscription = '/subscription';
   static const settings = '/settings';
+  static String settingsOf(String section) => '$settings/$section';
   static const more = '/more';
 }

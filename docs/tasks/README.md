@@ -27,7 +27,7 @@ A task file is written when the task is close. Later tasks are only listed here.
 | [T0020](T0020.md) | Dashboard | T0011, T0016 | MEDIUM | REVIEW | 95 % | `lib/features/dashboard` |
 | [T0025](T0025.md) | Reports | T0016 | MEDIUM | REVIEW | 95 % | `lib/features/reports` |
 | [T0021](T0021.md) | Staff and permissions | T0006 | MEDIUM | REVIEW | 95 % | `lib/features/staff` |
-| T0019 | Settings, biometrics | T0006 | MEDIUM | NOT_STARTED | 0 % | |
+| [T0019](T0019.md) | Settings, fingerprint and face | T0006 | MEDIUM | REVIEW | 90 % | `lib/features/settings` |
 | T0023 | Synchronization screens, background work | T0008, T0009 | MEDIUM | NOT_STARTED | 0 % | [protocol](../synchronization.md) |
 | T0026 | Desktop top bar: search, quick creation, notifications | T0020 | MEDIUM | NOT_STARTED | 0 % | |
 | T0022 | Subscription | Owner decision | LOW | BLOCKED | 0 % | [feature](../features/subscription.md) |

@@ -9,7 +9,8 @@ class SharedPreferencesSettingsRepository implements DeviceSettingsRepository {
   static const _language = 'settings.language';
   static const _theme = 'settings.theme';
   static const _sidebar = 'settings.sidebar_folded';
-  static const keys = {_language, _theme, _sidebar};
+  static const _lock = 'settings.lock_minutes';
+  static const keys = {_language, _theme, _sidebar, _lock};
 
   @override
   DeviceSettings read() {
@@ -19,6 +20,8 @@ class SharedPreferencesSettingsRepository implements DeviceSettingsRepository {
       language: AppLanguage.values.where((l) => l.code == code).firstOrNull,
       theme: AppThemeChoice.values.asNameMap()[theme] ?? AppThemeChoice.system,
       sidebarFolded: _preferences.getBool(_sidebar) ?? false,
+      lockMinutes:
+          _preferences.getInt(_lock) ?? const DeviceSettings().lockMinutes,
     );
   }
 
@@ -29,5 +32,6 @@ class SharedPreferencesSettingsRepository implements DeviceSettingsRepository {
     }
     await _preferences.setString(_theme, settings.theme.name);
     await _preferences.setBool(_sidebar, settings.sidebarFolded);
+    await _preferences.setInt(_lock, settings.lockMinutes);
   }
 }

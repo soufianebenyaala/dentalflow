@@ -1,5 +1,6 @@
 package tn.dentalflow.app
 
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 
-class MainActivity : FlutterActivity()
+// The dialog for a fingerprint or a face needs a FragmentActivity.
+class MainActivity : FlutterFragmentActivity()

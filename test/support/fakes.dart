@@ -66,6 +66,14 @@ class FakeAuth implements AuthRepository {
   @override
   Future<Result<void>> sendPasswordReset(String email) async => const Ok(null);
 
+  int signedOutElsewhere = 0;
+
+  @override
+  Future<Result<void>> signOutElsewhere() async {
+    signedOutElsewhere++;
+    return const Ok(null);
+  }
+
   @override
   Future<Result<Account>> saveNewPassword(String password) async =>
       const Ok(doctor);
@@ -166,16 +174,44 @@ class FakeCodes implements LocalCodeRepository {
   Future<bool> isSet(String accountId) async => code != null;
 
   @override
-  Future<void> remove(String accountId) async => code = null;
+  Future<void> remove(String accountId) async {
+    code = null;
+    biometrics = false;
+  }
 
   @override
   Future<void> save(String accountId, String code) async => this.code = code;
+
+  bool biometrics = false;
+
+  @override
+  Future<bool> usesBiometrics(String accountId) async =>
+      code != null && biometrics;
+
+  @override
+  Future<void> useBiometrics(String accountId, {required bool value}) async =>
+      biometrics = value;
 
   @override
   Future<UnlockResult> unlock(String accountId, String code) async {
     if (code == this.code) return const Unlocked();
     if (refusal is CodeRevoked) this.code = null;
     return refusal;
+  }
+}
+
+class FakeBiometrics implements Biometrics {
+  bool available = false;
+  bool recognized = true;
+  int asked = 0;
+
+  @override
+  Future<bool> isAvailable() async => available;
+
+  @override
+  Future<bool> recognize(String reason) async {
+    asked++;
+    return recognized;
   }
 }
 
