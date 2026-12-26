@@ -21,7 +21,7 @@ Handoff file. Update it at the end of each session.
 ## Known issues
 
 - Sign-in was never tried against the hosted project: the build environment cannot reach it. Try it first from a device, with `config/dev.json`.
-- Nothing is pushed while the Claude GitHub App has no access to the repository.
+- The pull requests are stacked: merge them in the order T0001, T0005, T0007, T0008, T0006.
 - Limits of authentication: [feature document](features/authentication.md#limits).
 
 ## Decisions the owner must make
