@@ -16,7 +16,6 @@ import 'package:dentalflow/features/appointments/domain/appointment_repository.d
 import 'package:dentalflow/features/appointments/presentation/appointment_routes.dart';
 import 'package:dentalflow/features/authentication/domain/auth_repository.dart';
 import 'package:dentalflow/features/authentication/presentation/cubit/auth_form_cubit.dart';
-import 'package:dentalflow/features/authentication/presentation/cubit/local_code_cubit.dart';
 import 'package:dentalflow/features/authentication/presentation/cubit/session_cubit.dart';
 import 'package:dentalflow/features/authentication/presentation/cubit/unlock_cubit.dart';
 import 'package:dentalflow/features/authentication/presentation/pages/auth_pages.dart';
@@ -44,7 +43,9 @@ import 'package:dentalflow/features/practice/presentation/pages/setup_page.dart'
 import 'package:dentalflow/features/prescriptions/domain/prescription_repository.dart';
 import 'package:dentalflow/features/prescriptions/presentation/prescription_routes.dart';
 import 'package:dentalflow/features/reports/presentation/reports_route.dart';
-import 'package:dentalflow/features/settings/presentation/settings_page.dart';
+import 'package:dentalflow/features/settings/domain/local_storage.dart';
+import 'package:dentalflow/features/settings/domain/practice_settings.dart';
+import 'package:dentalflow/features/settings/presentation/settings_routes.dart';
 import 'package:dentalflow/features/staff/domain/staff_repository.dart';
 import 'package:dentalflow/features/staff/presentation/staff_route.dart';
 import 'package:dentalflow/features/treatments/domain/treatment_repository.dart';
@@ -71,6 +72,8 @@ class RouterDependencies {
     required this.inventory,
     required this.activity,
     required this.staff,
+    required this.settings,
+    required this.storage,
     required this.fileSource,
     required this.medications,
     required this.output,
@@ -93,6 +96,8 @@ class RouterDependencies {
   final InventoryRepository inventory;
   final ActivityRepository activity;
   final StaffRepository staff;
+  final PracticeSettingsRepository settings;
+  final LocalStorageRepository storage;
   final FileSource fileSource;
   final MedicationRepository medications;
   final DocumentOutput output;
@@ -190,7 +195,7 @@ GoRouter createRouter(
         path: Routes.unlock,
         builder: (_, _) => MultiBlocProvider(
           providers: [
-            BlocProvider(create: (_) => UnlockCubit(session.unlock)),
+            BlocProvider(create: (_) => UnlockCubit(session)),
             BlocProvider(create: (_) => AuthFormCubit(dependencies.auth)),
           ],
           child: const UnlockPage(),
@@ -331,6 +336,14 @@ GoRouter createRouter(
                     output: dependencies.output,
                     now: dependencies.now,
                   )
+                else if (section == AppSection.settings)
+                  ...settingsRoutes(
+                    session: session,
+                    auth: dependencies.auth,
+                    practices: dependencies.practices,
+                    settings: dependencies.settings,
+                    storage: dependencies.storage,
+                  )
                 else if (section == AppSection.staff)
                   staffRoute(
                     staff: dependencies.staff,
@@ -350,7 +363,7 @@ GoRouter createRouter(
                 else
                   GoRoute(
                     path: section.path,
-                    builder: (_, _) => _page(section, session),
+                    builder: (_, _) => _page(section),
                   ),
               ],
             ),
@@ -372,11 +385,7 @@ GoRouter createRouter(
   );
 }
 
-Widget _page(AppSection section, SessionCubit session) => switch (section) {
-  AppSection.settings => BlocProvider(
-    create: (_) => LocalCodeCubit(session)..load(),
-    child: const SettingsPage(),
-  ),
+Widget _page(AppSection section) => switch (section) {
   AppSection.more => const MorePage(),
   _ => PendingSectionPage(section),
 };

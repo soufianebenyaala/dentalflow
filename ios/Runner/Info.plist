@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Ouvrir DentalFlow sans saisir le code local.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Photographier un patient ou un document pour son dossier.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

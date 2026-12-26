@@ -13,12 +13,13 @@ extension DocumentLabels on AppLocalizations {
     DocumentKind.pdf => kindPdf,
   };
 
-  /// "2,4 Mo". A small file still shows 0,1.
+  /// "2,4 Mo", then "1,2 Go". A small file still shows 0,1.
   String fileSize(int bytes) {
     final size = bytes / (1024 * 1024);
-    return megabytes(
-      NumberFormat('0.0', localeName).format(size < 0.1 ? 0.1 : size),
-    );
+    final number = NumberFormat('0.0', localeName);
+    return size < 1000
+        ? megabytes(number.format(size < 0.1 ? 0.1 : size))
+        : gigabytes(number.format(size / 1024));
   }
 
   /// "11 janvier 2027, 2,4 Mo".

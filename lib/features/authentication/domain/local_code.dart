@@ -9,8 +9,8 @@ abstract final class LocalCodeRules {
   static const maxFailures = 10;
   static const _freeFailures = 3;
 
-  /// Leaving the application this long locks it.
-  static const idle = Duration(minutes: 5);
+  /// Minutes away from the application that lock it.
+  static const lockChoices = [1, 5, 15];
 
   static bool isValid(String code) =>
       RegExp('^[0-9]{$length}\$').hasMatch(code) && !_isTrivial(code);
@@ -73,5 +73,20 @@ abstract interface class LocalCodeRepository {
 
   Future<UnlockResult> unlock(String accountId, String code);
 
+  /// Forgets the fingerprint or the face as well.
   Future<void> remove(String accountId);
+
+  /// Whether a fingerprint or a face replaces the code. Never without a code.
+  Future<bool> usesBiometrics(String accountId);
+
+  Future<void> useBiometrics(String accountId, {required bool value});
+}
+
+/// The fingerprint or face reader of the device.
+abstract interface class Biometrics {
+  /// The device has a reader, and someone is registered on it.
+  Future<bool> isAvailable();
+
+  /// False when the person was not recognized, or cancelled.
+  Future<bool> recognize(String reason);
 }

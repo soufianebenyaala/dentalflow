@@ -8,6 +8,8 @@ class LocalCodeState extends Equatable {
     this.isSet = false,
     this.saving = false,
     this.refused = false,
+    this.hasBiometrics = false,
+    this.usesBiometrics = false,
   });
 
   final bool isSet;
@@ -16,33 +18,68 @@ class LocalCodeState extends Equatable {
   /// The code is too short or too simple.
   final bool refused;
 
+  /// The device can recognize a fingerprint or a face.
+  final bool hasBiometrics;
+  final bool usesBiometrics;
+
+  LocalCodeState copyWith({
+    bool? isSet,
+    bool saving = false,
+    bool refused = false,
+    bool? usesBiometrics,
+  }) => LocalCodeState(
+    isSet: isSet ?? this.isSet,
+    saving: saving,
+    refused: refused,
+    hasBiometrics: hasBiometrics,
+    usesBiometrics: usesBiometrics ?? this.usesBiometrics,
+  );
+
   @override
-  List<Object?> get props => [isSet, saving, refused];
+  List<Object?> get props => [
+    isSet,
+    saving,
+    refused,
+    hasBiometrics,
+    usesBiometrics,
+  ];
 }
 
-/// Sets or removes the local code.
+/// Sets or removes the local code, and what replaces it.
 class LocalCodeCubit extends Cubit<LocalCodeState> {
   LocalCodeCubit(this._session) : super(const LocalCodeState());
 
   final SessionCubit _session;
 
   Future<void> load() async {
-    final isSet = await _session.hasLocalCode();
-    if (!isClosed) emit(LocalCodeState(isSet: isSet));
+    final next = LocalCodeState(
+      isSet: await _session.hasLocalCode(),
+      hasBiometrics: await _session.hasBiometrics(),
+      usesBiometrics: await _session.usesBiometrics(),
+    );
+    if (!isClosed) emit(next);
   }
 
   Future<void> save(String code) async {
     if (state.saving) return;
     if (!LocalCodeRules.isValid(code)) {
-      return emit(const LocalCodeState(refused: true));
+      return emit(state.copyWith(refused: true));
     }
-    emit(const LocalCodeState(saving: true));
+    emit(state.copyWith(saving: true));
     await _session.saveLocalCode(code);
-    if (!isClosed) emit(const LocalCodeState(isSet: true));
+    if (!isClosed) emit(state.copyWith(isSet: true, usesBiometrics: false));
   }
 
   Future<void> remove() async {
     await _session.removeLocalCode();
-    if (!isClosed) emit(const LocalCodeState());
+    if (!isClosed) emit(state.copyWith(isSet: false, usesBiometrics: false));
+  }
+
+  Future<void> useBiometrics({
+    required bool value,
+    required String reason,
+  }) async {
+    final done = await _session.useBiometrics(value: value, reason: reason);
+    if (done && !isClosed) emit(state.copyWith(usesBiometrics: value));
   }
 }

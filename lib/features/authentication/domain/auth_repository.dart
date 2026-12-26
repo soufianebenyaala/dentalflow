@@ -35,6 +35,9 @@ abstract interface class AuthRepository {
 
   Future<Result<Account>> saveNewPassword(String password);
 
+  /// Closes the session of this account on every other device.
+  Future<Result<void>> signOutElsewhere();
+
   /// Always forgets the account on this device, even without a network.
   Future<void> signOut();
 }

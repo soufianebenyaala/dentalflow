@@ -52,6 +52,11 @@ abstract final class Dates {
       ? _arabicMonths[day.month - 1]
       : _capital(DateFormat('MMM', locale).format(day));
 
+  /// "Lundi".
+  static String weekday(DateTime day, String locale) => _isArabic(locale)
+      ? _arabicDays[day.weekday - 1]
+      : _capital(DateFormat('EEEE', locale).format(day));
+
   /// "Lundi 11 janvier".
   static String weekdayLong(DateTime day, String locale) => _isArabic(locale)
       ? '${_arabicDays[day.weekday - 1]} ${dayMonth(day, locale)}'

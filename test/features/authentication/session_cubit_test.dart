@@ -11,6 +11,7 @@ void main() {
   late FakePractices practices;
   late FakeCodes codes;
   late FakeWorkspace workspace;
+  late FakeBiometrics biometrics;
   late DateTime now;
   late SessionCubit session;
 
@@ -19,12 +20,15 @@ void main() {
     practices = FakePractices(local: const [tunis, sousse]);
     codes = FakeCodes();
     workspace = FakeWorkspace();
+    biometrics = FakeBiometrics();
     now = DateTime(2026, 12, 26, 9);
     session = SessionCubit(
       auth: auth,
       workspace: workspace,
       practices: practices,
       codes: codes,
+      biometrics: biometrics,
+      lockAfter: () => const Duration(minutes: 5),
       now: () => now,
     );
   });
@@ -54,6 +58,8 @@ void main() {
       workspace: workspace,
       practices: practices,
       codes: codes,
+      biometrics: biometrics,
+      lockAfter: () => const Duration(minutes: 5),
       now: () => now,
     );
     await session.start();
@@ -71,6 +77,8 @@ void main() {
       workspace: workspace,
       practices: practices,
       codes: codes,
+      biometrics: biometrics,
+      lockAfter: () => const Duration(minutes: 5),
       now: () => now,
     );
     await session.start();
@@ -149,5 +157,39 @@ void main() {
     await session.signedIn(doctor);
     expect((session.state as SessionReady).current, sousse);
     expect(workspace.events.where((e) => e.startsWith('open')), hasLength(1));
+  });
+
+  test(
+    'a recognized finger opens the application, and only when chosen',
+    () async {
+      codes.code = '204815';
+      await session.start();
+      biometrics.available = true;
+      expect(await session.unlockWithBiometrics(''), isFalse);
+      expect(biometrics.asked, 0);
+
+      codes.biometrics = true;
+      biometrics.recognized = false;
+      expect(await session.unlockWithBiometrics(''), isFalse);
+      expect(session.state, isA<SessionLocked>());
+
+      biometrics.recognized = true;
+      expect(await session.unlockWithBiometrics(''), isTrue);
+      await pumpEventQueue();
+      expect(session.state, isA<SessionReady>());
+    },
+  );
+
+  test('biometrics are tried once before they are relied on', () async {
+    codes.code = '204815';
+    await session.start();
+    biometrics
+      ..available = true
+      ..recognized = false;
+    expect(await session.useBiometrics(value: true, reason: ''), isFalse);
+    expect(codes.biometrics, isFalse);
+    biometrics.recognized = true;
+    expect(await session.useBiometrics(value: true, reason: ''), isTrue);
+    expect(codes.biometrics, isTrue);
   });
 }

@@ -25,9 +25,10 @@ Versions checked on pub.dev on 2026-12-26 with Flutter 3.50.4.
 | `share_plus` | Sends an image to another application on phones |
 | `crypto` | Hash that proves a downloaded file is intact |
 | `cryptography` | Slow hash of the local code |
+| `local_auth` | Fingerprint, face and Windows Hello, through the dialogs of each system |
 
 Tests: `bloc_test`, `mocktail`.
 
 Not used: `dartz` or `fpdart` (Dart's sealed classes cover the need), `injectable` (a generator for a few lines), `riverpod`, `provider` and others (excluded by the project).
 
-Later, with their task: `local_auth` (T0019), `workmanager` (T0023), an error reporting service (T0024).
+Later, with their task: `workmanager` (T0023), an error reporting service (T0024).

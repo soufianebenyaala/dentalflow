@@ -100,6 +100,10 @@ class SupabaseAuthRepository implements AuthRepository {
   );
 
   @override
+  Future<Result<void>> signOutElsewhere() =>
+      guardSupabase(() => _auth.signOut(scope: SignOutScope.others));
+
+  @override
   Future<void> signOut() async {
     await _storage.delete(key: _accountKey);
     // This device only. Without a network the session is still removed here.

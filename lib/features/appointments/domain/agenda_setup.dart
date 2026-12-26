@@ -35,6 +35,23 @@ class OpeningHours extends Equatable {
 
   List<OpeningPeriod> on(DateTime day) => _days[day.weekday - 1];
 
+  /// Day of the week from 1, Monday, to 7.
+  List<OpeningPeriod> onWeekday(int weekday) => _days[weekday - 1];
+
+  OpeningHours withDay(int weekday, List<OpeningPeriod> periods) =>
+      OpeningHours([
+        for (final (index, day) in _days.indexed)
+          index == weekday - 1 ? periods : day,
+      ]);
+
+  Map<String, Object?> toJson() => {
+    for (final (index, key) in dayKeys.indexed)
+      key: [
+        for (final OpeningPeriod(:start, :end) in _days[index])
+          [formatMinute(start), formatMinute(end)],
+      ],
+  };
+
   bool isOpenOn(DateTime day) => on(day).isNotEmpty;
 
   bool contains(DateTime day, int start, int end) =>

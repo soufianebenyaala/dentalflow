@@ -16,6 +16,9 @@ class SettingsCubit extends Cubit<DeviceSettings> {
   Future<void> toggleSidebar() =>
       _apply(state.copyWith(sidebarFolded: !state.sidebarFolded));
 
+  Future<void> setLockMinutes(int minutes) =>
+      _apply(state.copyWith(lockMinutes: minutes));
+
   Future<void> _apply(DeviceSettings next) {
     emit(next);
     return _repository.save(next);

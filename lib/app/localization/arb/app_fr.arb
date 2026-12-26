@@ -1710,5 +1710,103 @@
     }
   },
   "staffPending": "En attente",
-  "staffExpired": "Expirée"
+  "staffExpired": "Expirée",
+  "settingsPractice": "Cabinet",
+  "settingsPracticeHelp": "Ces informations apparaissent sur vos documents.",
+  "settingsDentist": "Dentiste",
+  "settingsDentistHelp": "Figure sur les ordonnances et les reçus.",
+  "settingsProfile": "Profil",
+  "settingsProfileHelp": "Le nom que voit votre équipe.",
+  "settingsHours": "Horaires",
+  "settingsHoursHelp": "L’agenda grise les heures de fermeture. Touchez une plage pour la changer.",
+  "settingsAppointments": "Rendez-vous",
+  "settingsAppointmentsHelp": "Valeurs proposées à la création.",
+  "settingsDuration": "Durée par défaut",
+  "settingsStep": "Pas de l’agenda",
+  "settingsCatalog": "Catalogue des soins",
+  "settingsBilling": "Facturation",
+  "settingsBillingHelp": "Confirmez le taux et les mentions avec votre comptable.",
+  "settingsVat": "Taux de TVA (%)",
+  "settingsVatInvalid": "Un taux de 0 à 100, par exemple 7 ou 5,5",
+  "settingsInvoicePrefix": "Préfixe des factures",
+  "settingsReceiptPrefix": "Préfixe des reçus",
+  "settingsPrefixInvalid": "1 à 8 lettres ou chiffres",
+  "settingsPrefixHelp": "S’applique aux prochains numéros.",
+  "settingsFooter": "Mention en bas de facture",
+  "settingsAppearanceHelp": "S’applique à cet appareil uniquement.",
+  "settingsAppearance": "Langue et thème",
+  "settingsStorage": "Données locales",
+  "settingsStorageHelp": "Copie chiffrée, gardée sur cet appareil pour travailler sans réseau.",
+  "settingsSecurityHelp": "Protège l’accès à cet appareil.",
+  "settingsSaved": "Réglages enregistrés",
+  "settingsNameRequired": "Saisissez un nom",
+  "settingsGroupPractice": "Cabinet",
+  "settingsGroupDevice": "Appareil et compte",
+  "hoursDay": "Jour",
+  "hoursMorning": "Matin",
+  "hoursAfternoon": "Après-midi",
+  "hoursRange": "{from} à {to}",
+  "@hoursRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursOpen": "Ouvert",
+  "hoursFrom": "De",
+  "hoursTo": "À",
+  "hoursInvalid": "Vérifiez les heures : le début avant la fin, sans chevauchement.",
+  "hoursApply": "Appliquer",
+  "hoursApplyWeek": "Appliquer du lundi au vendredi",
+  "storageUsed": "Utilisé sur cet appareil",
+  "storageRecords": "Dossiers patients et agenda",
+  "storageXrays": "Radiographies",
+  "storagePhotos": "Photos",
+  "storagePdfs": "Documents PDF",
+  "storageFree": "Libérer l’espace déjà synchronisé",
+  "storageFreeHelp": "{size} de fichiers sont aussi sur le serveur. Ils reviendront à l’ouverture, avec du réseau.",
+  "@storageFreeHelp": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "storageNothing": "Aucun fichier à libérer.",
+  "storageFreed": "Espace libéré",
+  "securityCode": "Code local",
+  "securityCodeHelp": "Demandé à l’ouverture",
+  "securitySetCode": "Choisir un code",
+  "securityBiometrics": "Empreinte ou visage",
+  "securityBiometricsHelp": "Plus rapide que le code",
+  "securityNoBiometrics": "Aucune empreinte ni aucun visage enregistré sur cet appareil",
+  "securityLockAfter": "Verrouiller après",
+  "securityChangePassword": "Changer le mot de passe",
+  "securityCurrentPassword": "Mot de passe actuel",
+  "securityPasswordChanged": "Mot de passe changé",
+  "securityElsewhere": "Déconnecter les autres appareils",
+  "securityElsewhereHelp": "Utile après la perte d’un téléphone. Vous restez connecté ici.",
+  "securityElsewhereDone": "Autres appareils déconnectés",
+  "biometricUnlock": "Empreinte ou visage",
+  "biometricReason": "Ouvrir DentalFlow",
+  "settingsMinutes": "{minutes} min",
+  "@settingsMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "gigabytes": "{size} Go",
+  "@gigabytes": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  }
 }

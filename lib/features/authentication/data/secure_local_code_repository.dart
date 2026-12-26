@@ -59,9 +59,8 @@ class SecureLocalCodeRepository implements LocalCodeRepository {
 
   @override
   Future<UnlockResult> unlock(String accountId, String code) async {
-    final stored = await _storage.read(key: _key(accountId));
-    if (stored == null) return const CodeRevoked();
-    final record = jsonDecode(stored) as Map<String, Object?>;
+    final record = await _read(accountId);
+    if (record == null) return const CodeRevoked();
     final until = DateTime.fromMillisecondsSinceEpoch(record['until']! as int);
     if (_now().isBefore(until)) return UnlockDelayed(until);
 
@@ -86,6 +85,23 @@ class SecureLocalCodeRepository implements LocalCodeRepository {
     }
     return WrongCode(attemptsLeft: LocalCodeRules.maxFailures - failures);
   }
+
+  @override
+  Future<bool> usesBiometrics(String accountId) async =>
+      (await _read(accountId))?['biometrics'] == true;
+
+  @override
+  Future<void> useBiometrics(String accountId, {required bool value}) async {
+    if (await _read(accountId) case final record?) {
+      await _write(accountId, {...record, 'biometrics': value});
+    }
+  }
+
+  Future<Map<String, Object?>?> _read(String accountId) async =>
+      switch (await _storage.read(key: _key(accountId))) {
+        null => null,
+        final stored => jsonDecode(stored) as Map<String, Object?>,
+      };
 
   Future<void> _write(String accountId, Map<String, Object?> record) =>
       _storage.write(key: _key(accountId), value: jsonEncode(record));

@@ -49,12 +49,12 @@ void main() {
   testWidgets('the language changes at once, and Arabic goes right to left', (
     tester,
   ) async {
-    await pumpApp(tester, location: Routes.settings);
+    await pumpApp(tester, location: Routes.settingsOf('appearance'));
     await tester.tap(find.text('العربية'));
     await tester.pumpAndSettle();
-    expect(find.text('الإعدادات'), findsOneWidget);
+    expect(find.text('اللغة والمظهر'), findsOneWidget);
     expect(
-      Directionality.of(tester.element(find.text('الإعدادات'))),
+      Directionality.of(tester.element(find.text('اللغة والمظهر'))),
       TextDirection.rtl,
     );
   });

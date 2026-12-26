@@ -13,6 +13,7 @@ import 'package:dentalflow/core/sync/sync_cubit.dart';
 import 'package:dentalflow/core/sync/sync_remote.dart';
 import 'package:dentalflow/features/appointments/data/local_appointment_repository.dart';
 import 'package:dentalflow/features/appointments/domain/appointment_repository.dart';
+import 'package:dentalflow/features/authentication/data/device_biometrics.dart';
 import 'package:dentalflow/features/authentication/data/secure_local_code_repository.dart';
 import 'package:dentalflow/features/authentication/data/secure_session_storage.dart';
 import 'package:dentalflow/features/authentication/data/supabase_auth_repository.dart';
@@ -38,8 +39,12 @@ import 'package:dentalflow/features/practice/data/supabase_practice_repository.d
 import 'package:dentalflow/features/practice/domain/practice.dart';
 import 'package:dentalflow/features/prescriptions/data/local_prescription_repository.dart';
 import 'package:dentalflow/features/prescriptions/domain/prescription_repository.dart';
+import 'package:dentalflow/features/settings/data/database_storage_repository.dart';
+import 'package:dentalflow/features/settings/data/local_practice_settings_repository.dart';
 import 'package:dentalflow/features/settings/data/shared_preferences_settings_repository.dart';
 import 'package:dentalflow/features/settings/domain/device_settings.dart';
+import 'package:dentalflow/features/settings/domain/local_storage.dart';
+import 'package:dentalflow/features/settings/domain/practice_settings.dart';
 import 'package:dentalflow/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:dentalflow/features/staff/data/staff_remote.dart';
 import 'package:dentalflow/features/staff/data/synced_staff_repository.dart';
@@ -163,6 +168,12 @@ void _registerRepositories() => getIt
   ..registerLazySingleton<ActivityRepository>(
     () => LocalActivityRepository(getIt()),
   )
+  ..registerLazySingleton<PracticeSettingsRepository>(
+    () => LocalPracticeSettingsRepository(getIt()),
+  )
+  ..registerLazySingleton<LocalStorageRepository>(
+    () => DatabaseStorageRepository(getIt()),
+  )
   ..registerLazySingleton<StaffRepository>(
     () => SyncedStaffRepository(
       getIt(),
@@ -216,6 +227,9 @@ Future<void> _registerCubits() async {
         workspace: getIt(),
         practices: getIt(),
         codes: getIt(),
+        biometrics: DeviceBiometrics(),
+        lockAfter: () =>
+            Duration(minutes: getIt<SettingsCubit>().state.lockMinutes),
         now: getIt<Now>(),
       ),
     );
