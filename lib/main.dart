@@ -1,11 +1,43 @@
+import 'dart:async';
+
 import 'package:dentalflow/app/app.dart';
 import 'package:dentalflow/app/config/app_config.dart';
 import 'package:dentalflow/app/di/injector.dart';
 import 'package:dentalflow/app/router/app_router.dart';
+import 'package:dentalflow/features/authentication/presentation/cubit/session_cubit.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await configureDependencies(AppConfig.fromEnvironment());
-  runApp(DentalFlowApp(router: createRouter(), settingsCubit: getIt()));
+  final config = AppConfig.fromEnvironment();
+  if (!config.isComplete) return runApp(const ConfigurationMissingApp());
+  await _start(config);
+}
+
+Future<void> _start(AppConfig config) async {
+  try {
+    await configureDependencies(config);
+  } on PlatformException {
+    // Without the key store neither the session nor the local data can open.
+    await getIt.reset();
+    return runApp(KeyStoreUnavailableApp(onRetry: () => _start(config)));
+  }
+  final session = getIt<SessionCubit>();
+  unawaited(session.start());
+  runApp(
+    DentalFlowApp(
+      router: createRouter(
+        RouterDependencies(
+          session: session,
+          auth: getIt(),
+          practices: getIt(),
+          newId: getIt<NewId>(),
+        ),
+      ),
+      settingsCubit: getIt(),
+      sessionCubit: session,
+      syncCubit: getIt(),
+    ),
+  );
 }

@@ -92,4 +92,8 @@ void main() {
       isEmpty,
     );
   });
+
+  test('pages are never pushed, so that none stays over the lock', () {
+    expect(offenders((_) => true, RegExp(r'context\.push')), isEmpty);
+  });
 }

@@ -145,6 +145,8 @@ class SyncStore {
     }).distinct();
   }
 
+  Future<int> countWaiting() => _db.syncQueue.count().getSingle();
+
   /// Entries that need a person, oldest first.
   Stream<List<QueueEntry>> watchProblems() =>
       (_db.select(_db.syncQueue)
@@ -315,24 +317,62 @@ class SyncStore {
     return false;
   });
 
+  /// Stores the practices of the person and removes the local copy of those
+  /// they no longer belong to. Changes not sent yet stay in the queue.
+  Future<void> applyMemberships(String userId, RemoteMemberships remote) =>
+      _db.transaction(() async {
+        for (final row in remote.practices) {
+          await _storeServerRow('practices', row['id']! as String, row);
+        }
+        for (final row in remote.members) {
+          await _storeServerRow('practice_members', row['id']! as String, row);
+        }
+        final current = {
+          for (final row in remote.members)
+            if (row['status'] == 'active' && row['deleted_at'] == null)
+              row['practice_id'],
+        };
+        final known = await (_db.select(
+          _db.practiceMembers,
+        )..where((m) => m.userId.equals(userId))).get();
+        for (final member in known) {
+          if (current.contains(member.practiceId)) continue;
+          for (final table in syncedTables.keys) {
+            await _clear(table, member.practiceId);
+          }
+          await (_db.delete(
+            _db.syncCursors,
+          )..where((c) => c.practiceId.equals(member.practiceId))).go();
+          await (_db.delete(
+            _db.syncValues,
+          )..where((v) => v.key.equals(_accessKey(member.practiceId)))).go();
+        }
+      });
+
+  static String _accessKey(String practiceId) => 'access:$practiceId';
+
+  /// Deletes the records of a practice that have no waiting change.
+  Future<void> _clear(String table, String practiceId) => _db.customUpdate(
+    'DELETE FROM "$table" '
+    'WHERE ${table == 'practices' ? 'id' : 'practice_id'} = ? AND id NOT IN '
+    '(SELECT entity_id FROM sync_queue WHERE entity_table = ?)',
+    variables: [Variable(practiceId), Variable(table)],
+    updates: {_codec.table(table)},
+    updateKind: UpdateKind.delete,
+  );
+
   /// Clears the tables the person may no longer read, and prepares a complete
   /// download of those they just gained. Records with waiting changes stay.
   Future<void> applyAccess(String practiceId, Set<String> readable) =>
       _db.transaction(() async {
-        final key = 'access:$practiceId';
+        final key = _accessKey(practiceId);
         final stored = await _value(key);
         if (stored != null) {
           final before = (jsonDecode(stored) as List<Object?>)
               .cast<String>()
               .toSet();
           for (final table in before.difference(readable)) {
-            await _db.customUpdate(
-              'DELETE FROM "$table" WHERE practice_id = ? AND id NOT IN '
-              '(SELECT entity_id FROM sync_queue WHERE entity_table = ?)',
-              variables: [Variable(practiceId), Variable(table)],
-              updates: {_codec.table(table)},
-              updateKind: UpdateKind.delete,
-            );
+            await _clear(table, practiceId);
           }
           final changed = {
             ...before.difference(readable),

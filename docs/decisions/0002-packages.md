@@ -14,6 +14,7 @@ Versions checked on pub.dev on 2026-12-26 with Flutter 3.50.4.
 | `intl`, `flutter_localizations` | Three languages, dates and amounts |
 | `path_provider`, `path` | Location of the local database |
 | `flutter_svg` | The logo and icons of the design are vectors |
+| `http` | Recognizes network errors of the Supabase client. Already one of its dependencies |
 | `cryptography` | Slow hash of the local code |
 
 Tests: `bloc_test`, `mocktail`.

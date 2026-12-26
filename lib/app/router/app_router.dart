@@ -1,47 +1,167 @@
+import 'dart:async';
+
 import 'package:dentalflow/app/localization/l10n.dart';
 import 'package:dentalflow/app/router/routes.dart';
+import 'package:dentalflow/app/router/session_redirect.dart';
 import 'package:dentalflow/app/shell/app_shell.dart';
 import 'package:dentalflow/app/shell/section.dart';
 import 'package:dentalflow/app/shell/section_pages.dart';
+import 'package:dentalflow/app/theme/tokens.dart';
 import 'package:dentalflow/core/widgets/df_button.dart';
 import 'package:dentalflow/core/widgets/df_icon.dart';
 import 'package:dentalflow/core/widgets/df_status.dart';
+import 'package:dentalflow/features/authentication/domain/auth_repository.dart';
+import 'package:dentalflow/features/authentication/presentation/cubit/auth_form_cubit.dart';
+import 'package:dentalflow/features/authentication/presentation/cubit/local_code_cubit.dart';
+import 'package:dentalflow/features/authentication/presentation/cubit/session_cubit.dart';
+import 'package:dentalflow/features/authentication/presentation/cubit/unlock_cubit.dart';
+import 'package:dentalflow/features/authentication/presentation/pages/auth_pages.dart';
+import 'package:dentalflow/features/authentication/presentation/pages/entry_pages.dart';
+import 'package:dentalflow/features/authentication/presentation/pages/unlock_page.dart';
+import 'package:dentalflow/features/practice/domain/practice.dart';
+import 'package:dentalflow/features/practice/presentation/cubit/setup_cubit.dart';
+import 'package:dentalflow/features/practice/presentation/pages/setup_page.dart';
 import 'package:dentalflow/features/settings/presentation/settings_page.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-GoRouter createRouter({String initialLocation = Routes.home}) => GoRouter(
-  initialLocation: initialLocation,
-  routes: [
-    GoRoute(path: '/', redirect: (_, _) => Routes.home),
-    StatefulShellRoute.indexedStack(
-      builder: (_, _, shell) => AppShell(shell: shell),
-      branches: [
-        for (final section in AppSection.values)
-          StatefulShellBranch(
-            routes: [
-              GoRoute(path: section.path, builder: (_, _) => _page(section)),
-            ],
-          ),
-      ],
+/// What the pages need to build their cubits.
+class RouterDependencies {
+  const RouterDependencies({
+    required this.session,
+    required this.auth,
+    required this.practices,
+    required this.newId,
+  });
+
+  final SessionCubit session;
+  final AuthRepository auth;
+  final PracticeRepository practices;
+  final String Function() newId;
+}
+
+/// Pages are changed with `go`, never `push`: a pushed page stays on top when the
+/// session changes, so it would stay visible over the lock.
+GoRouter createRouter(
+  RouterDependencies dependencies, {
+  String initialLocation = Routes.home,
+}) {
+  final session = dependencies.session;
+
+  GoRoute form(String path, Widget page) => GoRoute(
+    path: path,
+    builder: (_, _) => BlocProvider(
+      create: (_) => AuthFormCubit(dependencies.auth),
+      child: page,
     ),
-  ],
-  errorBuilder: (context, _) => Scaffold(
-    body: DfMessageState(
-      icon: DfIcons.search,
-      title: context.l10n.notFoundTitle,
-      body: context.l10n.notFoundBody,
-      action: DfButton(
-        label: context.l10n.backHome,
-        kind: DfButtonKind.secondary,
-        onPressed: () => context.go(Routes.home),
+  );
+
+  return GoRouter(
+    initialLocation: initialLocation,
+    refreshListenable: _StreamListenable(session.stream),
+    redirect: (context, state) => sessionRedirect(
+      session.state,
+      state.uri,
+      desktop: Breakpoint.isDesktop(context),
+    ),
+    routes: [
+      GoRoute(path: '/', redirect: (_, _) => Routes.home),
+      GoRoute(path: Routes.splash, builder: (_, _) => const SplashPage()),
+      GoRoute(path: Routes.welcome, builder: (_, _) => const WelcomePage()),
+      form(Routes.login, const LoginPage()),
+      form(Routes.register, const RegisterPage()),
+      form(Routes.forgotPassword, const ForgotPasswordPage()),
+      form(Routes.resetPassword, const ResetPasswordPage()),
+      GoRoute(
+        path: Routes.renewSession,
+        builder: (_, state) => BlocProvider(
+          create: (_) => AuthFormCubit(dependencies.auth),
+          child: BlocListener<AuthFormCubit, AuthFormState>(
+            listenWhen: (_, form) => form.step == AuthFormStep.done,
+            listener: (context, _) => context.go(originOf(state.uri)),
+            child: Builder(
+              builder: (context) => LoginPage(
+                knownEmail: session.account?.email,
+                sessionExpired: true,
+                onBack: () => context.go(originOf(state.uri)),
+              ),
+            ),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: Routes.unlock,
+        builder: (_, _) => MultiBlocProvider(
+          providers: [
+            BlocProvider(create: (_) => UnlockCubit(session.unlock)),
+            BlocProvider(create: (_) => AuthFormCubit(dependencies.auth)),
+          ],
+          child: const UnlockPage(),
+        ),
+      ),
+      GoRoute(
+        path: Routes.setup,
+        builder: (_, _) => BlocProvider(
+          create: (_) => SetupCubit(
+            dependencies.practices,
+            refresh: session.refreshPractices,
+            newId: dependencies.newId(),
+            displayName: session.account?.fullName ?? '',
+          )..load(),
+          child: const SetupPage(),
+        ),
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, shell) => AppShell(shell: shell),
+        branches: [
+          for (final section in AppSection.values)
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: section.path,
+                  builder: (_, _) => _page(section, session),
+                ),
+              ],
+            ),
+        ],
+      ),
+    ],
+    errorBuilder: (context, _) => Scaffold(
+      body: DfMessageState(
+        icon: DfIcons.search,
+        title: context.l10n.notFoundTitle,
+        body: context.l10n.notFoundBody,
+        action: DfButton(
+          label: context.l10n.backHome,
+          kind: DfButtonKind.secondary,
+          onPressed: () => context.go(Routes.home),
+        ),
       ),
     ),
-  ),
-);
+  );
+}
 
-Widget _page(AppSection section) => switch (section) {
-  AppSection.settings => const SettingsPage(),
+Widget _page(AppSection section, SessionCubit session) => switch (section) {
+  AppSection.settings => BlocProvider(
+    create: (_) => LocalCodeCubit(session)..load(),
+    child: const SettingsPage(),
+  ),
   AppSection.more => const MorePage(),
   _ => PendingSectionPage(section),
 };
+
+/// Lets the router follow a cubit.
+class _StreamListenable extends ChangeNotifier {
+  _StreamListenable(Stream<Object?> stream) {
+    _subscription = stream.listen((_) => notifyListeners());
+  }
+
+  late final StreamSubscription<Object?> _subscription;
+
+  @override
+  void dispose() {
+    unawaited(_subscription.cancel());
+    super.dispose();
+  }
+}

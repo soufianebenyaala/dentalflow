@@ -1,4 +1,5 @@
 import 'package:dentalflow/app/theme/tokens.dart';
+import 'package:dentalflow/core/widgets/df_page_accessory.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Title and content of a section, with the margins of each layout.
@@ -36,6 +37,8 @@ class DfPage extends StatelessWidget {
           ),
         ),
         ...actions,
+        // The desktop has it in its top bar.
+        if (!desktop) ?PageAccessory.of(context),
       ],
     );
     final padding = EdgeInsets.all(desktop ? Space.xxl : 20);

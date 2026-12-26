@@ -17,9 +17,9 @@ Open an account, sign in, recover a password, create or join a practice, and ope
 
 ## Domain
 
-- **Entities:** `AuthUser`, `Session`, `Practice`, `Membership`, `PracticeInvitation`
-- **Use cases:** `CreatePractice`, `UnlockWithCode`. Sign-in and recovery call the repository directly
-- **Repository contract:** `AuthRepository`, `PracticeRepository`, `LocalCodeRepository`
+- **Entities:** `Account`, `Registration`, `Membership`, `Invitation`, `PracticeDraft`
+- **Rules:** `LocalCodeRules`, and the session rules in `SessionCubit`. The rest calls a repository directly, so there is no use case class
+- **Repository contract:** `AuthRepository`, `PracticeRepository`, `LocalCodeRepository`. `Workspace` (core) opens the local data of an account
 
 ## Data
 
@@ -28,8 +28,20 @@ Open an account, sign in, recover a password, create or join a practice, and ope
 
 ## Presentation
 
-- **State:** `SessionCubit` (application), `LoginCubit`, `RegisterCubit`, `ForgotPasswordCubit`, `PracticeSetupCubit`, `UnlockCubit`
-- **Navigation:** `/splash`, `/welcome`, `/login`, `/register`, `/forgot-password`, `/reset-password`, `/setup`, `/unlock`
+- **State:** `SessionCubit` (application), `AuthFormCubit` (the four forms), `SetupCubit`, `UnlockCubit`, `LocalCodeCubit`
+- **Navigation:** `/splash`, `/welcome`, `/login`, `/register`, `/forgot-password`, `/reset-password`, `/setup`, `/unlock`, `/renew-session`
+
+## Differences with the design
+
+- The sign-in page has no "Utiliser mon code local": the code is asked at start, on its own page, which the design does not show.
+- Invitations send no e-mail yet. The page says so, and the invitation waits for an account with that address.
+- The dentist photo and the terms of use are absent: there is no file transfer (T0015) and no published terms.
+- The desktop setup has the five steps of mobile, where the design shows four.
+
+## Limits
+
+- On Linux, a system without any secret service stops the application at start: the storage package aborts. A locked one shows a message.
+- E-mail links open the application on Android, iOS and macOS. Windows and Linux need an installer that registers the link (T0024); the person can use a phone, or sign in after confirming.
 
 ## Tests
 

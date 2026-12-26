@@ -13,6 +13,29 @@ class SupabaseSyncRemote implements SyncRemote {
   final SupabaseClient _client;
 
   @override
+  Future<RemoteMemberships> memberships() async {
+    try {
+      final userId = _client.auth.currentUser?.id;
+      if (userId == null) {
+        throw const SyncException(SyncProblem.sessionExpired);
+      }
+      // Access rules limit both answers to the practices of this person.
+      final (members, practices) = await (
+        _client.from('practice_members').select().eq('user_id', userId),
+        _client.from('practices').select(),
+      ).wait.timeout(_timeout);
+      return RemoteMemberships(members: members, practices: practices);
+    } on SyncException {
+      rethrow;
+    } on ParallelWaitError<Object?, (AsyncError?, AsyncError?)> catch (error) {
+      final (first, second) = error.errors;
+      throw syncExceptionOf((first ?? second)!.error);
+    } catch (error) {
+      throw syncExceptionOf(error);
+    }
+  }
+
+  @override
   Future<PushAnswer> push(List<SyncOperation> operations) async =>
       PushAnswer.fromJson(
         await _call('sync_push', {

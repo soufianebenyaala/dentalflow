@@ -12,10 +12,9 @@ void main() {
   late FakeServer server;
   late Device device;
 
-  setUp(() async {
-    server = FakeServer();
+  setUp(() {
+    server = FakeServer()..addMember(practiceId);
     device = Device(server);
-    await device.join();
   });
 
   tearDown(() => device.db.close());
@@ -92,7 +91,7 @@ void main() {
       final id = await device.addPatient('Amira');
       server.failure = SyncProblem.unreachable;
       await expectLater(device.engine.run(), throwsA(isA<SyncException>()));
-      expect((await device.queue()).single.attempts, 1);
+      expect(await device.queue(), hasLength(1));
       expect(await device.store.lastSuccess(), isNull);
       server.failure = null;
       await device.engine.run();
@@ -374,6 +373,25 @@ void main() {
   });
 
   group('access', () {
+    test('leaving a practice removes its local copy', () async {
+      const other = 'bbbbbbbb-0000-0000-0000-000000000000';
+      server
+        ..addMember(other)
+        ..write('patients', {
+          'id': 'p',
+          'practice_id': practiceId,
+          'full_name': 'Known',
+        });
+      await device.engine.run();
+      expect(await device.access.practices(), hasLength(2));
+      server
+          .table('practice_members')
+          .removeWhere((_, member) => member['practice_id'] == practiceId);
+      await device.engine.run();
+      expect(await device.access.practices(), [other]);
+      expect(await device.patient('p'), isNull);
+    });
+
     test(
       'losing a permission clears its tables but not waiting changes',
       () async {
@@ -385,7 +403,7 @@ void main() {
               'permission': permission,
               'allowed': allowed,
             });
-        await device.join(role: 'assistant', isOwner: false);
+        server.addMember(practiceId, role: 'assistant', isOwner: false);
         allow('patients', true);
         server.write('patients', {
           'id': 'p',

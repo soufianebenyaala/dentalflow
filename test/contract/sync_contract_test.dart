@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:dentalflow/core/database/app_database.dart';
 import 'package:dentalflow/core/database/tables/sync.dart';
+import 'package:dentalflow/core/sync/row_codec.dart';
 import 'package:dentalflow/core/sync/sync_remote.dart';
 import 'package:dentalflow/core/sync/synced_tables.dart';
 import 'package:drift/drift.dart' hide isNotNull, isNull;
@@ -28,6 +29,24 @@ class PsqlRemote implements SyncRemote {
       'set role authenticated; select $expression;',
     ),
   ) as Map<String, Object?>;
+
+  @override
+  Future<RemoteMemberships> memberships() async {
+    Future<List<ServerRow>> rows(String query) async => [
+      ...((await _call(
+                "jsonb_build_object('rows', coalesce((select "
+                "jsonb_agg(to_jsonb(t)) from ($query) t), '[]'::jsonb))",
+              ))['rows']!
+              as List<Object?>)
+          .cast<ServerRow>(),
+    ];
+    return RemoteMemberships(
+      members: await rows(
+        "select * from public.practice_members where user_id = '$user'",
+      ),
+      practices: await rows('select * from public.practices'),
+    );
+  }
 
   @override
   Future<PushAnswer> push(List<SyncOperation> operations) async =>
@@ -84,11 +103,9 @@ void main() {
     );
   });
 
-  setUp(() async {
+  setUp(() {
     mine = Device(PsqlRemote(userId));
     theirs = Device(PsqlRemote(_colleague), user: _colleague);
-    await mine.join();
-    await theirs.join();
   });
 
   tearDown(() async {

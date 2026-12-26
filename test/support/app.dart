@@ -1,12 +1,18 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:dentalflow/app/app.dart';
 import 'package:dentalflow/app/router/app_router.dart';
 import 'package:dentalflow/app/router/routes.dart';
+import 'package:dentalflow/core/sync/sync_cubit.dart';
+import 'package:dentalflow/core/sync/sync_status.dart';
+import 'package:dentalflow/features/authentication/presentation/cubit/session_cubit.dart';
 import 'package:dentalflow/features/settings/domain/device_settings.dart';
 import 'package:dentalflow/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'fakes.dart';
 
 class MemorySettingsRepository implements DeviceSettingsRepository {
   MemorySettingsRepository([this.settings = const DeviceSettings()]);
@@ -41,20 +47,77 @@ Future<void> loadFonts() async {
   }
 }
 
+/// The application over fakes. By default a dentist is already signed in.
+class TestApp {
+  TestApp({
+    FakeAuth? auth,
+    FakePractices? practices,
+    this.settings = const DeviceSettings(language: AppLanguage.french),
+  }) : auth = auth ?? FakeAuth(remembered: doctor),
+       practices = practices ?? FakePractices(local: const [tunis]);
+
+  final FakeAuth auth;
+  final FakePractices practices;
+  final DeviceSettings settings;
+  final codes = FakeCodes();
+  final workspace = FakeWorkspace();
+  final statuses = StreamController<SyncStatus>.broadcast();
+  DateTime now = DateTime(2026, 12, 26, 9);
+
+  late final session = SessionCubit(
+    auth: auth,
+    workspace: workspace,
+    practices: practices,
+    codes: codes,
+    now: () => now,
+  );
+
+  Future<void> pump(
+    WidgetTester tester, {
+    Size size = phone,
+    String location = Routes.home,
+  }) async {
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = size;
+    addTearDown(tester.view.reset);
+    final settingsCubit = SettingsCubit(MemorySettingsRepository(settings));
+    final syncCubit = SyncCubit(statuses.stream, workspace.synchronize);
+    var ids = 0;
+    final router = createRouter(
+      RouterDependencies(
+        session: session,
+        auth: auth,
+        practices: practices,
+        newId: () => 'new-${ids++}',
+      ),
+      initialLocation: location,
+    );
+    // Not awaited: their streams live in the fake time of the test, which has
+    // stopped by then.
+    addTearDown(() {
+      unawaited(settingsCubit.close());
+      unawaited(syncCubit.close());
+      unawaited(session.close());
+      unawaited(statuses.close());
+    });
+    addTearDown(router.dispose);
+    await session.start();
+    await tester.pumpWidget(
+      DentalFlowApp(
+        router: router,
+        settingsCubit: settingsCubit,
+        sessionCubit: session,
+        syncCubit: syncCubit,
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+}
+
 Future<void> pumpApp(
   WidgetTester tester, {
   Size size = phone,
   DeviceSettings settings = const DeviceSettings(language: AppLanguage.french),
   String location = Routes.home,
-}) async {
-  tester.view
-    ..devicePixelRatio = 1
-    ..physicalSize = size;
-  addTearDown(tester.view.reset);
-  final cubit = SettingsCubit(MemorySettingsRepository(settings));
-  final router = createRouter(initialLocation: location);
-  addTearDown(cubit.close);
-  addTearDown(router.dispose);
-  await tester.pumpWidget(DentalFlowApp(router: router, settingsCubit: cubit));
-  await tester.pumpAndSettle();
-}
+}) => TestApp(settings: settings).pump(tester, size: size, location: location);

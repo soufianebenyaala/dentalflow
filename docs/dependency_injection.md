@@ -5,11 +5,12 @@ GetIt, registered by hand in `lib/app/di/`. A code generator would add a build s
 | Order | Registration | Lifetime |
 | --- | --- | --- |
 | Core | Configuration, clock, id generator, secure storage, Supabase client | Singleton |
-| Database | `AppDatabase`, opened with the key from secure storage | Singleton, closed on sign-out |
-| Sync | Queue, remote API, engine, scheduler | Singleton |
+| Account | `AccountWorkspace`: database, queue, engine and scheduler of the open account | Singleton that opens and closes them together |
 | Repositories | Bound to their domain contract | Lazy singleton |
 | Use cases | Only those with a rule | Factory |
 | Cubits | Application-wide ones as singletons, screen ones as factories | |
+
+The database is not in GetIt, because it changes with the account. Data sources receive the workspace and ask it for the open database, so one account can never read the data of another.
 
 Rules:
 
