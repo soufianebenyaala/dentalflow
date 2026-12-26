@@ -219,9 +219,30 @@ class AppointmentDetails extends StatelessWidget {
           ),
         ),
     ];
+    final canConsult =
+        context.watch<AccessCubit>().can(Permission.clinicalNotes) &&
+        appointment.nextStatuses(now()).contains(AppointmentStatus.inProgress);
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: Space.md,
       children: [
+        if (canConsult)
+          DfButton(
+            label: switch (appointment.status) {
+              AppointmentStatus.inProgress => l10n.resumeConsultation,
+              AppointmentStatus.done => l10n.openConsultation,
+              _ => l10n.startConsultation,
+            },
+            icon: DfIcons.stethoscope,
+            kind: DfButtonKind.consultation,
+            size: DfButtonSize.large,
+            onPressed: () => context.go(
+              Routes.newConsultation(
+                patientId: appointment.patientId,
+                appointmentId: appointment.id,
+              ),
+            ),
+          ),
         for (var i = 0; i < buttons.length; i += 2)
           Row(
             spacing: Space.md,

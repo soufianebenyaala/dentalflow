@@ -30,7 +30,7 @@ sequenceDiagram
 | `conflict_fields` | The fields to choose, for a conflict |
 | `error_code`, `error_message`, `attempts` | Failure tracking |
 
-Editing the same record again before it is sent adds an entry whose base is the previous local value. Entries are not merged, because the first may already be on its way.
+Editing the same record again before it is sent adds an entry whose base is the previous local value. Entries are not merged, because the first may already be on its way. One exception: a text saved while it is typed (`mergeWithLast`) joins the last entry of the queue, when that entry is about the same record and was never sent. Taking a batch counts the attempt in the same transaction, so an entry never grows on its way.
 
 **Shadow.** While a record has waiting entries, its last server version is kept in `sync_shadows`. The visible record is that version with the waiting changes on top. The shadow is what a conflict is compared with, and what comes back when a refused change is given up.
 

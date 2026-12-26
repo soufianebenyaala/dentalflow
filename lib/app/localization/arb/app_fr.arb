@@ -495,5 +495,101 @@
   "noVisitTitle": "Aucun rendez-vous",
   "noVisitBody": "Planifiez le premier rendez-vous de ce patient.",
   "noAccessTitle": "Accès non autorisé",
-  "dentist": "Dentiste"
+  "dentist": "Dentiste",
+  "clinicalHistory": "Historique clinique",
+  "clinicalRecord": "Dossier clinique",
+  "consultations": "Consultations",
+  "newConsultation": "Nouvelle consultation",
+  "newConsultationHint": "Examen, diagnostic, notes",
+  "pastConsultations": "Consultations passées",
+  "startConsultation": "Commencer la consultation",
+  "resumeConsultation": "Reprendre la consultation",
+  "openConsultation": "Ouvrir la consultation",
+  "odontogramHint": "Constats et soins par dent",
+  "inTheChair": "Au fauteuil",
+  "sinceTime": "depuis {time}",
+  "@sinceTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "draftsToFinalize": "Brouillons à finaliser",
+  "noDraft": "Aucun brouillon en attente.",
+  "draft": "Brouillon",
+  "finalized": "Finalisée",
+  "correction": "Correction",
+  "corrected": "Corrigée",
+  "finalize": "Finaliser",
+  "keepDraft": "Garder en brouillon",
+  "correct": "Corriger",
+  "finalizeTitle": "Finaliser la consultation ?",
+  "finalizeBody": "Elle sera verrouillée. Une correction restera possible, avec sa trace dans l’historique.",
+  "keepWriting": "Continuer à écrire",
+  "consultationFinalized": "Consultation finalisée",
+  "draftKept": "Brouillon enregistré",
+  "deleteDraft": "Supprimer le brouillon",
+  "deleteDraftTitle": "Supprimer ce brouillon ?",
+  "deleteDraftBody": "Ce qui est écrit ne pourra pas être récupéré.",
+  "draftDeleted": "Brouillon supprimé",
+  "symptoms": "Symptômes",
+  "examination": "Examen",
+  "diagnosis": "Diagnostic",
+  "proceduresDone": "Soin réalisé",
+  "proceduresHint": "Ex. Anesthésie locale, obturation composite dent 16",
+  "clinicalNotes": "Notes cliniques",
+  "writeFreely": "Écrivez librement…",
+  "nextCheck": "Prochain contrôle",
+  "nextNone": "Aucun",
+  "nextTwoWeeks": "2 semaines",
+  "nextThreeMonths": "3 mois",
+  "nextSixMonths": "6 mois",
+  "quickPhrases": "Phrases rapides",
+  "phraseVitality": "Test de vitalité positif.",
+  "phrasePercussion": "Percussion non douloureuse.",
+  "phraseGums": "Gencive saine, pas de saignement.",
+  "phraseXray": "Pas de lésion visible à la radiographie.",
+  "savedAtTime": "enregistré à {time}",
+  "@savedAtTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notSavedYet": "pas encore enregistré",
+  "saving": "enregistrement…",
+  "consultationOf": "Consultation du {day}",
+  "@consultationOf": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "consultationDate": "Date de consultation",
+  "noConsultationTitle": "Aucune consultation",
+  "noConsultationBody": "Les consultations de ce patient apparaîtront ici.",
+  "consultationMissingTitle": "Consultation introuvable",
+  "consultationMissingBody": "Elle n’est pas sur cet appareil ou a été supprimée.",
+  "consultationLocked": "Cette consultation est finalisée. Pour la modifier, créez une correction.",
+  "clinicalLoadFailed": "Les dossiers cliniques n’ont pas pu être lus",
+  "changesTitle": "Modifications",
+  "changesOffline": "L’historique des modifications demande une connexion.",
+  "changesNone": "Les modifications apparaîtront après la synchronisation.",
+  "changeOpened": "Consultation ouverte",
+  "changeFinalized": "Consultation finalisée",
+  "changeDeleted": "Consultation supprimée",
+  "changeEdited": "Modification : {fields}",
+  "@changeEdited": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "changeOther": "Autres informations modifiées",
+  "choosePatientTitle": "Choisir un patient",
+  "toAttach": "À joindre"
 }

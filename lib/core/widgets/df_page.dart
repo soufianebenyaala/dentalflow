@@ -14,9 +14,13 @@ class DfPage extends StatelessWidget {
     this.actions = const [],
     this.scrollable = true,
     this.parent,
+    this.subtitle,
   });
 
   final String title;
+
+  /// On mobile only: the desktop has a path and more room in the page.
+  final String? subtitle;
   final Widget child;
   final List<Widget> actions;
 
@@ -46,14 +50,21 @@ class DfPage extends StatelessWidget {
             onPressed: parent!.onOpen,
           ),
         Expanded(
-          child: Semantics(
-            header: true,
-            child: Text(
-              title,
-              style: desktop
-                  ? context.type.headlineMedium
-                  : context.type.headlineSmall,
-            ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Semantics(
+                header: true,
+                child: Text(
+                  title,
+                  style: desktop
+                      ? context.type.headlineMedium
+                      : context.type.headlineSmall,
+                ),
+              ),
+              if (subtitle case final subtitle? when !desktop)
+                Text(subtitle, style: context.type.bodySmall),
+            ],
           ),
         ),
         ...actions,

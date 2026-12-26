@@ -17,7 +17,7 @@ A task file is written when the task is close. Later tasks are only listed here.
 | [T0009](T0009.md) | Design system components | T0007 | HIGH | REVIEW | 95 % | `lib/core/widgets` |
 | [T0010](T0010.md) | Patients | T0006, T0009 | HIGH | REVIEW | 95 % | `lib/features/patients` |
 | [T0011](T0011.md) | Appointments | T0010 | HIGH | REVIEW | 95 % | `lib/features/appointments` |
-| T0012 | Medical records | T0011 | HIGH | NOT_STARTED | 0 % | [feature](../features/medical_records.md) |
+| [T0012](T0012.md) | Medical records | T0011 | HIGH | REVIEW | 95 % | `lib/features/medical_records` |
 | T0013 | Odontogram | T0010 | HIGH | NOT_STARTED | 0 % | [feature](../features/odontogram.md) |
 | T0017 | Treatments | T0013 | HIGH | NOT_STARTED | 0 % | [feature](../features/treatments.md) |
 | T0014 | Prescriptions | T0012 | MEDIUM | NOT_STARTED | 0 % | [feature](../features/prescriptions.md) |

@@ -84,9 +84,8 @@ class SyncEngine {
 
   Future<void> _push() async {
     while (true) {
-      final batch = await _store.nextBatch();
+      final batch = await _store.takeBatch();
       if (batch.isEmpty) return;
-      await _store.countAttempt(batch);
       final answer = await _remote.push([
         for (final entry in batch)
           SyncOperation(

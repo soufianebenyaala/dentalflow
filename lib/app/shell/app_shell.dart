@@ -15,9 +15,12 @@ import 'package:material_ui/material_ui.dart';
 /// Frame around every section: sidebar and top bar on desktop, bottom bar on
 /// mobile. The same route tree serves both.
 class AppShell extends StatelessWidget {
-  const AppShell({super.key, required this.shell});
+  const AppShell({super.key, required this.shell, this.hidesBar = false});
 
   final StatefulNavigationShell shell;
+
+  /// On mobile, for a page with its own actions at the bottom.
+  final bool hidesBar;
 
   /// Tapping the current section again goes back to its first page.
   void _open(AppSection section) => shell.goBranch(
@@ -32,7 +35,9 @@ class AppShell extends StatelessWidget {
       return Scaffold(
         // Each page keeps clear of the status bar, or colors it.
         body: PageAccessory(accessory: const SyncBadge(), child: shell),
-        bottomNavigationBar: _BottomBar(current: current, onOpen: _open),
+        bottomNavigationBar: hidesBar
+            ? null
+            : _BottomBar(current: current, onOpen: _open),
       );
     }
     final folded =

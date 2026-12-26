@@ -20,6 +20,8 @@ import 'package:dentalflow/features/authentication/presentation/cubit/unlock_cub
 import 'package:dentalflow/features/authentication/presentation/pages/auth_pages.dart';
 import 'package:dentalflow/features/authentication/presentation/pages/entry_pages.dart';
 import 'package:dentalflow/features/authentication/presentation/pages/unlock_page.dart';
+import 'package:dentalflow/features/medical_records/domain/consultation_repository.dart';
+import 'package:dentalflow/features/medical_records/presentation/medical_records_routes.dart';
 import 'package:dentalflow/features/patients/domain/patient_repository.dart';
 import 'package:dentalflow/features/patients/presentation/patient_routes.dart';
 import 'package:dentalflow/features/practice/domain/practice.dart';
@@ -38,6 +40,7 @@ class RouterDependencies {
     required this.practices,
     required this.patients,
     required this.appointments,
+    required this.consultations,
     required this.newId,
     required this.now,
   });
@@ -47,6 +50,7 @@ class RouterDependencies {
   final PracticeRepository practices;
   final PatientRepository patients;
   final AppointmentRepository appointments;
+  final ConsultationRepository consultations;
   final String Function() newId;
   final DateTime Function() now;
 }
@@ -59,6 +63,11 @@ GoRouter createRouter(
 }) {
   final session = dependencies.session;
   final rootNavigator = GlobalKey<NavigatorState>();
+
+  String? memberName() => switch (session.state) {
+    SessionReady(:final current) => current.displayName,
+    _ => null,
+  };
 
   GoRoute form(String path, Widget page) => GoRoute(
     path: path,
@@ -125,7 +134,8 @@ GoRouter createRouter(
         ),
       ),
       StatefulShellRoute.indexedStack(
-        builder: (_, _, shell) => AppShell(shell: shell),
+        builder: (_, state, shell) =>
+            AppShell(shell: shell, hidesBar: Routes.hidesBar(state.uri)),
         branches: [
           for (final section in AppSection.values)
             StatefulShellBranch(
@@ -137,7 +147,13 @@ GoRouter createRouter(
                     newId: dependencies.newId,
                     now: dependencies.now,
                     rootNavigator: rootNavigator,
-                    tabs: [appointmentsTab(dependencies.appointments)],
+                    tabs: [
+                      appointmentsTab(dependencies.appointments),
+                      consultationsTab(
+                        dependencies.consultations,
+                        dependencies.patients,
+                      ),
+                    ],
                   )
                 else if (section == AppSection.agenda)
                   appointmentRoutes(
@@ -146,11 +162,18 @@ GoRouter createRouter(
                     practices: dependencies.practices,
                     newId: dependencies.newId,
                     now: dependencies.now,
-                    memberName: () => switch (session.state) {
-                      SessionReady(:final current) => current.displayName,
-                      _ => null,
-                    },
+                    memberName: memberName,
                     rootNavigator: rootNavigator,
+                  )
+                else if (section == AppSection.clinical)
+                  medicalRecordsRoutes(
+                    consultations: dependencies.consultations,
+                    appointments: dependencies.appointments,
+                    patients: dependencies.patients,
+                    practices: dependencies.practices,
+                    newId: dependencies.newId,
+                    now: dependencies.now,
+                    memberName: memberName,
                   )
                 else
                   GoRoute(
