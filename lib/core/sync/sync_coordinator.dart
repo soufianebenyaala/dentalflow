@@ -15,6 +15,7 @@ class SyncCoordinator {
     required this._engine,
     required this._store,
     required this._connectivity,
+    this._sendFiles,
     math.Random? random,
     this.debounce = const Duration(seconds: 2),
     this.interval = const Duration(minutes: 3),
@@ -29,6 +30,9 @@ class SyncCoordinator {
   /// True when the device has a network. Only a hint: the answer of the server
   /// alone says that a synchronization succeeded.
   final Stream<bool> _connectivity;
+
+  /// Runs after the records, which files depend on.
+  final Future<void> Function()? _sendFiles;
   final math.Random _random;
   final Duration debounce;
   final Duration interval;
@@ -99,6 +103,7 @@ class SyncCoordinator {
     _emit(_status.copyWith(running: true));
     try {
       await _engine.run();
+      await _sendFiles?.call();
       _failures = 0;
       _emit(
         _status.copyWith(

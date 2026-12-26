@@ -4,8 +4,10 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dentalflow/app/config/app_config.dart';
 import 'package:dentalflow/core/database/database_opener.dart';
 import 'package:dentalflow/core/documents/document_output.dart';
+import 'package:dentalflow/core/documents/file_source.dart';
 import 'package:dentalflow/core/session/account_workspace.dart';
 import 'package:dentalflow/core/session/workspace.dart';
+import 'package:dentalflow/core/sync/supabase_file_remote.dart';
 import 'package:dentalflow/core/sync/supabase_sync_remote.dart';
 import 'package:dentalflow/core/sync/sync_cubit.dart';
 import 'package:dentalflow/core/sync/sync_remote.dart';
@@ -17,6 +19,8 @@ import 'package:dentalflow/features/authentication/data/supabase_auth_repository
 import 'package:dentalflow/features/authentication/domain/auth_repository.dart';
 import 'package:dentalflow/features/authentication/domain/local_code.dart';
 import 'package:dentalflow/features/authentication/presentation/cubit/session_cubit.dart';
+import 'package:dentalflow/features/documents/data/local_document_repository.dart';
+import 'package:dentalflow/features/documents/domain/document_repository.dart';
 import 'package:dentalflow/features/medical_records/data/audit_source.dart';
 import 'package:dentalflow/features/medical_records/data/local_consultation_repository.dart';
 import 'package:dentalflow/features/medical_records/domain/consultation_repository.dart';
@@ -85,6 +89,7 @@ Future<void> _registerWorkspace() async {
           now: getIt<Now>(),
         ),
         remote: getIt(),
+        files: SupabaseFileRemote(getIt()),
         connectivity: _connectivity,
         newId: getIt<NewId>(),
         now: getIt<Now>(),
@@ -138,6 +143,10 @@ void _registerRepositories() => getIt
     getIt.call<LocalTreatmentRepository>,
   )
   ..registerSingleton<DocumentOutput>(const SystemDocumentOutput())
+  ..registerSingleton<FileSource>(const SystemFileSource())
+  ..registerLazySingleton<DocumentRepository>(
+    () => LocalDocumentRepository(getIt(), now: getIt<Now>()),
+  )
   ..registerLazySingleton(
     () => LocalPrescriptionRepository(getIt(), now: getIt<Now>()),
   )

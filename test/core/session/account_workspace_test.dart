@@ -9,6 +9,7 @@ import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../support/fake_files.dart';
 import '../../support/fake_server.dart';
 import '../../support/sync_harness.dart';
 
@@ -43,6 +44,7 @@ void main() {
         now: DateTime.now,
       ),
       remote: server,
+      files: FakeFiles(),
       connectivity: () => const Stream.empty(),
       newId: const Uuid().v4,
       now: DateTime.now,

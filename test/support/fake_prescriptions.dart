@@ -159,4 +159,20 @@ class FakeOutput implements DocumentOutput {
     shared.add(name);
     return works;
   }
+
+  @override
+  Future<bool> printImage(Uint8List bytes, String name) =>
+      printPdf(bytes, name);
+
+  @override
+  Future<bool> shareFile(Uint8List bytes, String name, String mimeType) =>
+      sharePdf(bytes, name);
+
+  /// The pages every PDF has. None means a file that cannot be read.
+  List<Uint8List> pages = const [];
+
+  @override
+  Stream<Uint8List> pagesOf(Uint8List pdf) => pages.isEmpty
+      ? Stream.error(Exception('unreadable'))
+      : Stream.fromIterable(pages);
 }

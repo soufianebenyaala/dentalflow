@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:dentalflow/core/database/app_database.dart';
 import 'package:dentalflow/core/database/database_opener.dart';
 import 'package:dentalflow/core/session/workspace.dart';
+import 'package:dentalflow/core/sync/file_transfer.dart';
 import 'package:dentalflow/core/sync/sync_coordinator.dart';
 import 'package:dentalflow/core/sync/sync_engine.dart';
 import 'package:dentalflow/core/sync/sync_remote.dart';
@@ -17,6 +18,7 @@ class AccountServices {
     required this.store,
     required this.engine,
     required this.coordinator,
+    required this.files,
   });
 
   final String accountId;
@@ -24,6 +26,7 @@ class AccountServices {
   final SyncStore store;
   final SyncEngine engine;
   final SyncCoordinator coordinator;
+  final FileTransfer files;
 }
 
 /// Opens and closes the database and the synchronization together, so that one
@@ -32,6 +35,7 @@ class AccountWorkspace implements Workspace {
   AccountWorkspace({
     required this._opener,
     required this._remote,
+    required this._files,
     required this._connectivity,
     required this._newId,
     required this._now,
@@ -39,6 +43,7 @@ class AccountWorkspace implements Workspace {
 
   final DatabaseOpener _opener;
   final SyncRemote _remote;
+  final FileRemote _files;
   final Stream<bool> Function() _connectivity;
   final String Function() _newId;
   final DateTime Function() _now;
@@ -65,10 +70,17 @@ class AccountWorkspace implements Workspace {
       remote: _remote,
       access: LocalAccess(database, accountId),
     );
+    final files = FileTransfer(
+      db: database,
+      store: store,
+      remote: _files,
+      now: _now,
+    );
     final coordinator = SyncCoordinator(
       engine: engine,
       store: store,
       connectivity: _connectivity(),
+      sendFiles: files.run,
     );
     _subscription = coordinator.statuses.listen(_statuses.add);
     _services = AccountServices(
@@ -77,6 +89,7 @@ class AccountWorkspace implements Workspace {
       store: store,
       engine: engine,
       coordinator: coordinator,
+      files: files,
     );
   }
 
@@ -99,8 +112,12 @@ class AccountWorkspace implements Workspace {
   }
 
   @override
-  Future<int> waitingChanges() async =>
-      await _services?.store.countWaiting() ?? 0;
+  Future<int> waitingChanges() async {
+    final services = _services;
+    if (services == null) return 0;
+    return await services.store.countWaiting() +
+        await services.files.countWaiting();
+  }
 
   @override
   Future<void> synchronize() async {

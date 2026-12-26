@@ -954,5 +954,85 @@
   "classPenicillin": "Antibiotique, pénicilline",
   "classMacrolide": "Antibiotique, macrolide",
   "classAntibiotic": "Antibiotique",
-  "classAntiseptic": "Antiseptique"
+  "classAntiseptic": "Antiseptique",
+  "documentsHint": "Radiographies, photos et PDF",
+  "filterXrays": "Radiographies",
+  "filterPhotos": "Photos",
+  "kindXray": "Radiographie",
+  "kindPhoto": "Photo",
+  "kindPdf": "PDF",
+  "documentKind": "Type",
+  "addDocument": "Ajouter un document",
+  "takePhoto": "Prendre une photo",
+  "takePhotoHint": "Photo clinique ou document papier",
+  "chooseFromGallery": "Choisir dans la galerie",
+  "chooseFromGalleryHint": "Images JPEG ou PNG",
+  "importFile": "Importer un fichier",
+  "importFileHint": "JPEG, PNG ou PDF, 50 Mo maximum",
+  "availableAtOnce": "Le fichier est disponible tout de suite sur cet appareil.",
+  "documentTitle": "Titre",
+  "documentTitleHint": "Ex. Panoramique",
+  "documentCaption": "Notes",
+  "documentDay": "Date",
+  "documentAdded": "Document ajouté",
+  "documentSaved": "Document mis à jour",
+  "documentRemoved": "Document supprimé",
+  "editDocument": "Modifier le document",
+  "removeDocument": "Supprimer le document",
+  "removeDocumentTitle": "Supprimer ce document ?",
+  "removeDocumentBody": "Il disparaît du dossier sur tous les appareils.",
+  "keepDocument": "Garder le document",
+  "onDevice": "Hors ligne",
+  "onlineOnly": "En ligne seulement",
+  "waitingToSend": "En attente d’envoi",
+  "onAnotherDevice": "Sur un autre appareil",
+  "onAnotherDeviceBody": "Ce fichier n’a pas encore été envoyé par l’appareil qui l’a ajouté.",
+  "filesOnDevice": "{count} fichiers sur {total}",
+  "@filesOnDevice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "noDocument": "Aucun document",
+  "noDocumentBody": "Ajoutez une radiographie, une photo ou un PDF.",
+  "documentsLoadFailed": "Les documents n’ont pas pu être lus",
+  "documentOpenFailed": "Ce document n’a pas pu être ouvert",
+  "documentNeedsNetwork": "Il est en ligne seulement. Réessayez avec le réseau.",
+  "documentMissing": "Document introuvable",
+  "documentMissingBody": "Il a peut-être été supprimé.",
+  "fileTooLarge": "Ce fichier dépasse 50 Mo.",
+  "fileUnsupported": "Ce type de fichier n’est pas pris en charge. Choisissez un JPEG, un PNG ou un PDF.",
+  "fileUnreadable": "Ce fichier n’a pas pu être lu.",
+  "invert": "Inverser",
+  "exportFile": "Exporter",
+  "megabytes": "{size} Mo",
+  "@megabytes": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineAvailable": "Disponible",
+  "documentPatient": "Patient",
+  "documentAddedBy": "Ajouté par",
+  "zoomIn": "Zoomer",
+  "zoomOut": "Réduire",
+  "exportFailed": "Le fichier n’a pas pu être exporté",
+  "pageOf": "Page {step} sur {total}",
+  "@pageOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

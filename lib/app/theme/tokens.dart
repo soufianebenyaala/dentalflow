@@ -130,6 +130,14 @@ class AppColors extends ThemeExtension<AppColors> {
       other == null || t < 0.5 ? this : other;
 }
 
+/// Around an X-ray, in both themes: a bright surround hides its details.
+abstract final class OnBlack {
+  static const background = Color(0xFF0B1116);
+  static const control = Color(0xFF1D2932);
+  static const text = Color(0xFFE8EFF4);
+  static const secondary = Color(0xFFA9BBCA);
+}
+
 /// Colors that stay the same in both themes because they sit on navy.
 abstract final class OnNavy {
   static const text = Color(0xFFFFFFFF);
