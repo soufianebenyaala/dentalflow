@@ -63,6 +63,14 @@ abstract final class Routes {
     queryParameters: from == null ? null : {'from': from},
   ).toString();
   static const treatments = '/treatments';
+  static const catalog = '/treatments/catalog';
+  static const plans = '/treatments/plans';
+  static const doneCare = '/treatments/done';
+  static const planPatients = '/treatments/patients';
+  static String plansOf(String patientId) => '$planPatients/$patientId';
+  static String plan(String id) => '$plans/$id';
+  static String planItem(String planId, String itemId) =>
+      '$plans/$planId/$itemId';
   static const prescriptions = '/prescriptions';
   static const documents = '/documents';
   static const invoices = '/invoices';

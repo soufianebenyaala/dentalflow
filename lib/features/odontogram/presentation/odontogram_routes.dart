@@ -2,6 +2,7 @@ import 'package:dentalflow/app/localization/l10n.dart';
 import 'package:dentalflow/app/router/routes.dart';
 import 'package:dentalflow/app/theme/tokens.dart';
 import 'package:dentalflow/features/odontogram/domain/odontogram_repository.dart';
+import 'package:dentalflow/features/odontogram/domain/tooth.dart';
 import 'package:dentalflow/features/odontogram/presentation/cubit/odontogram_cubit.dart';
 import 'package:dentalflow/features/odontogram/presentation/pages/odontogram_page.dart';
 import 'package:dentalflow/features/odontogram/presentation/widgets/odontogram_board.dart';
@@ -18,6 +19,14 @@ import 'package:material_ui/material_ui.dart';
 typedef CreateOdontogram = OdontogramCubit Function(
   String practiceId,
   String patientId,
+);
+
+/// The treatments of a tooth, given by the application.
+typedef CareOf = Widget Function(
+  String practiceId,
+  String patientId,
+  Tooth tooth,
+  Set<ToothSurface> surfaces,
 );
 
 CreateOdontogram createOdontogram({
@@ -41,6 +50,7 @@ GoRoute odontogramRoutes({
   required PatientRepository patients,
   required PracticeRepository practices,
   required DateTime Function() now,
+  required CareOf care,
 }) {
   Widget scope(
     Widget Function(BuildContext context, String practiceId) builder,
@@ -74,6 +84,8 @@ GoRoute odontogramRoutes({
               child: OdontogramPage(
                 now: now,
                 from: state.uri.queryParameters['from'],
+                care: (tooth, surfaces) =>
+                    care(practiceId, patientId, tooth, surfaces),
               ),
             ),
           );
@@ -84,15 +96,21 @@ GoRoute odontogramRoutes({
 }
 
 /// The chart in the record of a patient.
-PatientTab odontogramTab(CreateOdontogram create) => PatientTab(
+PatientTab odontogramTab(CreateOdontogram create, CareOf care) => PatientTab(
   permission: Permission.odontogram,
   label: (l10n) => l10n.navOdontogram,
   builder: (_, practiceId, patientId) => BlocProvider(
     create: (_) => create(practiceId, patientId),
-    child: const Column(
+    child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: Space.lg,
-      children: [DentitionChoice(), OdontogramBoard()],
+      children: [
+        const DentitionChoice(),
+        OdontogramBoard(
+          care: (tooth, surfaces) =>
+              care(practiceId, patientId, tooth, surfaces),
+        ),
+      ],
     ),
   ),
 );

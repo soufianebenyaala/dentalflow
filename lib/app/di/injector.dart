@@ -28,6 +28,8 @@ import 'package:dentalflow/features/practice/domain/practice.dart';
 import 'package:dentalflow/features/settings/data/shared_preferences_settings_repository.dart';
 import 'package:dentalflow/features/settings/domain/device_settings.dart';
 import 'package:dentalflow/features/settings/presentation/cubit/settings_cubit.dart';
+import 'package:dentalflow/features/treatments/data/local_treatment_repository.dart';
+import 'package:dentalflow/features/treatments/domain/treatment_repository.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:path/path.dart' as p;
@@ -122,6 +124,15 @@ void _registerRepositories() => getIt
       newId: getIt<NewId>(),
       now: getIt<Now>(),
     ),
+  )
+  ..registerLazySingleton(
+    () => LocalTreatmentRepository(getIt(), now: getIt<Now>()),
+  )
+  ..registerLazySingleton<ServiceRepository>(
+    getIt.call<LocalTreatmentRepository>,
+  )
+  ..registerLazySingleton<TreatmentPlanRepository>(
+    getIt.call<LocalTreatmentRepository>,
   )
   ..registerLazySingleton<PatientRepository>(
     () => LocalPatientRepository(

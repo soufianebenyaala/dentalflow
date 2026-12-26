@@ -682,5 +682,125 @@
   },
   "odontogramLoadFailed": "L’odontogramme n’a pas pu être lu",
   "lastVisits": "Dernières visites",
-  "fullFile": "Fiche complète"
+  "fullFile": "Fiche complète",
+  "careCatalog": "Catalogue des soins",
+  "catalog": "Catalogue",
+  "treatmentPlans": "Plans de traitement",
+  "treatmentPlan": "Plan de traitement",
+  "treatmentPlansHint": "Devis, accord et avancement",
+  "doneCare": "Soins terminés",
+  "searchCare": "Rechercher un soin",
+  "careNameHint": "Nom du soin",
+  "careName": "Nom du soin",
+  "newCare": "Nouveau soin",
+  "editCare": "Modifier le soin",
+  "addToCatalog": "Ajouter au catalogue",
+  "careSaved": "Catalogue mis à jour",
+  "removeFromCatalog": "Retirer du catalogue",
+  "category": "Catégorie",
+  "categoryPrevention": "Prévention",
+  "categoryCare": "Soins",
+  "categorySurgery": "Chirurgie",
+  "categoryProsthesis": "Prothèse",
+  "categoryOrthodontics": "Orthodontie",
+  "categoryImaging": "Imagerie",
+  "categoryOther": "Autre",
+  "priceLabel": "Prix",
+  "priceInput": "Prix (DT)",
+  "priceInvalid": "Saisissez un montant, par exemple 120,500",
+  "priceToSet": "Prix à définir",
+  "sessionsLabel": "Séances",
+  "sessionsCount": "{count, plural, =1{1 séance} other{{count} séances}}",
+  "@sessionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noCareFound": "Aucun soin trouvé",
+  "noCareFoundBody": "Essayez un autre mot ou une autre catégorie.",
+  "emptyCatalog": "Votre catalogue est vide",
+  "emptyCatalogBody": "Commencez avec les soins courants, puis fixez vos prix.",
+  "useCommonCare": "Ajouter les soins courants",
+  "seePlans": "Voir les plans de traitement",
+  "commonCheckup": "Consultation et contrôle",
+  "commonScaling": "Détartrage",
+  "commonFilling": "Obturation composite",
+  "commonExtraction": "Extraction simple",
+  "commonCrown": "Couronne céramique",
+  "commonImplant": "Implant unitaire",
+  "commonPanoramic": "Radiographie panoramique",
+  "progressLabel": "Avancement",
+  "planTotal": "Total du plan",
+  "totalLabel": "Total",
+  "planWaiting": "En attente d’accord",
+  "planWaitingBody": "Faites valider le devis avant de poursuivre.",
+  "planAccepted": "Devis accepté",
+  "planAcceptedOn": "Accord enregistré le {day}.",
+  "@planAcceptedOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "planCompleted": "Plan terminé",
+  "acceptPlan": "Faire accepter le devis",
+  "acceptPlanTitle": "Le patient accepte ce devis ?",
+  "acceptPlanBody": "{amount}, accord donné aujourd’hui.",
+  "@acceptPlanBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "patientAccepts": "Oui, enregistrer l’accord",
+  "newPlan": "Nouveau plan",
+  "planName": "Nom du plan",
+  "planNameHint": "Ex. Soins conservateurs",
+  "createPlan": "Créer le plan",
+  "planCreated": "Plan créé",
+  "cancelPlan": "Abandonner le plan",
+  "cancelPlanTitle": "Abandonner ce plan ?",
+  "cancelPlanBody": "Il disparaît des listes. Les soins déjà faits restent dans le dossier clinique.",
+  "keepPlan": "Garder le plan",
+  "noPlan": "Aucun plan de traitement",
+  "noPlanBody": "Créez un plan depuis la fiche d’un patient.",
+  "planEmpty": "Ajoutez un premier soin à ce plan.",
+  "planMissing": "Plan introuvable",
+  "planMissingBody": "Il a peut-être été abandonné.",
+  "filterPlanned": "Planifiés",
+  "filterInProgress": "En cours",
+  "filterDone": "Terminés",
+  "noCareHere": "Aucun soin dans cette liste.",
+  "addCare": "Ajouter un soin",
+  "careAdded": "Soin ajouté au plan",
+  "chooseCare": "Choisissez un soin",
+  "careLabel": "Soin",
+  "toothLabel": "Dent",
+  "noTooth": "Toute la bouche",
+  "careOnTooth": "{care}, dent {number}",
+  "@careOnTooth": {
+    "placeholders": {
+      "care": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "removeCare": "Retirer du plan",
+  "careRemoved": "Soin retiré du plan",
+  "careSteps": "Étapes",
+  "stepAdded": "Ajouté au plan",
+  "stepDone": "Soin terminé",
+  "careDone": "Soin marqué comme terminé",
+  "fromPlan": "Depuis le plan de traitement",
+  "fromPlanBody": "Le soin choisi est marqué comme terminé et ajouté au texte.",
+  "nothingToDo": "Aucun soin à faire dans les plans de ce patient.",
+  "treatmentsLoadFailed": "Les soins n’ont pas pu être lus",
+  "dateLabel": "Date"
 }

@@ -17,9 +17,22 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// What remains to do for a patient, given by the application. Choosing one
+/// gives its name back.
+typedef CareToDoOf = Widget Function(
+  String patientId,
+  ValueChanged<String> onDone,
+);
+
 /// The fields of a draft. [wide] adds the date and the dentist.
 class ConsultationForm extends StatelessWidget {
-  const ConsultationForm({super.key, this.wide = false});
+  const ConsultationForm({
+    super.key,
+    required this.careToDo,
+    this.wide = false,
+  });
+
+  final CareToDoOf careToDo;
 
   final bool wide;
 
@@ -125,6 +138,14 @@ class ConsultationForm extends StatelessWidget {
           lines: 2,
           hint: l10n.proceduresHint,
         ),
+        if (context.watch<AccessCubit>().can(Permission.odontogram))
+          DfButton(
+            label: l10n.fromPlan,
+            icon: DfIcons.star,
+            kind: DfButtonKind.secondary,
+            size: DfButtonSize.narrow,
+            onPressed: () => _chooseCare(context),
+          ),
         field(ConsultationField.notes, hint: l10n.writeFreely),
         DfChips<NextVisit?>(
           label: l10n.nextCheck,
@@ -154,6 +175,18 @@ class ConsultationForm extends StatelessWidget {
             ? here
             : Routes.consultation(consultation.id),
       ),
+    );
+  }
+
+  Future<void> _chooseCare(BuildContext context) {
+    final cubit = context.read<ConsultationEditorCubit>();
+    return showDfPanel<void>(
+      context,
+      title: context.l10n.fromPlan,
+      builder: (panel) => careToDo(cubit.state.consultation!.patientId, (name) {
+        cubit.addPhrase(ConsultationField.procedures, '$name.');
+        if (panel.mounted) Navigator.pop(panel);
+      }),
     );
   }
 

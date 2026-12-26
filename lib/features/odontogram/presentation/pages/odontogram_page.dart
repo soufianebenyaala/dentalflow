@@ -18,12 +18,13 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OdontogramPage extends StatelessWidget {
-  const OdontogramPage({super.key, required this.now, this.from});
+  const OdontogramPage({super.key, required this.now, this.from, this.care});
 
   final DateTime Function() now;
 
   /// The consultation it was opened from, to go back to it.
   final String? from;
+  final CareOfTooth? care;
 
   @override
   Widget build(BuildContext context) {
@@ -52,23 +53,31 @@ class OdontogramPage extends StatelessWidget {
                   children: [
                     if (record != null && box.maxWidth >= 1240)
                       SizedBox(width: 246, child: _Patient(record, now: now)),
-                    Expanded(child: OdontogramBoard(hasDetailsAside: aside)),
+                    Expanded(
+                      child: OdontogramBoard(
+                        hasDetailsAside: aside,
+                        care: care,
+                      ),
+                    ),
                     if (aside)
-                      const SizedBox(
+                      SizedBox(
                         width: 324,
                         child: DfCard(
-                          padding: EdgeInsets.all(20),
-                          child: ToothDetails(),
+                          padding: const EdgeInsets.all(20),
+                          child: ToothDetails(care: care),
                         ),
                       ),
                   ],
                 );
               },
             )
-          : const Column(
+          : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: Space.lg,
-              children: [DentitionChoice(), OdontogramBoard()],
+              children: [
+                const DentitionChoice(),
+                OdontogramBoard(care: care),
+              ],
             ),
     );
   }

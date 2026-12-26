@@ -148,6 +148,13 @@ class _Actions extends StatelessWidget {
           l10n.odontogramHint,
           Routes.odontogram,
         ),
+      if (access.can(Permission.odontogram))
+        (
+          DfIcons.star,
+          l10n.treatmentPlans,
+          l10n.treatmentPlansHint,
+          Routes.plans,
+        ),
       (
         DfIcons.stethoscope,
         l10n.newConsultation,

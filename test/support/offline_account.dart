@@ -41,6 +41,16 @@ class OfflineAccount {
     return OfflineAccount._(directory, workspace);
   }
 
+  Future<void> addPatient(String id, String fullName) => db
+      .into(db.patients)
+      .insert(
+        PatientsCompanion.insert(
+          id: id,
+          practiceId: practiceId,
+          fullName: fullName,
+        ),
+      );
+
   Future<void> close() async {
     await workspace.close();
     _directory.deleteSync(recursive: true);
