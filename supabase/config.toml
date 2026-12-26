@@ -1,0 +1,13 @@
+project_id = "dentalflow"
+
+[db]
+major_version = 17
+
+[auth]
+site_url = "tn.dentalflow.app://auth-callback"
+additional_redirect_urls = ["tn.dentalflow.app://auth-callback"]
+minimum_password_length = 8
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
